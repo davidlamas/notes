@@ -19,3 +19,7 @@ header{background:rgba(247,244,238,.96);color:var(--ink);border-bottom:1px solid
 
 /* MOZBEATS uses a flat paper title area, without a gradient. */
 .intro{background:var(--paper);background-image:none;border-bottom:1px solid var(--line)}
+/* Keep the mobile content column within the viewport while the diagram scrolls. */
+.layout > *, .stage, .card, .network{min-width:0;max-width:100%}
+.network{overflow-x:auto}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
