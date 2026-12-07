@@ -23,3 +23,32 @@ header{background:rgba(247,244,238,.96);color:var(--ink);border-bottom:1px solid
 .layout > *, .stage, .card, .network{min-width:0;max-width:100%}
 .network{overflow-x:auto}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+.topic-areas,.target-grid{display:grid;gap:.65rem;list-style:none;padding:0}
+.topic-areas li{border-left:3px solid var(--teal);padding:.25rem .8rem}
+.topic-areas p,.budget-totals p{margin:.25rem 0 0}
+.topic-alternatives summary{color:var(--teal);font-weight:700;cursor:pointer}
+.table-wrap{overflow-x:auto;margin-top:1rem}
+.rules-table{border-collapse:collapse;width:100%;text-align:left;font-size:.95rem;overflow-wrap:normal}
+.rules-table caption{text-align:left;font-weight:750;margin-bottom:.6rem}
+.rules-table th,.rules-table td{border-bottom:1px solid var(--line);padding:.55rem .65rem;vertical-align:top}
+.rules-table thead,.rules-table tfoot{background:#e8eee8}
+.mobility-type{border-left:3px solid var(--mobility-color);padding-left:.5rem;display:block}
+.mobility-type.master{--mobility-color:#2f5e54}
+.mobility-type.doctoral{--mobility-color:#6f5f8c}
+.mobility-type.trainee{--mobility-color:#9f4b2f}
+.mobility-type.staff{--mobility-color:#9b7240}
+.rule-grid,.budget-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.budget-rules,.budget-totals{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rule-panel,.budget-totals>div{border:1px solid var(--line);border-radius:.8rem;background:#fff;padding:.85rem 1rem}
+.rule-panel h3,.budget-totals h4{margin:0 0 .4rem}
+.rule-panel ul:not(.target-grid){padding-left:1.15rem}
+.rule-panel li+li{margin-top:.25rem}
+.rule-panel p:last-child{margin-bottom:0}
+.target-grid strong,.budget-totals strong{color:var(--teal)}
+.budget-example{background:#f0f4ef;padding:clamp(.65rem,2vw,1.4rem);border-radius:1rem;margin:1.25rem 0}
+.budget-example h3{margin-top:0}
+.budget-totals strong{font-size:clamp(1.25rem,2vw,1.65rem);display:block}
+.budget-totals p{color:var(--muted);font-size:.875rem}
+@media(max-width:700px){.rule-grid,.budget-totals{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.rules-table{font-size:.8rem}.rules-table th,.rules-table td{padding:.35rem .25rem;overflow-wrap:anywhere}.mobility-type{padding-left:.3rem}}

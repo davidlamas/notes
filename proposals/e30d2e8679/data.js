@@ -1,9 +1,49 @@
 window.DARAJA = {
- version:'30 November 2026',
+ version:'7 December 2026',
+ topic:{
+  areas:[
+   ['Data governance and AI in practice','Trusted records, responsible use of data and AI tools, and decisions based on evidence.'],
+   ['Cybersecurity and digital trust','Safe digital services and the skills to run them.'],
+   ['E-governance and digital public services','How universities and public bodies design and run digital services that people can use.']
+  ],
+  alternatives:[
+   'Skills to govern the digital transition in African universities and public services',
+   'Trusted digital systems: building African skills in data governance, cybersecurity and e-governance'
+  ],
+  cybersecuritySources:[
+   ['Strathmore’s Cybersecurity and Infrastructure Research Hub','https://sces.strathmore.edu/cybersecurity-and-infrastructure-csi-research-hub-strathmore-university/'],
+   ['NUST’s Department of Cyber Security','https://fci.nust.na/index.php/cyber-security']
+  ]
+ },
+ mobility:{
+  types:[
+   {id:'master',name:'Master’s',duration:'4–24 months',share:40,rate:890},
+   {id:'doctoral',name:'Doctoral',duration:'6–36 months',share:10,rate:1230},
+   {id:'trainee',name:'Trainees',duration:'3–6 months',share:25,rate:1230},
+   {id:'staff',name:'Staff',duration:'2 weeks–3 months',share:10,rate:2370}
+  ],
+  targets:[
+   ['At least 25%','of master’s and doctoral scholars are credit-seeking. Their home university recognises their study or research abroad.'],
+   ['At least 25%','of all scholars are women.'],
+   ['At least 10%','of all scholars have special needs or vulnerable status.'],
+   ['No more than 20%','of all scholars share one nationality.']
+  ]
+ },
+ funding:{
+  ceiling:1450000,
+  targetShare:[50,60],
+  institutionalRate:900,
+  specialNeeds:{minUnit:3000,maxUnit:60000,maxUnitsAtApplication:2},
+  callGuide:'https://erasmus-networks.ec.europa.eu/system/files/2026-11/04%20-%20Intra-Africa%20Mobility%20-%20Liberia%20Erasmus%2B%20Info%20Day%20%28EN%29%20%202026-10-30.pdf#page=19',
+  example:{
+   specialNeedsUnits:1,
+   plans:{master:{scholars:7,months:6},doctoral:{scholars:2,months:9},trainee:{scholars:4,months:4},staff:{scholars:2,months:1}}
+  }
+ },
  partners:[
   {id:'uem',name:'Universidade Eduardo Mondlane',country:'Mozambique',role:'African coordinator · submitting institution',status:'confirmed',offer:'African leadership, mobility and academic decisions; CIUEM can support an institutional digital challenge.',need:'Institutional priorities, accredited programmes, languages, sending/hosting capacity, employer and public hosts, mandate.',links:['wp1','wp2','d-roster','d-programmes','d-budget']},
   {id:'unicv',name:'Universidade de Cabo Verde',country:'Cabo Verde',role:'African beneficiary · prospective host',status:'confirmed',offer:'Digital public services and practice-based research are possibilities to define locally.',need:'Institutional profile under preparation; programmes, accreditation, host capacity, language and practice hosts.',links:['wp2','d-programmes','d-hosts']},
-  {id:'su',name:'Strathmore University',country:'Kenya',role:'Invited African beneficiary',status:'discussion',offer:'Potential work-based learning, employer challenges, incubators and recognised traineeships.',need:'Participation decision, distinct contribution, accredited programmes and employer host evidence. Discussion scheduled; no institutional commitment.',links:['wp2','d-roster','d-hosts','d-mix']},
+  {id:'su',name:'Strathmore University',country:'Kenya',role:'African beneficiary · prospective host',status:'confirmed',offer:'Potential work-based learning, employer challenges, incubators and recognised traineeships.',need:'Define Strathmore’s contribution and confirm its accredited programmes, possible employers and host capacity.',links:['wp2','d-roster','d-hosts','d-mix']},
   {id:'oau',name:'Obafemi Awolowo University',country:'Nigeria',role:'African beneficiary · prospective host',status:'confirmed',offer:'Academic and digital expertise to specify.',need:'Questions to resolve; programmes, accreditation, capacities, languages and external partners.',links:['wp2','d-programmes','d-roster']},
   {id:'nust',name:'Namibia University of Science and Technology',country:'Namibia',role:'African beneficiary · prospective host',status:'confirmed',offer:'Potential applied digital, community and industry challenges.',need:'Institutional colleagues and mandate; programme, host and employer evidence.',links:['wp2','d-programmes','d-hosts']},
   {id:'tlu',name:'Tallinn University',country:'Estonia',role:'EU technical beneficiary',status:'confirmed',offer:'Participatory design, quality, recognition, supervision, mobility procedures, inclusion, monitoring and capacity transfer.',need:'Named academic, mobility and finance functions; realistic effort and African support visits.',links:['wp1','wp2','wp3','d-leads']}
@@ -22,7 +62,7 @@ window.DARAJA = {
  ],
  decisions:[
   ['d-needs','Partner-specific needs','Each African HEI','Needs/wishes, digital challenges, offer and institutional endorsement','11 Dec 2026',['uem','unicv','su','oau','nust']],
-  ['d-roster','Final roster and Strathmore role','UEM + each institution','Institutional authorization and Strathmore’s distinct pathway','11 Dec 2026',['su','uem']],
+  ['d-roster','Partner mandates and Strathmore’s contribution','UEM + each institution','Formal institutional mandates and Strathmore’s proposed activities','11 Dec 2026',['su','uem']],
   ['d-priority','Precise Global Gateway Digital priority','UEM + African HEIs','Official country/regional priority mapping and sector relevance','18 Dec 2026',['wp1']],
   ['d-programmes','Accredited programmes and recognition','Each African HEI','Programme names, accreditor and date, language, learning/recognition procedures','11 Dec 2026',['wp1','wp2']],
   ['d-mix','Mobility mix and balanced flows','African mobility offices','Origin–host matrix, category, duration, nationality and inclusion checks','4 Jan 2027',['wp2','r-master','r-doctoral','r-trainee']],
@@ -31,9 +71,9 @@ window.DARAJA = {
   ['d-budget','Scholarship scenario and allocations','UEM finance + partner offices','Discuss 50–60% of ceiling; validated calculator, comparable African partner allocations, WP lead effort, TLU staff support, special needs and reconciliation','4 Jan 2027',['wp1','wp2']],
   ['d-sustain','Post-grant commitments','Each African HEI','Funded continuation, adopted procedures and employer relationships','15 Jan 2027',['wp3']]
  ].map(([id,name,owner,evidence,due,links])=>({id,name,owner,evidence,due,links,status:'awaiting input'})),
- roadmap:[['1–4 Dec','Resolve Strathmore pathway; check Portal slots and priority mapping'],['11 Dec','Partner evidence and final roster'],['18 Dec','Concept freeze: priority, outcomes, provisional leads'],['23 Dec','Part B 1–2 and first workbook inputs'],['4 Jan','Mobility matrix and validated budget scenario'],['8 Jan','Full draft and completed annexes'],['12 Jan','Independent eligibility and consistency review'],['15 Jan','Institutional approvals and upload test'],['19 Jan','Approved, internally reviewed, upload-ready package'],['2 Feb 2027 · 17:00 CET','Call deadline; UEM submits earlier']],
+ roadmap:[['1–4 Dec','Initial coordination on Strathmore’s role, Portal slots and priority mapping'],['11 Dec','Partner evidence and formal mandates'],['18 Dec','Concept freeze: priority, outcomes, provisional leads'],['23 Dec','Part B 1–2 and first workbook inputs'],['4 Jan','Mobility matrix and validated budget scenario'],['8 Jan','Full draft and completed annexes'],['12 Jan','Independent eligibility and consistency review'],['15 Jan','Institutional approvals and upload test'],['19 Jan','Approved, internally reviewed, upload-ready package'],['2 Feb 2027 · 17:00 CET','Call deadline; UEM submits earlier']],
  phases:[['WP1 · setup and agreements',1,8],['WP1 · governance, monitoring and quality',1,48],['WP2 · calls and selection',5,42],['WP2 · cohorts and supervision',7,46],['WP3 · evidence and dissemination',7,48],['WP3 · adoption and continuity',30,48]],
- kpis:[['Mobility mix','Call indicative shares','Master 40%; doctoral 10%; trainee 25%; staff 10%. Calculator notes conflict and require validation.'],['Credit-seeking','Call minimum','At least 25% of student scholarship holders.'],['Inclusion','Call expectations','At least 25% women; at least 10% special needs or vulnerable status.'],['Balance','Call expectation','No nationality above 20%; balanced African HEI flows.'],['Completion and recognition','Consortium target pending','Record completed periods, credits/research recognition and reasons for non-completion.'],['Skills and employment','Measured outcomes','A light participant record and consent-based baseline, end-of-mobility and later follow-up on skills, employment or entrepreneurship. Erasmus Without Paper supports administrative exchange, not this outcome tracking; adapt a simple local instrument.'],['Traineeships','Consortium target pending','Recognised placements, host quality and employer challenges.'],['Institutional adoption','Measured outcomes','Procedures, curricula, services and agreements adopted by each HEI.'],['Sustainability','Partner commitments pending','Continuing routes, responsible owners and finance after grant.']],
+ kpis:[['Completion and recognition','Consortium target pending','Record completed periods, credits/research recognition and reasons for non-completion.'],['Skills and employment','Measured outcomes','A light participant record and consent-based baseline, end-of-mobility and later follow-up on skills, employment or entrepreneurship. Erasmus Without Paper supports administrative exchange, not this outcome tracking; adapt a simple local instrument.'],['Traineeships','Consortium target pending','Recognised placements, host quality and employer challenges.'],['Institutional adoption','Measured outcomes','Procedures, curricula, services and agreements adopted by each HEI.'],['Sustainability','Partner commitments pending','Continuing routes, responsible owners and finance after grant.']],
  tracker:[['Part A and summary','UEM','Legal entities, roles, summary, budget and online fields'],['Part B · relevance','All African HEIs','Priority mapping, partner needs, complementarity, no double funding'],['Part B · design','Academic leads','Intervention logic, methodology, cross-cutting issues, risk'],['Part B · implementation','UEM + TLU','Roles, staff profiles, governance, monitoring, cost effectiveness, visibility'],['Part B · impact','All partners','Indicators, employment, adoption and sustainability commitments'],['Part B · WP1 table','UEM','Tasks, leads, deliverables, milestones, resources and timing'],['Part B · WP2 table','African mobility offices','Selection, supervision, recognition, host capacities and timetable'],['Part B · WP3 table','African uptake leads','Dissemination, exploitation and post-grant plan'],['Part B · events and quarter timetable','WP leads','Training/event table and calendar-quarter schedule'],['Part B · ethics, security, declarations','UEM + all','Assess data and safeguarding; complete declarations'],['Previous projects · four years','Each beneficiary','Relevant projects and distinct cost items'],['Budget calculator','UEM finance + all','Blue inputs, formulas, allocation and Part A reconciliation; apparent #REF!'],['Academic programmes XLSX','Each African HEI','Institution, country, type/name, field, accreditor and date'],['Live Portal annex slots','UEM','Confirm current downloadable Part B, required formats and upload fields']],
  programmeAnchors:[
   {id:'uem',label:'MSc Informatics · Software Engineering / Information Systems',url:'https://ciencias.uem.mz/?page_id=1934'},
