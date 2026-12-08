@@ -1145,9 +1145,10 @@
 }
 
 /* Inquiries landing page */
-.notes-page .collection-header {
-  grid-template-columns: minmax(0, 1fr) auto;
-  position: relative;
+.notes-page .collection-header { position: relative; }
+.notes-page .collection-header .notes-view-switch {
+  justify-self: center;
+  justify-content: center;
 }
 @media (max-width: 43.99rem) {
   .notes-page .collection-header .notes-view-switch { grid-column: 1 / -1; }
