@@ -1468,6 +1468,11 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   padding: 0;
   list-style: none;
 }
+:where(.notes-collection) .profile-links-stacked {
+  display: grid;
+  justify-items: start;
+  margin-block-start: 0;
+}
 :where(.notes-collection) .profile-links a {
   min-height: 46px;
   display: inline-flex;
