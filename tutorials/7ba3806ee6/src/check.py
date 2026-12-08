@@ -119,9 +119,11 @@ if 'name="robots" content="noindex,nofollow"' not in html:
     errors.append("index.html: noindex tag missing")
 for tag in re.findall(r'(?:src|href)="(https?://[^"]+)"', html):
     errors.append(f"index.html: external asset {tag}")
-for f in ("styles.css", "js/app.js", "js/render.js", "js/state.js"):
+if not (root / "../../css/site.css").is_file() or 'href="../../css/site.css"' not in html:
+    errors.append("index.html: shared stylesheet missing")
+for f in ("js/app.js", "js/render.js", "js/state.js"):
     t = (root / f).read_text(encoding="utf-8")
-    if re.search(r"https?://", t) and f != "styles.css":
+    if re.search(r"https?://", t):
         errors.append(f"{f}: contains a web address; keep addresses in data/")
 
 if errors:

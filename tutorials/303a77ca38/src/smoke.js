@@ -18,7 +18,7 @@ const { chromium } = require("playwright");
   ok((await page.locator("#view-brief h1").innerText()).length > 10, "brief heading missing");
   ok((await page.locator("#view-brief .card").count()) >= 10, "brief cards missing");
   ok((await page.title()).includes("Evaluation project"), "page title wrong");
-  ok((await page.locator(".wordmark-mark").innerText()) === "P", "mark should be P");
+  ok((await page.locator(".notes-wordmark").innerText()).includes("Evaluation project"), "project wordmark missing");
 
   await page.click('[data-view="route"]');
   ok((await page.locator(".station").count()) === 9, "expected 9 stations");

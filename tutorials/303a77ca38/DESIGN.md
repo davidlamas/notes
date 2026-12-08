@@ -12,7 +12,7 @@ A plain-English working script for a group project: choose a website, run a form
 - `data/content-p.js`: content of each step: `intro`, `parts[{title,min,text,widget?,help?}]`, `checks`, `good`, `watch`, `output`, `teacher`, optional `after`. Part minutes must add up to the step's minutes.
 - `data/resources.js`: outside links. Status `listed`, `to-verify` or `pending`. Every resource should be attached to at least one step in `sprints.js`.
 - `data/widgets.js`: small tools (goal, issue log, study log, rate, SUS, lost, rank, talk plan, profile). State lives in memory only (`App.mem`) and is lost on reload.
-- `js/`, `styles.css`: the engine. State is in the query string: `?view=brief|route|station|resources&sel=<id>`.
+- `js/`, [shared stylesheet](../../css/site.css): the engine. State is in the query string: `?view=brief|route|station|resources&sel=<id>`.
 - Words: a **work session** is one session on the timeline (Work session 1 to 6), followed by Presentation sessions 1 and 2. A **step** is one of the things the project asks for (numbered 1 to 14 in `scenario.js`, section kind `steps`, each with the `sessions` where it is done). A **part** is a timed block inside a session. The Project view links each step to its sessions, and each session page and panel lists its project steps back: keep the two lists coherent when you change either. Internal ids (`step1`, `step4a`, `pres1`) are session ids kept for stable addresses; the interface never shows them.
 - Streams: A (the usability study), B (the accessibility evaluation), AB (the whole group).
 

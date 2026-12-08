@@ -301,7 +301,10 @@
     const canonical=url();
     if (`${location.pathname}${location.search}` !== canonical) history.replaceState(history.state,'',canonical);
     routeKey=viewKey();
-    document.body.className=`mode-${mode}${mode === 'presentation' && params.get('display') === 'projection' ? ' projection' : ''}`;
+    for (const route of Object.keys(modeNames)) {
+      document.body.classList.toggle('mode-' + route, mode === route);
+    }
+    document.body.classList.toggle('projection', mode === 'presentation' && params.get('display') === 'projection');
     $('#app').innerHTML=mode === 'presentation' ? presentation() : mode === 'explore' ? explore() : labs();
     $$('[data-mode]').forEach(a => { a.href=url({mode:a.dataset.mode,source:null}); a.setAttribute('aria-current',a.dataset.mode === mode ? 'page' : 'false'); });
     document.title=`${$('#view-heading')?.textContent || modeNames[mode]} | Designerly Ways of Knowing`;

@@ -9,7 +9,7 @@ A script and exploration space for a six-academic-hour hands-on session (6 x 45 
 - `data/meta.js`, `data/scenario.js`, `data/sprints.js` (timeline and stations), `data/content-s1.js` and `data/content-s2.js` (content of each station), `data/resources.js`, `data/widgets.js`.
 - Station model: `intro`, `parts[{title,min,text,widget?,help?}]`, `checks`, `good`, `watch`, `output`, `teacher`. Part minutes must add up to the station minutes.
 - Streams: A (the study), B (the expert check), AB (everyone). Resource status: `listed`, `to-verify`, `pending`. Every resource should be attached to at least one station.
-- `js/`, `styles.css`: the engine. State is in the query string: `?view=...&sel=<id>`. Widget state lives in memory only and is lost on reload; the tools say so and offer Copy.
+- `js/`, [shared stylesheet](../../css/site.css): the engine. State is in the query string: `?view=...&sel=<id>`. Widget state lives in memory only and is lost on reload; the tools say so and offer Copy.
 
 ## Checks (run from this folder)
 - `python3 src/check.py`, `node src/smoke.js` (Playwright), `AXE=<path to axe.min.js> NODE_PATH=... node src/a11y.js`.

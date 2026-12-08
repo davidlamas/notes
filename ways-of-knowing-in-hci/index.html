@@ -4,23 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An interactive scholarly map of epistemic traditions in human-computer interaction.">
-  <meta name="theme-color" content="#f7f4ee">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:,">
   <title>Ways of Knowing in HCI</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="../css/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="../" aria-label="Research maps home">
-      <span class="wordmark-mark" aria-hidden="true">W</span>
+<body class="notes-page notes-canvas hci-inquiry">
+  <a class="notes-skip" href="#main">Skip to content</a>
+  <header class="site-header notes-header">
+    <a class="notes-wordmark" href="../" aria-label="Research maps home">
       <span>Ways of Knowing <small>in HCI</small></span>
     </a>
-    <nav class="mode-switch" aria-label="View mode">
-      <button class="mode-button is-active" type="button" data-mode="presentation" aria-pressed="true">Presentation</button>
-      <button class="mode-button" type="button" data-mode="exploration" aria-pressed="false">Explore map</button>
+    <nav class="notes-view-switch" aria-label="View mode">
+      <button class="notes-tab mode-button is-active" type="button" data-mode="presentation" aria-pressed="true">Presentation</button>
+      <button class="notes-tab mode-button" type="button" data-mode="exploration" aria-pressed="false">Explore map</button>
     </nav>
-    <button class="text-button" id="sources-open" type="button" aria-haspopup="dialog">Sources</button>
+    <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog">Sources</button>
   </header>
 
   <main id="main" tabindex="-1">
@@ -39,7 +38,7 @@
     <section id="exploration" class="mode-view" hidden aria-label="Explore the knowledge map">
       <div class="explore-intro">
         <div>
-          <p class="eyebrow">Exploration mode</p>
+          <p class="notes-label">Exploration mode</p>
           <h1>Follow commitments, not method labels.</h1>
           <p>Select a family to inspect what it treats as knowledge, evidence, and a warranted claim. Connections show intellectual relationships, not equivalence.</p>
         </div>
@@ -68,7 +67,7 @@
         <section class="map-card" aria-labelledby="map-title">
           <div class="map-heading">
             <div>
-              <p class="eyebrow">Knowledge map</p>
+              <p class="notes-label">Knowledge map</p>
               <h2 id="map-title">Six families, many crossings</h2>
             </div>
             <span class="map-hint">Drag to pan · scroll to zoom</span>
@@ -88,7 +87,7 @@
       <section class="bridge-section" aria-labelledby="method-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">A method is not an epistemology</p>
+            <p class="notes-label">A method is not an epistemology</p>
             <h2 id="method-title">The same method can do different epistemic work.</h2>
           </div>
           <p>Choose a familiar method. Its purpose, evidence, and warrant change with the commitments around it.</p>
@@ -100,7 +99,7 @@
       <section class="ecology-section" id="conference-ecologies" aria-labelledby="ecology-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Conference ecologies</p>
+            <p class="notes-label">Conference ecologies</p>
             <h2 id="ecology-title">Where ways of knowing find intellectual homes.</h2>
           </div>
           <p>A conference is not an epistemology. These are qualified tendencies: communities remain internally plural, overlap with neighbours, and change over time.</p>
@@ -121,7 +120,7 @@
       <section class="lens-section" aria-labelledby="lens-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Conceptual lenses</p>
+            <p class="notes-label">Conceptual lenses</p>
             <h2 id="lens-title">Ask a different question of the same study.</h2>
           </div>
           <p>These optional lenses change what comes into view. They complement the six families without forming another classification.</p>
@@ -133,7 +132,7 @@
       <section class="overlay-section" aria-labelledby="overlay-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Contextual overlays</p>
+            <p class="notes-label">Contextual overlays</p>
             <h2 id="overlay-title">Use history as a lens, not a ladder.</h2>
           </div>
           <p>These accounts overlap, but they are not interchangeable, and later lenses do not erase earlier ones.</p>
@@ -145,7 +144,7 @@
       <section class="methodology-section" id="methodology" aria-labelledby="methodology-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Methodology</p>
+            <p class="notes-label">Methodology</p>
             <h2 id="methodology-title">How this map was constructed.</h2>
           </div>
           <p>The map is a teaching synthesis, not a bibliometric classification or a claim that HCI divides into sealed schools.</p>
@@ -163,7 +162,7 @@
 
   <dialog class="drawer" id="sources-dialog" aria-labelledby="sources-title">
     <div class="drawer-head">
-      <div><p class="eyebrow">Reading trail</p><h2 id="sources-title">Sources & featured studies</h2></div>
+      <div><p class="notes-label">Reading trail</p><h2 id="sources-title">Sources & featured studies</h2></div>
       <button class="icon-button" type="button" data-close="sources-dialog" aria-label="Close sources">×</button>
     </div>
     <p class="drawer-intro">The map uses two foundational books and complementary scholarship for qualitative inquiry, cognition, disciplinary history, critique, research through design, and newer developments. Examples are selected because their warrants are visible, not because a venue or method fixes their epistemology.</p>
@@ -173,7 +172,7 @@
 
   <dialog class="position-dialog" id="position-dialog" aria-labelledby="position-title">
     <div class="drawer-head">
-      <div><p class="eyebrow">Inquiry reflection</p><h2 id="position-title">Position your study</h2></div>
+      <div><p class="notes-label">Inquiry reflection</p><h2 id="position-title">Position your study</h2></div>
       <button class="icon-button" type="button" data-close="position-dialog" aria-label="Close study positioner">×</button>
     </div>
     <p>This is a conversation prompt, not a classifier. Pick the statement closest to your present emphasis.</p>
