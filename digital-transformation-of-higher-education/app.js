@@ -16,7 +16,38 @@
   const escRaw = value => String(value ?? '').replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]);
   const esc = value => escRaw(publicText(value));
   const titleCase = value => String(value ?? '').replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+  const localBundles = new Map();
+  function loadLocalBundle(name) {
+    if (!localBundles.has(name)) {
+      const request = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = `data/local-${name}.js`;
+        script.onload = () => {
+          script.remove();
+          const records = window.higherEdLocalData?.[name];
+          if (records) resolve(records);
+          else reject(new Error(`Local ${name} data is missing`));
+        };
+        script.onerror = () => {
+          script.remove();
+          reject(new Error(`Local ${name} data could not be loaded`));
+        };
+        document.head.append(script);
+      });
+      localBundles.set(name, request);
+      request.catch(() => localBundles.delete(name));
+    }
+    return localBundles.get(name);
+  }
+
   const fetchJSON = async file => {
+    if (location.protocol === 'file:') {
+      const name = file === 'papers.json' ? 'bibliography' : 'evidence';
+      const records = await loadLocalBundle(name);
+      if (!Object.hasOwn(records, file)) throw new Error(`Missing local data: ${file}`);
+      return records[file];
+    }
     const response = await fetch(`data/${file}`);
     if (!response.ok) throw new Error(`${file}: ${response.status}`);
     return response.json();
