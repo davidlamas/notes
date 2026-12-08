@@ -4923,8 +4923,8 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
 }
 
 /* Evaluation Project and Metro do Porto tutorials */
-.notes-page.evaluation-tutorial { --slate: #3d5a80; --max: 1280px; }
-html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; }
+.notes-page.evaluation-tutorial { --slate: #3d5a80; }
+html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter: stable; }
 :where(.evaluation-tutorial) { line-height: 1.6; }
 :where(.evaluation-tutorial) a { color: var(--accent); }
 :where(.evaluation-tutorial) .sr-only {
@@ -4950,11 +4950,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; }
   color: var(--accent);
   font-weight: 760;
   padding: 9px;
-}
-:where(.evaluation-tutorial) .mode-view {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: clamp(20px,3vw,40px) clamp(18px,4vw,64px) 64px;
 }
 :where(.evaluation-tutorial) .eyebrow {
   margin: 0 0 6px;
