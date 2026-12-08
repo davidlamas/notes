@@ -85,18 +85,19 @@
   const ORIG = { decided: "Decided by David (decision log)", proposed: "Proposed by the assistant, not yet confirmed by partners", "sealed-2026": "From the sealed 2026 proposal", evaluator: "EACEA evaluation of the 2026 proposal", matrix: "From the ESR response matrix evidence list" };
   A.TL = TL;
   A.panels = function () {
-    ["panel-overview", "panel-explore"].forEach(pid => {
-      const el = document.getElementById(pid); if (el) A.renderPanel(el);
-    });
+    const overview = document.getElementById("panel-overview");
+    overview.hidden = !A.state.sel;
+    if (!overview.hidden) A.renderPanel(overview);
+    A.renderPanel(document.getElementById("panel-explore"));
   };
   A.renderPanel = function (p) {
     const n = N[A.state.sel], esc = A.esc;
     if (!n) {
-      p.innerHTML = `<p class="eyebrow">Details</p><h2>Select anything</h2><p class="hint">Pick a work package, task, reviewer comment or document. What it connects to is highlighted and listed here.</p><p class="hint"><span class="dot">3</span> A number in a brown-orange circle shows how many reviewer weaknesses from 2026 are tied to the item.</p>`;
+      p.innerHTML = `<p class="notes-label">Details</p><h2>Select anything</h2><p class="hint">Pick a work package, task, reviewer comment or document. What it connects to is highlighted and listed here.</p><p class="hint"><span class="dot">3</span> A number in a brown-orange square shows how many reviewer weaknesses from 2026 are tied to the item.</p>`;
       return;
     }
     const f = (l, v) => v ? `<div class="f"><b>${l}</b>${esc(v)}</div>` : "";
-    let h = `<p class="eyebrow">${TS[n.type] || n.type}</p><div>${A.dtag(n)}${n.type === "esr" ? `<span class="tag ${n.kind === "Weakness" ? "high" : "keep"}">${n.kind}</span>` : ""}${A.ptag(n)}</div><h2>${n.id} · ${esc(n.title)}</h2>`;
+    let h = `<p class="notes-label">${TS[n.type] || n.type}</p><div>${A.dtag(n)}${n.type === "esr" ? `<span class="tag ${n.kind === "Weakness" ? "high" : "keep"}">${n.kind}</span>` : ""}${A.ptag(n)}</div><h2>${n.id} · ${esc(n.title)}</h2>`;
     if (n.type === "esr") {
       h += f("Evaluator observation", n.observation) + f("What the 2026 proposal said", n.proposal_ref) + f("Diagnosis", n.diagnosis) + f("Evidence now available", n.baseline);
       h += `<div class="f"><b>Required 2027 response</b><div class="resp">${esc(n.response)}</div></div>` + f("Owner and validation needed", n.owner) + f("Proof or indicator", n.indicator) + f("Root causes", (n.root_causes || []).map(r => r + " " + M.meta.rc[r]).join(" · "));
@@ -116,7 +117,7 @@
       h += `<div class="lk-g">${TL[t]} (${g[t].length})</div>`;
       g[t].sort((a, b) => (A.isW(b) - A.isW(a)) || A.num(a, b)).forEach(x => h += `<button type="button" class="lk-b ${A.isW(x) ? "w" : x.type === "esr" ? "s" : ""}" data-go="${x.id}"><b>${x.id}</b> ${esc(x.title)}${A.isW(x) ? ' <span class="tag high">Weakness</span>' : ""}</button>`);
     }
-    h += `<button type="button" class="secondary-button" data-clear="1">Clear selection</button>`;
+    h += `<button type="button" class="notes-button" data-clear="1">Clear selection</button>`;
     p.innerHTML = h;
   };
 

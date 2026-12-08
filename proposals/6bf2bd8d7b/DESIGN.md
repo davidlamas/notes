@@ -8,8 +8,8 @@ The 2026 proposal scored 80/100 and was rejected only because the call budget ra
 
 ## Modes
 
-- **Overview.** The five work packages as one picture: Uptake (WP4) as a roof, three streams (WP1 to WP3), and a base (WP5). Layers switch on and off. It is for presenting.
-- **Explore.** Six lenses on the same data: Evaluation, Plan, Partners, Evidence, Part B, Budget. It is for working through details after the presentation.
+- **Overview.** A compact quarterly count of 2026 deliverables and milestones introduces the three work streams (WP1–WP3). Uptake and management (WP4–WP5) span the project and sit below the streams. Layers add detail to the full-width work-package panels. The schedule layer opens the month-by-month view, and selected records open below the panels.
+- **Explore.** Six lenses on the same data: Evaluation, Plan, Partners, Evidence, Part B, Budget. Plan opens with the 2026 schedule and then gives each work package its own row of tasks, deliverables and milestones.
 
 Both modes share one selection. Pick a node in either mode and everything it connects to is highlighted and listed in the detail panel.
 
@@ -17,9 +17,10 @@ Both modes share one selection. Pick a node in either mode and everything it con
 
 Layers: tasks, deliverables and milestones, 2027 decisions, reviewer weaknesses, documents to secure, partners and leads, keep/revise/new. Presets: Start view, Plan, What changed from 2026, What reviewers said, What we must secure.
 
-- Brown-orange circle with a number: count of 2026 weaknesses tied to the item.
+- Brown-orange square with a number: count of 2026 weaknesses tied to the item.
 - Solid brown-orange card edge: weakness. Dashed blue edge: strength to keep. Both carry a text label.
 - Work package colours (sage, lilac, blue, ochre, rose) only identify the package.
+- The schedule uses quarter divisions, coloured duration bars and selectable markers at the exact month. Squares mark deliverables, diamonds mark milestones, and an underline marks links to reviewer weaknesses. Markers in the same month stack vertically.
 - No red/green coding, as in the other notes pages. Colour never carries meaning alone.
 
 ## Data model
@@ -35,7 +36,7 @@ The data files in `data/*.js` are the source of truth. Edit them by hand.
 - Native buttons, checkboxes and `<dialog>`. Visible focus. `prefers-reduced-motion` respected.
 - State in the query string (`?mode=&lens=&sel=&layers=`) so a view can be shared by link.
 - Narrow screens stack into a single column.
-- Same tokens as the notes site: paper `#f7f4ee`, ink `#202624`, accent `#2f5e54`, terracotta `#9f4b2f`, Inter, 24px radius, pill mode switch.
+- [Shared stylesheet](../../css/site.css). The `notes-page` class applies the common type, paper, pastel palette and focus styles. Its `notes-*` components supply the header, mode controls, buttons, tables, dialog and optional details column. The `mozbeats` class scopes the work-package diagram, evidence states and timeline rules. The relative link resolves to `/notes/css/site.css` on GitHub Pages and also works from a local checkout.
 
 ## Checks
 

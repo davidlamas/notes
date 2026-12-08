@@ -7,7 +7,11 @@
     A.views[S.mode](); A.hl(); A.panels(); A.url();
   }
   A.render = render;
-  const same = (a, b) => a.slice().sort().join() === b.slice().sort().join();
+  let overviewTrigger;
+
+  function focusOverviewDetails() {
+    if (S.mode === "overview" && S.sel) $("panel-overview").focus();
+  }
 
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-mode],[data-lens],[data-preset],[data-rc],[data-go],[data-clear],[data-share],#overview [data-id],#stage [data-id]");
@@ -17,13 +21,23 @@
     else if (d.lens) { S.lens = d.lens; render(); }
     else if (d.preset) { S.layers = A.PRESETS.find(p => p.k === d.preset).layers.slice(); render(); }
     else if (d.rc !== undefined) { S.rc = d.rc || null; render(); }
-    else if (d.go) { A.select(d.go, false); }
-    else if (d.clear) { S.sel = null; A.hl(); A.panels(); A.url(); }
+    else if (d.go) { A.select(d.go, false); focusOverviewDetails(); }
+    else if (d.clear) {
+      S.sel = null; A.hl(); A.panels(); A.url();
+      if (S.mode === "overview") {
+        const target = overviewTrigger?.isConnected ? overviewTrigger : $("ov-map").querySelector(".wp-head");
+        target?.focus();
+      }
+    }
     else if (d.share) {
       const msg = $(d.share === "overview" ? "share-status-ov" : "share-status-ex");
       try { navigator.clipboard.writeText(location.href).then(() => msg.textContent = "Link copied", () => msg.textContent = "Copy the address from the browser bar"); } catch (err) { msg.textContent = "Copy the address from the browser bar"; }
     }
-    else if (d.id) { A.select(d.id, true); }
+    else if (d.id) {
+      if (S.mode === "overview") overviewTrigger = t;
+      A.select(d.id, true);
+      focusOverviewDetails();
+    }
   });
   document.addEventListener("change", e => {
     const k = e.target.dataset && e.target.dataset.layer; if (!k) return;
