@@ -3830,23 +3830,30 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
   letter-spacing: .13em;
   text-transform: uppercase;
 }
-:where(.designerly-inquiry) .header-actions {
+.designerly-inquiry .notes-header { grid-template-columns: 1fr auto 1fr; }
+.designerly-inquiry .notes-header .notes-tab,
+.designerly-inquiry .header-actions .notes-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.designerly-inquiry .header-actions {
   display: flex;
   align-items: center;
   gap: .5rem;
-  white-space: nowrap;
+  justify-self: end;
 }
-:where(.designerly-inquiry) .header-actions>a {
-  color: var(--ink);
-  font-size: .9rem;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+@media (max-width: 55rem) {
+  .designerly-inquiry .notes-header { grid-template-columns: minmax(0, 1fr) auto; }
+  .designerly-inquiry .notes-header > .notes-wordmark { grid-column: 1 / -1; }
 }
-:where(.designerly-inquiry) .header-actions button {
-  background: transparent;
-  border-color: var(--rule);
-  font-size: .9rem;
+@media (max-width: 36rem) {
+  .designerly-inquiry .notes-header { grid-template-columns: minmax(0, 1fr); }
+  .designerly-inquiry .notes-header .notes-view-switch { column-gap: .5rem; }
+  .designerly-inquiry .notes-header .notes-tab { padding-inline: .1rem; font-size: .8rem; }
 }
 :where(.designerly-inquiry) main { min-height: 80vh; }
 :where(.designerly-inquiry) .intro {
@@ -4691,7 +4698,6 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
 @media(max-width:900px) {
   html:has(> body.designerly-inquiry) { scroll-padding-top: 20px; }
   :where(.designerly-inquiry) [tabindex="-1"] { scroll-margin-top: 20px; }
-  :where(.designerly-inquiry) .header-actions { margin-left: auto; }
   :where(.designerly-inquiry) .mode-heading { align-items: start; }
   :where(.designerly-inquiry) .mode-actions { min-width: 140px; }
   :where(.designerly-inquiry) .explore-grid,
@@ -4718,9 +4724,6 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
   :where(.designerly-inquiry) .mode-heading h2 { font-size: 2.5rem; }
 }
 @media(max-width:680px) {
-  :where(.designerly-inquiry) .header-actions { gap: .65rem; }
-  :where(.designerly-inquiry) .header-actions button { padding-inline: .7rem; }
-  :where(.designerly-inquiry) .header-actions>a { font-size: .8rem; }
   :where(.designerly-inquiry) .intro { padding-top: 14px; }
   :where(.designerly-inquiry) .inquiry-about>summary { font-size: .78rem; }
   :where(.designerly-inquiry) .mode-heading { display: block; padding: 16px 0 24px; }
@@ -5346,9 +5349,3 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; }
   color: var(--muted);
 }
 :where(.evaluation-tutorial) .help b { color: var(--ink); }
-
-@media (max-width: 55rem) {
-  .designerly-inquiry .notes-header { grid-template-columns: minmax(0, 1fr) auto; }
-  .designerly-inquiry .notes-header .notes-wordmark { grid-column: 1; }
-  .designerly-inquiry .notes-header .notes-view-switch { grid-column: 1 / -1; order: 2; }
-}
