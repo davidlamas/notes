@@ -1,8 +1,8 @@
 # DARAJA partner discussion canvas
 
-Version: 7 December 2026. Open `index.html` directly in a browser. It has no build step, network dependency or backend. The canvas links to the official call topic and carries copies of the three supplied templates in `templates/`. Keep `index.html`, `app.js`, `data.js`, `styles.css`, and `templates/` together for any portable copy. Check the live Portal for newer template versions before submitting. A `?mode=explore&lens=decisions&sel=d-roster` URL opens a specific view. The Copy view button copies the current URL when browser clipboard permissions allow.
+Proposal data version: 7 December 2026. Open `index.html` directly in a browser. The canvas has no build step or backend. It links to the official call topic and carries copies of the three supplied templates in `templates/`. To make a portable copy, preserve the folder structure relative to the repository’s shared stylesheet, `css/site.css`. Check the live Portal for newer template versions before submitting. A `?mode=explore&lens=decisions&sel=d-roster` URL opens a specific view. The Copy view button copies the current URL when browser clipboard permissions allow.
 
-The headline and short statement are in `index.html`. The topic areas, partner data and mobility rates are in `data.js`. Presentation and interaction are in `app.js` and `styles.css`. Partner feedback downloads as JSON to the visitor's device for manual review and incorporation. The canvas uses public sources and a fictional budget example.
+The headline and short statement are in `index.html`. The topic areas, partner data and mobility rates are in `data.js`. Interaction is in `app.js`. The [shared stylesheet](../../css/site.css) provides the header, mode controls, buttons, tables, details column and design tokens. Its `daraja` rules style the mobility network, timeline and status labels. Partner feedback downloads as JSON to the visitor's device for manual review and incorporation. The canvas uses public sources and a fictional budget example.
 
 ## Provenance and confidence
 

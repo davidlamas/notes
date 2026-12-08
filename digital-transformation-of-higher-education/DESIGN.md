@@ -27,3 +27,7 @@ Only the conservative publishable subset is used: paraphrased milestones; synthe
 ## Accessibility and responsive behaviour
 
 All controls are native buttons, links, selects, inputs, details, or dialogs. Presentation controls work with arrow keys. Focus is visible, status changes are announced, motion is suppressed when requested, and colour is never the only carrier of meaning. Timeline items become a readable stacked list on narrow screens while retaining the same filters and detail content.
+
+## Local and hosted data
+
+The hosted page loads the public JSON files directly. When opened from the filesystem, it reads the same data from generated scripts in `data/`. The bibliography loads separately when requested in either case. After updating the public data, run `node digital-transformation-of-higher-education/build-local-data.mjs` from the repository root to regenerate the scripts. Add `--check` to verify that the generated files match the JSON.

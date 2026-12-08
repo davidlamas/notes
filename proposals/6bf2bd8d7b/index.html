@@ -5,61 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Working canvas for the MOZBEATS 2027 Erasmus+ CBHE resubmission: work packages, reviewer comments, decisions and documents to secure.">
-  <meta name="theme-color" content="#f7f4ee">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:,">
   <title>MOZBEATS 2027: proposal canvas</title>
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="../../css/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="#main" aria-label="MOZBEATS 2027 proposal canvas"><span class="wordmark-mark" aria-hidden="true">M</span><span>MOZBEATS 2027 <small>Proposal canvas</small></span></a>
-    <nav class="mode-switch" aria-label="Choose a view">
-      <button class="mode-button is-active" type="button" data-mode="overview" aria-pressed="true">Overview</button>
-      <button class="mode-button" type="button" data-mode="explore" aria-pressed="false">Explore</button>
+<body class="notes-page notes-canvas mozbeats">
+  <a class="notes-skip" href="#main">Skip to content</a>
+  <header class="notes-header">
+    <a class="notes-wordmark" href="#main">MOZBEATS <small>2027 proposal canvas</small></a>
+    <nav class="notes-view-switch" aria-label="Choose a view">
+      <button class="notes-tab mode-button" type="button" data-mode="overview" aria-pressed="true">Overview</button>
+      <button class="notes-tab mode-button" type="button" data-mode="explore" aria-pressed="false">Explore</button>
     </nav>
-    <button class="text-button" id="sources-open" type="button" aria-haspopup="dialog">Sources and method</button>
+    <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog">Sources</button>
   </header>
 
   <main id="main" tabindex="-1">
-    <section id="overview" class="mode-view" aria-label="Project overview">
-      <div class="explore-intro">
-        <div>
-          <p class="eyebrow">Overview</p>
-          <h1>The project on a page.</h1>
-          <p class="lede">Five work packages as the 2026 proposal built them. Turn layers on to see tasks, decisions, reviewer comments and the documents we still have to secure.</p>
+    <section id="overview" class="notes-container" aria-label="Project overview">
+      <div class="notes-feature">
+        <div class="overview-heading">
+          <p class="notes-label">Erasmus+ CBHE · 2027 resubmission</p>
+          <h1 class="notes-display-title">MOZBEATS</h1>
+          <p class="lede">Five work packages from the 2026 proposal, with reviewer feedback and decisions for the resubmission.</p>
         </div>
-        <div class="explore-actions"><button class="secondary-button" type="button" data-share="overview">Copy this view</button><span class="sr-only" role="status" id="share-status-ov"></span></div>
+        <div class="notes-scroll" id="ov-schedule"></div>
       </div>
-      <div class="layer-bar" id="ov-layers"></div>
-      <div class="layout">
-        <section class="map-card" aria-label="Work packages and layers"><div id="ov-map"></div></section>
-        <aside class="detail-panel" id="panel-overview" aria-live="polite" aria-label="Selected item details"></aside>
+      <div class="overview-controls">
+        <div class="layer-bar" id="ov-layers"></div>
+        <div class="overview-share"><button class="notes-button" type="button" data-share="overview">Copy this view</button><span class="sr-only" role="status" id="share-status-ov"></span></div>
       </div>
+      <section id="ov-map" aria-label="Work packages and layers"></section>
+      <aside class="detail-panel overview-detail" id="panel-overview" tabindex="-1" hidden aria-label="Selected item details"></aside>
+      <section id="ov-timeline" hidden aria-label="Detailed work-package schedule"></section>
     </section>
 
-    <section id="explore" class="mode-view" hidden aria-label="Explore the proposal">
+    <section id="explore" class="notes-container" hidden aria-label="Explore the proposal">
       <div class="explore-intro">
         <div>
-          <p class="eyebrow" id="version-line">Working draft</p>
-          <h1>What reviewers said, what we decided, and what we still have to secure.</h1>
+          <p class="notes-label" id="version-line">Working draft</p>
+          <h1 class="notes-title" id="explore-title">What reviewers said, what we decided, and what we still have to secure.</h1>
         </div>
-        <div class="explore-actions"><button class="secondary-button" type="button" data-share="explore">Copy this view</button><span class="sr-only" role="status" id="share-status-ex"></span></div>
+        <div class="explore-actions"><button class="notes-button" type="button" data-share="explore">Copy this view</button><span class="sr-only" role="status" id="share-status-ex"></span></div>
       </div>
       <div class="toolbar">
         <div class="chips lens-tabs" id="lens-tabs" role="group" aria-label="Lens"></div>
-        <label class="search-box"><span class="sr-only">Search the canvas</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search tasks, deliverables, reviewer comments" autocomplete="off"><div class="results" id="search-results" hidden></div></label>
+        <div class="search-box"><label class="sr-only" for="search">Search the canvas</label><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search tasks, deliverables, reviewer comments" autocomplete="off"><div class="results" id="search-results" hidden></div></div>
       </div>
-      <div class="layout">
-        <div id="stage" tabindex="-1" aria-label="Lens content"></div>
-        <aside class="detail-panel" id="panel-explore" aria-live="polite" aria-label="Selected item details"></aside>
+      <div class="notes-split">
+        <div class="notes-scroll" id="stage" tabindex="-1" aria-label="Lens content"></div>
+        <aside class="detail-panel notes-sidebar" id="panel-explore" aria-live="polite" aria-label="Selected item details"></aside>
       </div>
     </section>
   </main>
 
-  <dialog id="sources-dialog" aria-labelledby="sources-title">
+  <dialog class="notes-dialog" id="sources-dialog" aria-labelledby="sources-title">
     <div class="dialog-body">
-      <p class="eyebrow">Sources and method</p>
+      <p class="notes-label">Sources</p>
       <h2 id="sources-title">Where each item comes from</h2>
       <p>Every item shows its origin in the detail panel. There are four kinds.</p>
       <ul>
@@ -77,7 +79,7 @@
         <li>The 2026 proposal has inconsistencies we have kept as they are: work-package tables add to 159 person-months against 156 elsewhere, and milestone numbering skips MS3 and repeats MS6 and MS12.</li>
       </ul>
       <p class="sub" id="sources-version"></p>
-      <button class="secondary-button" type="button" id="sources-close">Close</button>
+      <button class="notes-button" type="button" id="sources-close">Close</button>
     </div>
   </dialog>
 

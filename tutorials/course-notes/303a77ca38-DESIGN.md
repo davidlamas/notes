@@ -32,7 +32,7 @@ Everything about the project is mined from the Moodle course page (course id 224
 
 ## Files
 - `data/meta.js`, `scenario.js` (project brief, in `sections`), `sprints.js` (stretches, labs, stations), `content-p.js` (the content of each lab), `resources.js`, `widgets.js` (tools).
-- `js/` and `styles.css`: the engine, copied from the practice page. Brief view renders `scenario.sections`. Route view texts come from `meta.ui`.
+- `js/` and [shared stylesheet](../../css/site.css): the engine, copied from the practice page. Brief view renders `scenario.sections`. Route view texts come from `meta.ui`.
 - "Sprint" in the code means a stretch of the timeline. Block means one lab. Stream A is the study, B is the accessibility evaluation, AB is the whole group.
 - Checks: `python3 src/check.py`, `NODE_PATH=/opt/npm-tools/node_modules node src/smoke.js`, and `AXE=<axe.min.js> NODE_PATH=... node src/a11y.js`.
 

@@ -4,27 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="How proposing, making and reflecting contribute to inquiry, with Democracy Labs as an evidence-led worked case.">
-  <meta name="theme-color" content="#f7f4ee">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:,">
   <title>Designerly Ways of Knowing</title>
-  <link rel="stylesheet" href="styles.css?v=10">
-  <link rel="stylesheet" href="enhancements.css?v=2">
+  <link rel="stylesheet" href="../css/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="../" aria-label="Research maps home"><span aria-hidden="true">D</span><strong>Designerly Ways <small>of Knowing</small></strong></a>
-    <nav class="mode-switch" aria-label="Inquiry mode">
-      <a href="?v=1&amp;mode=presentation&amp;step=S01&amp;display=reading" data-mode="presentation">Presentation</a>
-      <a href="?v=1&amp;mode=explore&amp;entry=question&amp;graphView=relations" data-mode="explore">Explore</a>
-      <a href="?v=1&amp;mode=labs&amp;dlv=1&amp;view=overview" data-mode="labs">Democracy Labs</a>
+<body class="notes-page notes-canvas designerly-inquiry">
+  <a class="notes-skip" href="#main">Skip to content</a>
+  <header class="site-header notes-header">
+    <a class="notes-wordmark" href="../" aria-label="Research maps home"><strong>Designerly Ways <small>of Knowing</small></strong></a>
+    <nav class="notes-view-switch" aria-label="Inquiry mode">
+      <a class="notes-tab" href="?v=1&amp;mode=presentation&amp;step=S01&amp;display=reading" data-mode="presentation">Presentation</a>
+      <a class="notes-tab" href="?v=1&amp;mode=explore&amp;entry=question&amp;graphView=relations" data-mode="explore">Explore</a>
+      <a class="notes-tab" href="?v=1&amp;mode=labs&amp;dlv=1&amp;view=overview" data-mode="labs">Democracy Labs</a>
     </nav>
-    <div class="header-actions"><a href="reading.html">Read all</a><button id="sources-open" type="button">Sources</button></div>
+    <div class="header-actions" role="group" aria-label="Reading and sources">
+      <a class="notes-button" href="reading.html">Read all</a>
+      <button class="notes-button" id="sources-open" type="button" aria-haspopup="dialog">Sources</button>
+    </div>
   </header>
   <div id="state-notice" class="notice" role="status" hidden></div>
   <main id="main"><h1 class="visually-hidden">Designerly Ways of Knowing</h1>
     <section class="intro" aria-label="About this inquiry"><details class="inquiry-about"><summary>About Designerly Ways of Knowing</summary>
-      <p class="eyebrow">An interactive scholarly inquiry</p>
+      <p class="notes-label">An interactive scholarly inquiry</p>
       <h2 id="page-title">Designerly Ways of Knowing</h2>
       <p class="standfirst">How can proposing, making and reflecting help people understand a situation while trying to change it? Explore design as inquiry, generative research as an arranged encounter, and Democracy Labs as a case with visible evidence and limits.</p>
       <p class="evidence-note">The inquiry uses a bounded set of inspected records. An unverified link is not proof that nothing happened beyond those records.</p>
@@ -41,12 +43,12 @@
     </div>
   </main>
   <dialog id="sources-dialog" aria-labelledby="sources-title">
-    <div class="dialog-head"><div><p class="eyebrow">Source system</p><h2 id="sources-title">Reading and evidence</h2></div><button type="button" data-close-dialog aria-label="Close sources">Close</button></div>
+    <div class="dialog-head"><div><p class="notes-label">Source system</p><h2 id="sources-title">Reading and evidence</h2></div><button type="button" data-close-dialog aria-label="Close sources">Close</button></div>
     <p>Sources are identified by citation, inspected version, reading coverage and evidential role. A citation route does not expand what was read.</p>
     <div id="source-list"></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><div class="noscript"><strong>The interactive controls need JavaScript.</strong> The complete argument, concepts, case records, gaps and citations remain available in the <a href="reading.html">static reading edition</a>.</div></noscript>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

@@ -3,11 +3,33 @@
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  async function loadContent() {
+    if (location.protocol !== 'file:') {
+      const response = await fetch('data/content.json');
+      if (!response.ok) throw new Error('Content unavailable');
+      return response.json();
+    }
+
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'data/local-content.js';
+      script.onload = () => {
+        script.remove();
+        if (window.designerlyLocalContent) resolve(window.designerlyLocalContent);
+        else reject(new Error('Local content is missing'));
+      };
+      script.onerror = () => {
+        script.remove();
+        reject(new Error('Local content could not be loaded'));
+      };
+      document.head.append(script);
+    });
+  }
+
   let D;
   try {
-    const response = await fetch('data/content.json');
-    if (!response.ok) throw new Error('Content unavailable');
-    D = await response.json();
+    D = await loadContent();
   } catch {
     $('#state-notice').hidden = false;
     $('#state-notice').innerHTML = 'The interactive edition could not load. <a href="reading.html">Read the complete inquiry, evidence and sources in the reading edition.</a>';
@@ -301,7 +323,10 @@
     const canonical=url();
     if (`${location.pathname}${location.search}` !== canonical) history.replaceState(history.state,'',canonical);
     routeKey=viewKey();
-    document.body.className=`mode-${mode}${mode === 'presentation' && params.get('display') === 'projection' ? ' projection' : ''}`;
+    for (const route of Object.keys(modeNames)) {
+      document.body.classList.toggle('mode-' + route, mode === route);
+    }
+    document.body.classList.toggle('projection', mode === 'presentation' && params.get('display') === 'projection');
     $('#app').innerHTML=mode === 'presentation' ? presentation() : mode === 'explore' ? explore() : labs();
     $$('[data-mode]').forEach(a => { a.href=url({mode:a.dataset.mode,source:null}); a.setAttribute('aria-current',a.dataset.mode === mode ? 'page' : 'false'); });
     document.title=`${$('#view-heading')?.textContent || modeNames[mode]} | Designerly Ways of Knowing`;
