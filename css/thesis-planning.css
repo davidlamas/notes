@@ -67,10 +67,16 @@
 }
 .thesis-planning .scope-flow .notes-button { justify-content: center; min-height: 2.65rem; }
 .thesis-planning figcaption { margin-top: .8rem; font-size: .875rem; color: var(--muted); }
-.thesis-planning .concept-detail { margin-block: 1rem 2rem; padding: 1rem 1.2rem; background: var(--sage); }
+.thesis-planning .concept-detail {
+  margin-block: 1rem 2rem; padding: 1rem 1.2rem; background: var(--sage);
+  scroll-margin-block-start: calc(var(--header-height) + .75rem);
+}
 .thesis-planning .concept-detail h2 { font-size: 1.35rem; margin: 0; }
 .thesis-planning .concept-detail p { max-width: 80ch; margin: .45rem 0; }
 .thesis-planning .concept-detail .actions { margin-block: .65rem 0; }
+.thesis-planning .literature-review-types { max-width: 80ch; padding-inline-start: 1.5rem; }
+.thesis-planning .literature-review-types li + li { margin-block-start: 1.2rem; }
+.thesis-planning .literature-review-types h4 { font-size: 1rem; margin: 0; }
 .thesis-planning .sources-dialog {
   padding: 0; overscroll-behavior: contain;
 }

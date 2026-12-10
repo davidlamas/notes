@@ -3,6 +3,7 @@
 const main = document.querySelector("#main");
 const sourcesDialog = document.querySelector("#sources-dialog");
 const readingSearch = sourcesDialog.querySelector("#reading-search");
+const literatureReviewSources = new Set(literatureReviewTypes.flatMap(type => type.references));
 const storageKey = "lusofona-thesis-planning-checklist-v1";
 const completed = new Set(loadChecks());
 const roleNotes = {};
@@ -121,7 +122,19 @@ function selectionFor(value) {
   }
   return "cycle-problem";
 }
-function updateConcept(value) {
+function literatureReviewGuide() {
+  return '<h3>Types of literature review</h3>' +
+    '<p>These examples use the same topic, error recovery in online public-service forms, to show how the review changes with its purpose.</p>' +
+    '<ol class="literature-review-types">' + literatureReviewTypes.map(({name, purpose, example, references}) => {
+      const links = references.map(id => {
+        const [, , citation, , url] = readings.find(reading => reading[0] === id);
+        return '<a href="' + url + '">' + citation + '</a>';
+      });
+      return '<li><h4>' + name + '</h4><p>' + purpose + '</p><p><strong>Example.</strong> ' + example +
+        '</p><p class="fine">Read ' + links.join(' · ') + '</p></li>';
+    }).join("") + '</ol>';
+}
+function updateConcept(value, moveToDetail = false) {
   const selected = selectionFor(value);
   const [, id] = selected.split("-");
   const concept = concepts[id];
@@ -130,10 +143,17 @@ function updateConcept(value) {
     if (link.dataset.diagram + "-" + link.dataset.concept === selected) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   });
-  main.querySelector("#concept-detail").innerHTML =
-    "<h2>" + concept.label + "</h2><p>" + concept.purpose + "</p><p><strong>Example.</strong> " + concept.example +
-    "</p><p><strong>For your IRP.</strong> " + concept.prompt + '</p><div class="actions">' +
+  const detail = main.querySelector("#concept-detail");
+  const isLiterature = id === "literature";
+  detail.innerHTML = '<h2 tabindex="-1">' + concept.label + '</h2><p>' + concept.purpose + '</p>' +
+    (isLiterature ? literatureReviewGuide() : '<p><strong>Example.</strong> ' + concept.example + '</p>') +
+    '<p><strong>For your IRP.</strong> ' + concept.prompt + '</p><div class="actions">' +
+    (isLiterature ? '<button class="notes-button" type="button" data-literature-sources>Literature review sources</button>' : '') +
     navigateLink("activity", "Open " + stage.name + " (" + stage.week + ")", stage.id) + "</div>";
+  if (isLiterature && moveToDetail) {
+    detail.querySelector("h2").focus({preventScroll: true});
+    detail.scrollIntoView({block: "start"});
+  }
 }
 function explore(selection) {
   const selected = selectionFor(selection);
@@ -202,8 +222,10 @@ function updateRole() {
 function updateBibliography() {
   const results = sourcesDialog.querySelector("#reading-results");
   const query = readingSearch.value.trim().toLowerCase();
-  const items = readings.filter(reading => (filter === "All" || reading[1] === filter) &&
-    [reading[2], reading[3], reading[5]].join(" ").toLowerCase().includes(query));
+  const items = readings.filter(([id, category, author, title, , note]) => {
+    const matchesFilter = filter === "Literature reviews" ? literatureReviewSources.has(id) : filter === "All" || category === filter;
+    return matchesFilter && [author, title, note].join(" ").toLowerCase().includes(query);
+  });
   items.sort((a, b) => citationDetails[a[0]][0].localeCompare(citationDetails[b[0]][0], "en"));
   sourcesDialog.querySelector("#reading-count").textContent = items.length + (items.length === 1 ? " reading" : " readings");
   sourcesDialog.querySelectorAll("[data-filter]").forEach(button =>
@@ -316,6 +338,12 @@ main.addEventListener("click", event => {
   }
   if (button.dataset.template) downloadActivity(stages.find(stage => stage.id === button.dataset.template));
   if (button.hasAttribute("data-export-role")) downloadRole();
+  if (button.hasAttribute("data-literature-sources")) {
+    filter = "Literature reviews";
+    readingSearch.value = "";
+    updateBibliography();
+    sourcesDialog.showModal();
+  }
   if (button.id === "irp-download") {
     const headings = [...main.querySelectorAll("details summary")].map(summary => "## " + summary.textContent);
     download("individual-research-plan-outline.md", "# Individual Research Plan\n\n" + headings.join("\n\n\n") + "\n");
@@ -327,7 +355,7 @@ document.addEventListener("click", event => {
   event.preventDefault();
   const target = new URL(link.href);
   if (location.search !== target.search) history.pushState(null, "", target.search);
-  if (link.dataset.concept) updateConcept(target.searchParams.get("sel") || "");
+  if (link.dataset.concept) updateConcept(target.searchParams.get("sel") || "", true);
   else render(true);
 });
 window.addEventListener("popstate", () => render(true));
