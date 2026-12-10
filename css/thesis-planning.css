@@ -15,10 +15,9 @@
 .thesis-planning .schedule { max-width: 72rem; }
 .thesis-planning .schedule .notes-table { font-size: 1rem; }
 .thesis-planning .schedule .notes-table th { font-weight: 650; }
-.thesis-planning .schedule .notes-table td:first-child { white-space: nowrap; }
-.thesis-planning .schedule .notes-table tr:focus-within,
-.thesis-planning .schedule .notes-table tr:hover { background: var(--sage); }
-.thesis-planning .schedule .notes-table .peer-row { background: var(--lilac); }
+.thesis-planning .schedule .notes-table th:first-child { white-space: nowrap; }
+.thesis-planning .schedule .independent-row { background: var(--lilac); }
+.thesis-planning .schedule .independent-task { max-width: 64ch; margin: .25rem 0 0; }
 .thesis-planning .schedule .notes-table a { color: var(--ink); }
 .thesis-planning .fine, .thesis-planning .week { color: var(--muted); font-size: .9rem; }
 .thesis-planning .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 2rem; }

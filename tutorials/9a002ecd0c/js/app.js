@@ -54,26 +54,27 @@ function header(title, eyebrow, lead, isHome = false, actions = "") {
     (lead ? '<p class="lead">' + lead + "</p>" : "") + actions + "</header>";
 }
 function overview() {
-  const rows = stages.flatMap(stage => {
+  const stagesByWeek = new Map(stages.map(stage => [stage.week, stage]));
+  const rows = Array.from({ length: 15 }, (_, index) => {
+    const week = "Week " + (index + 1);
+    const stage = stagesByWeek.get(week);
+    if (!stage) {
+      const [title, description] = independentWork[week];
+      return '<tr class="independent-row"><th scope="row">' + week + '</th><td><strong>' + title + '</strong>' +
+        '<p class="independent-task">' + description + '</p></td><td>Independent work</td></tr>';
+    }
     const status = stage.check.every((_, index) => completed.has(stage.id + ":" + index));
     const label = stage.name + (status ? ' <span aria-label="Checklist complete">✓</span>' : "");
-    const row = (week, activity, hours) => '<tr' + (stage.id === "peer" ? ' class="peer-row"' : '') +
-      "><td>" + week + '</td><th scope="row">' + activity + "</th><td>" + hours + "</td></tr>";
-    if (stage.id === "peer") return [
-      row("Week 12", navigateLink("activity", "Share the complete IRP", "peer"), "Independent work"),
-      row("Week 13", navigateLink("activity", label, "peer"), "2 × 3 h"),
-      row("Week 14", navigateLink("activity", "Revise the IRP", "peer"), "Independent work")
-    ];
-    return [row(stage.week, navigateLink("activity", label, stage.id), stage.hours)];
+    return '<tr><th scope="row">' + week + '</th><td><strong>' + navigateLink("activity", label, stage.id) +
+      '</strong></td><td>' + stage.hours + '</td></tr>';
   });
   return header("Thesis Planning", "Year 1 · Semester 2 · 20 ECTS",
     "Develop your Individual Research Plan (IRP) from the first pitch to the Scientific Committee seminar.",
-    true, '<div class="actions">' + navigateLink("activity", "Open peer review", "peer", "notes-button primary") +
-    navigateLink("irp", "IRP structure") + navigateLink("assessment", "Assessment") + "</div>") +
+    true, '<div class="actions">' + navigateLink("irp", "IRP structure") + navigateLink("assessment", "Assessment") + "</div>") +
     '<section class="schedule" aria-labelledby="route-title"><h2 id="route-title">Semester timeline</h2>' +
     '<div class="notes-scroll"><table class="notes-table"><thead><tr><th scope="col">Week</th><th scope="col">Activity</th>' +
-    '<th scope="col">Academic hours</th></tr></thead><tbody>' + rows.join("") + "</tbody></table></div>" +
-    '<p class="fine">Ten contact blocks of three academic hours. The Easter break falls between teaching weeks 6 and 7.</p></section>';
+    '<th scope="col">Session</th></tr></thead><tbody>' + rows.join("") + "</tbody></table></div>" +
+    '<p class="fine">Shaded rows show independent work. The sessions total 30 academic contact hours. The Easter break falls between teaching weeks 6 and 7.</p></section>';
 }
 function readingLinks(ids) {
   return list(readings.filter(reading => ids.includes(reading[0])).map(reading =>

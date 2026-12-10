@@ -55,7 +55,7 @@ const stages = [
     reading: ["teresi", "shaw"]
   },
   {
-    id: "peer", week: "Weeks 12–14", hours: "Week 13 · 2 × 3 h", name: "Peer review",
+    id: "peer", week: "Week 13", hours: "2 × 3 h", name: "Peer review",
     lead: "See how your proposal reads to others, practise reviewing independent work and turn feedback into revisions.",
     before: ["Week 12. Share your complete IRP for independent reading. Each proposal is assigned to three peers.", "Prepare the role assigned to you using the presenter or independent reviewer workspace below."],
     during: ["Week 13. One colleague presents the proposal on behalf of the author as if it were their own. Two other colleagues then present independent reviews using the shared criteria.", "The author listens for differences in interpretation, asks for clarification and notes the revisions that matter most."],
@@ -75,6 +75,17 @@ const stages = [
     reading: ["sanganyado", "shaw"]
   }
 ];
+
+const independentWork = {
+  "Week 2": ["Prepare your initial pitch", "Revisit your application proposal and MII work. Draft a short pitch that states the problem, intended contribution and one decision on which you want feedback."],
+  "Week 4": ["Refine the research problem", "Use the pitch feedback to narrow the problem and identify which claims need support. Find studies that help you establish what is already known."],
+  "Week 5": ["Build the case for your contribution", "Compare the most relevant studies. Draft your research questions and explain what answering them would contribute. Prepare to present the case in Week 6."],
+  "Week 7": ["Specify the evidence you need", "Revise the problem and questions after Week 6. For each question, identify the data, proof or other evidence you would need to answer it."],
+  "Week 8": ["Develop your methodological argument", "Map each question to a method and a plan for analysing or evaluating the evidence. Compare a plausible alternative and prepare to justify your choices in Week 9."],
+  "Week 11": ["Assemble the complete IRP", "Use the feedback on feasibility to bring the problem, contribution, methods and work plan into one draft. Check that the schedule accounts for dependencies, resources, ethics and planned publications."],
+  "Week 12": ["Share the draft and prepare your peer-review role", "Circulate your complete IRP. Read the proposals assigned to you and prepare each role independently using the shared criteria and role guide."],
+  "Week 14": ["Revise the IRP and prepare the final presentation", "Decide which peer suggestions to act on and revise the proposal. Rehearse your presentation and prepare to explain your choices to the Scientific Committee."]
+};
 
 const readings = [
   ["ellis", "Core", "Ellis & Levy (2008)", "Framework of Problem-Based Research: A Guide for Novice Researchers on the Development of a Research-Worthy Problem", "https://doi.org/10.28945/438", "Use the figures to test the problem statement and the links between questions, methods and conclusions.", "https://inform.nu/Articles/Vol11/ISJv11p017-033Ellis486.pdf"],
