@@ -1,7 +1,6 @@
 /* Thesis Planning uses the Notes header, typography, controls and palette.
    These rules define only the tutorial's activity and diagram layouts. */
 .thesis-planning .notes-header-action { text-decoration: none; }
-.thesis-planning .notes-header-action[aria-current="page"] { color: var(--ink); background: var(--sage); }
 .thesis-planning #main { scroll-margin-block-start: calc(var(--header-height) + .75rem); }
 .thesis-planning .hero { max-width: 76ch; margin-block: 0 clamp(1.4rem, 3vw, 2.4rem); }
 .thesis-planning .hero p { margin: .7rem 0 0; }
@@ -48,7 +47,7 @@
 .thesis-planning .scope-figure { background: var(--peach); }
 .thesis-planning .framework figure h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
 .thesis-planning .framework figure .fine { margin: 0 0 .75rem; }
-.thesis-planning .cycle-track { position: relative; aspect-ratio: 560 / 348; min-height: 215px; }
+.thesis-planning .cycle-track { position: relative; aspect-ratio: 560 / 400; min-height: 340px; }
 .thesis-planning .cycle-track > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .thesis-planning .cycle-track .diagram-node {
   position: absolute; transform: translate(-50%, -50%); justify-content: center;
@@ -72,6 +71,19 @@
 .thesis-planning .concept-detail h2 { font-size: 1.35rem; margin: 0; }
 .thesis-planning .concept-detail p { max-width: 80ch; margin: .45rem 0; }
 .thesis-planning .concept-detail .actions { margin-block: .65rem 0; }
+.thesis-planning .sources-dialog {
+  box-sizing: border-box; width: min(820px, calc(100% - 28px)); max-height: 90dvh;
+  padding: 0; border: 0; background: var(--panel); color: var(--ink); overscroll-behavior: contain;
+}
+.thesis-planning .sources-dialog::backdrop { background: rgba(25, 30, 27, .48); backdrop-filter: blur(3px); }
+.thesis-planning .sources-heading {
+  position: sticky; inset-block-start: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem clamp(1rem, 3vw, 1.75rem); border-bottom: 1px solid var(--line); background: var(--panel);
+}
+.thesis-planning .sources-heading h2 { margin: 0; }
+.thesis-planning .sources-content { padding: .5rem clamp(1rem, 3vw, 1.75rem) 1.5rem; }
+.thesis-planning .sources-content label { font-weight: 650; }
 .thesis-planning .reading-search { max-width: 34rem; margin: .3rem 0 .65rem; display: block; }
 .thesis-planning .reference-list { max-width: 82ch; list-style: none; padding: 0; }
 .thesis-planning .reference-list li { margin: 0 0 1.2rem; padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }

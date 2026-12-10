@@ -22,11 +22,29 @@
       <a class="notes-tab" href="?view=timeline" aria-current="page">Timeline</a>
       <a class="notes-tab" href="?view=explore">Explore</a>
     </nav>
-    <a class="notes-button notes-header-action" id="sources-link" href="?view=sources">Sources</a>
+    <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog">Sources</button>
   </header>
   <main class="notes-container" id="main" tabindex="-1">
     <h1 class="notes-display-title">Thesis Planning</h1>
     <noscript><p>Enable JavaScript to use the activity guide and explore the research diagrams.</p></noscript>
   </main>
+  <dialog class="sources-dialog" id="sources-dialog" aria-labelledby="sources-title">
+    <header class="sources-heading">
+      <h2 class="notes-title" id="sources-title">Sources</h2>
+      <form method="dialog"><button class="notes-button" type="submit" autofocus>Close</button></form>
+    </header>
+    <div class="sources-content">
+      <p>Find readings by author, title or the kind of research decision you are making.</p>
+      <label for="reading-search">Search readings</label>
+      <input type="search" class="reading-search" id="reading-search">
+      <div class="choices" role="group" aria-label="Filter readings">
+        <button class="notes-button" type="button" data-filter="All" aria-pressed="true">All</button>
+        <button class="notes-button" type="button" data-filter="Core" aria-pressed="false">Core</button>
+        <button class="notes-button" type="button" data-filter="Further" aria-pressed="false">Further</button>
+      </div>
+      <p id="reading-count" class="fine" aria-live="polite"></p>
+      <div id="reading-results"></div>
+    </div>
+  </dialog>
 </body>
 </html>

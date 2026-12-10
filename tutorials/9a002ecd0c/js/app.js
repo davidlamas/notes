@@ -1,12 +1,13 @@
 "use strict";
 
 const main = document.querySelector("#main");
+const sourcesDialog = document.querySelector("#sources-dialog");
+const readingSearch = sourcesDialog.querySelector("#reading-search");
 const storageKey = "lusofona-thesis-planning-checklist-v1";
 const completed = new Set(loadChecks());
 const roleNotes = {};
 let activeRole = "presenter";
 let filter = "All";
-let query = "";
 
 function loadChecks() {
   try {
@@ -37,11 +38,11 @@ function readRoute() {
   const selection = params.get("sel") || "";
   const stage = stages.find(entry => entry.id === selection);
   if (view === "activity" && stage) return { view, selection, stage };
-  if (["explore", "sources", "irp", "assessment"].includes(view)) return { view, selection };
+  if (["explore", "irp", "assessment"].includes(view)) return { view, selection };
   return { view: "timeline", selection: "" };
 }
 function markNavigation(view) {
-  document.querySelectorAll("#view-switch a, #sources-link").forEach(link => {
+  document.querySelectorAll("#view-switch a").forEach(link => {
     const target = new URL(link.href).searchParams.get("view");
     if (target === (view === "activity" ? "timeline" : view)) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -95,16 +96,16 @@ function diagramFigure(id, selected) {
     (id === "scope" ? ", which they adapted from Creswell (2005)" : "") +
     '. <a href="' + readings[0][6] + "#page=" + diagram.page + '">Open the original figure</a>.</figcaption>';
   const diagramNotes = id === "cycle"
-    ? 'Questions follow from the goals and address the research problem. Methods generate results, which support conclusions and answer the questions. Literature informs every part.'
+    ? 'Goals guide the research questions, and refining the questions can reshape the goals. The questions address the research problem. Methods generate results that support conclusions and answer the questions. Literature informs every part.'
     : 'Narrow the topic into a research problem. State a goal that addresses it and turn that goal into an answerable research question.';
-  const drawing = '<svg viewBox="0 0 560 348" aria-hidden="true" focusable="false"><defs>' +
+  const drawing = '<svg viewBox="0 0 560 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>' +
     '<marker id="cycle-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">' +
     '<path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor"/></marker></defs>' +
     '<g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#cycle-arrow)">' +
-    '<path d="M322 34 Q382 39 404 60"/><path d="M479 109 Q504 151 476 198"/>' +
-    '<path d="M416 251 Q375 294 318 300"/><path d="M242 300 Q171 292 141 251"/>' +
-    '<path d="M89 194 Q46 95 161 59 Q262 16 373 62"/><path d="M377 105 L338 141"/>' +
-    '<path d="M347 153 L389 113"/></g></svg>';
+    '<path d="M270 65 V95"/><path d="M290 95 V65"/>' +
+    '<path d="M270 153 V183"/><path d="M290 183 V153"/>' +
+    '<path d="M365 130 Q445 152 452 228"/><path d="M435 292 Q405 346 364 357"/>' +
+    '<path d="M196 357 Q136 346 112 292"/><path d="M101 227 Q83 151 195 130"/></g></svg>';
   const diagramContent = id === "cycle"
     ? '<div class="cycle-track">' + drawing + diagram.nodes.slice(0, -1).map(node => diagramNode(id, node, selected)).join("") +
       '</div>' + diagramNode(id, diagram.nodes.at(-1), selected)
@@ -198,22 +199,14 @@ function updateRole() {
     '</button></div>';
   work.querySelectorAll("[data-note]").forEach(field => { field.value = notes[Number(field.dataset.note)] || ""; });
 }
-function bibliography() {
-  return header("Sources", "", "Find readings by author, title or the kind of research decision you are making.") +
-    '<label for="reading-search">Search readings</label><input type="search" class="reading-search" id="reading-search">' +
-    '<div class="choices" role="group" aria-label="Filter readings">' +
-    ["All", "Core", "Further"].map(label => '<button class="notes-button" type="button" data-filter="' + label +
-      '" aria-pressed="' + (label === "All") + '">' + label + "</button>").join("") +
-    '</div><p id="reading-count" class="fine" aria-live="polite"></p><div id="reading-results"></div>';
-}
 function updateBibliography() {
-  const results = document.querySelector("#reading-results");
-  if (!results) return;
+  const results = sourcesDialog.querySelector("#reading-results");
+  const query = readingSearch.value.trim().toLowerCase();
   const items = readings.filter(reading => (filter === "All" || reading[1] === filter) &&
-    [reading[2], reading[3], reading[5]].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+    [reading[2], reading[3], reading[5]].join(" ").toLowerCase().includes(query));
   items.sort((a, b) => citationDetails[a[0]][0].localeCompare(citationDetails[b[0]][0], "en"));
-  document.querySelector("#reading-count").textContent = items.length + (items.length === 1 ? " reading" : " readings");
-  document.querySelectorAll("[data-filter]").forEach(button =>
+  sourcesDialog.querySelector("#reading-count").textContent = items.length + (items.length === 1 ? " reading" : " readings");
+  sourcesDialog.querySelectorAll("[data-filter]").forEach(button =>
     button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
   results.innerHTML = items.length ? '<ul class="reference-list" role="list">' +
     items.map(([id, , , , url, use, pdf]) => {
@@ -262,15 +255,11 @@ function assessment() {
 }
 function render(focus = false) {
   const { view, selection, stage } = readRoute();
-  const pages = { timeline: overview, explore, sources: bibliography, irp, assessment };
+  const pages = { timeline: overview, explore, irp, assessment };
   markNavigation(view);
   main.innerHTML = stage ? activity(stage) : pages[view](selection);
   if (view === "explore") updateConcept(selection);
   if (stage?.id === "peer") updateRole();
-  if (view === "sources") {
-    document.querySelector("#reading-search").value = query;
-    updateBibliography();
-  }
   if (focus) {
     window.scrollTo(0, 0);
     main.focus({preventScroll: true});
@@ -298,12 +287,15 @@ function downloadRole() {
     (notes[index]?.trim() || "> " + hint) + "\n").join("\n");
   download(activeRole + "-peer-review.md", "# " + role.title + "\n\n" + content);
 }
-main.addEventListener("input", event => {
-  const field = event.target;
-  if (field.id === "reading-search") {
-    query = field.value;
+document.querySelector("#sources-open").addEventListener("click", () => sourcesDialog.showModal());
+readingSearch.addEventListener("input", updateBibliography);
+sourcesDialog.querySelectorAll("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    filter = button.dataset.filter;
     updateBibliography();
-  }
+  });
+});
+main.addEventListener("input", ({target: field}) => {
   if (field.matches("[data-note]")) {
     (roleNotes[activeRole] ||= [])[Number(field.dataset.note)] = field.value;
   }
@@ -321,10 +313,6 @@ main.addEventListener("click", event => {
   if (button.dataset.role) {
     activeRole = button.dataset.role;
     updateRole();
-  }
-  if (button.dataset.filter) {
-    filter = button.dataset.filter;
-    updateBibliography();
   }
   if (button.dataset.template) downloadActivity(stages.find(stage => stage.id === button.dataset.template));
   if (button.hasAttribute("data-export-role")) downloadRole();
@@ -344,3 +332,5 @@ document.addEventListener("click", event => {
 });
 window.addEventListener("popstate", () => render(true));
 render();
+updateBibliography();
+if (new URLSearchParams(location.search).get("view") === "sources") sourcesDialog.showModal();

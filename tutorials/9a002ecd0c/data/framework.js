@@ -8,11 +8,11 @@ const researchDiagrams = {
     page: 3,
     nodes: [
       ["goal", "Goals", 50, 9],
-      ["questions", "Research questions", 76, 25],
+      ["questions", "Research questions", 50, 31],
       ["methods", "Methodology", 80, 65],
-      ["results", "Results", 50, 87],
+      ["results", "Results", 50, 90],
       ["conclusions", "Conclusions", 20, 65],
-      ["problem", "Research problem", 50, 46],
+      ["problem", "Research problem", 50, 53],
       ["literature", "Literature review"]
     ]
   },
