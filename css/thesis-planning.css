@@ -12,11 +12,20 @@
 .thesis-planning .actions .primary { background: var(--sage); }
 .thesis-planning .actions .primary:hover { background: var(--ochre); }
 .thesis-planning .schedule { max-width: 79rem; }
-.thesis-planning .schedule > h2 { margin: 0 0 .25rem; }
+.thesis-planning .schedule > h1 { margin: 0 0 .55rem; }
 .thesis-planning .schedule > .fine { margin: 0 0 1.4rem; }
+.thesis-planning .goal-content { max-width: 62rem; }
+.thesis-planning .goal-section { scroll-margin-block-start: calc(var(--header-height) + .75rem); }
+.thesis-planning .goal-section + .goal-section { margin-block-start: 2rem; }
+.thesis-planning .goal-section h2 { margin: 0 0 .55rem; }
+.thesis-planning .goal-section p { max-width: 76ch; }
+.thesis-planning .goal-process { max-width: 76ch; padding-inline-start: 1.45rem; }
+.thesis-planning .goal-process li + li { margin-block-start: .9rem; }
+.thesis-planning .goal-process h3 { margin: 0; font-size: 1rem; }
+.thesis-planning .goal-process p { margin: .25rem 0 0; }
 .thesis-planning .timeline-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.25rem; }
 .thesis-planning .timeline-phase + .timeline-phase { margin-block-start: 1.6rem; }
-.thesis-planning .timeline-phase h3 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.4rem); }
+.thesis-planning .timeline-phase h2 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.4rem); }
 .thesis-planning .timeline-weeks { list-style: none; padding: 0; margin: .65rem 0 0; border-top: 1px solid var(--control-line); }
 .thesis-planning .timeline-week {
   display: grid; grid-template-columns: minmax(4.5rem, 1fr) minmax(0, 5fr); gap: .65rem;
@@ -40,8 +49,8 @@
   padding: clamp(.85rem, 2vw, 1.35rem); border: 1px solid var(--control-line); background: var(--panel);
   scroll-margin-block-start: calc(var(--header-height) + .75rem);
 }
-.thesis-planning .timeline-detail h3 { margin: .3rem 0 .45rem; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.15; }
-.thesis-planning .timeline-detail h4 { margin: .85rem 0 .2rem; font-size: .9rem; }
+.thesis-planning .timeline-detail h2 { margin: .3rem 0 .45rem; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.15; }
+.thesis-planning .timeline-detail h3 { margin: .85rem 0 .2rem; font-size: .9rem; }
 .thesis-planning .timeline-detail p { margin: .35rem 0; }
 .thesis-planning .timeline-detail ul { margin: .35rem 0 0; padding-inline-start: 1.2rem; }
 .thesis-planning .timeline-session-plan { margin-block-start: 1rem; }

@@ -57,8 +57,9 @@ function readRoute() {
   const selection = params.get("sel") || "";
   const stage = stages.find(entry => entry.id === selection);
   if (view === "activity" && stage) return { view, selection, stage };
-  if (["explore", "irp", "assessment"].includes(view)) return { view, selection };
-  return { view: "timeline", selection: view === "timeline" ? selection : "" };
+  if (["timeline", "explore"].includes(view)) return { view, selection };
+  const section = view === "goal" ? selection : view;
+  return { view: "goal", selection: ["irp", "assessment"].includes(section) ? section : "" };
 }
 function markNavigation(view) {
   document.querySelectorAll("#view-switch a").forEach(link => {
@@ -87,14 +88,11 @@ function timelineCard({id, week, title, timing, stage}) {
 }
 function overview() {
   const phases = semesterPhases.map(({title, first, last}) => `<section class="timeline-phase" aria-labelledby="phase-${first}">
-    <p class="notes-label">Weeks ${first}–${last}</p><h3 id="phase-${first}">${title}</h3>
+    <p class="notes-label">Weeks ${first}–${last}</p><h2 id="phase-${first}">${title}</h2>
     <ol class="timeline-weeks" role="list" start="${first}">${timelineWeeks.slice(first - 1, last).map(timelineCard).join("")}</ol>
   </section>`).join("");
-  return header("Thesis planning", "Year 1 · Semester 2 · 20 ECTS",
-    "Develop your Individual Research Plan (IRP) from the first pitch to the Scientific Committee seminar.",
-    true, '<div class="actions">' + navigateLink("irp", "IRP structure") + navigateLink("assessment", "Assessment") + "</div>") +
-    `<section class="schedule" aria-labelledby="route-title"><h2 id="route-title">Semester timeline</h2>
-      <p class="fine">30 academic contact hours. The Easter break falls between teaching weeks 6 and 7.</p>
+  return `<section class="schedule" aria-labelledby="route-title"><h1 class="notes-title" id="route-title">Semester timeline</h1>
+      <p class="fine">30 academic contact hours in ten three-hour blocks.</p>
       <div class="timeline-layout"><div>${phases}</div><div id="timeline-preview">
         <aside class="timeline-detail" id="week-detail" aria-labelledby="week-detail-title" aria-live="polite" tabindex="0"></aside>
       </div></div></section>`;
@@ -110,14 +108,14 @@ function updateTimelineDetails(selection, showPreview = false) {
     else link.removeAttribute("aria-current");
   });
   if (stage) {
-    detail.innerHTML = `<p class="notes-label">${week} · ${timing}</p><h3 id="week-detail-title">${title}</h3>
+    detail.innerHTML = `<p class="notes-label">${week} · ${timing}</p><h2 id="week-detail-title">${title}</h2>
       <p>${stage.lead}</p><p>${navigateLink("activity", "Open the full session", stage.id, "notes-button")}</p>
-      <div class="timeline-session-plan">${sessionPlan(stage, "h4")}</div>
-      <h4>What you should have</h4><p>${stage.output}</p>
-      <h4>Read for this stage</h4>${readingLinks(stage.reading)}`;
+      <div class="timeline-session-plan">${sessionPlan(stage, "h3")}</div>
+      <h3>What you should have</h3><p>${stage.output}</p>
+      <h3>Read for this stage</h3>${readingLinks(stage.reading)}`;
   } else {
     const next = timelineWeeks.slice(timelineWeeks.indexOf(selected) + 1).find(entry => entry.stage);
-    detail.innerHTML = `<p class="notes-label">After ${week}</p><h3 id="week-detail-title">Next session</h3>
+    detail.innerHTML = `<p class="notes-label">After ${week}</p><h2 id="week-detail-title">Next session</h2>
       <p>${navigateLink("activity", next.week + " · " + next.title, next.stage.id)}</p>`;
   }
   detail.scrollTop = 0;
@@ -229,7 +227,7 @@ function activity(stage) {
         (completed.has(key) ? " checked" : "") + "><span>" + item + "</span></label>";
     }).join("") + '</fieldset><div class="actions"><button type="button" class="notes-button" data-template="' + stage.id +
     '">Download activity template</button>' +
-    (next ? navigateLink("activity", "Next activity: " + next.name, next.id) : navigateLink("irp", "Review the IRP structure")) +
+    (next ? navigateLink("activity", "Next activity: " + next.name, next.id) : navigateLink("goal", "Review the IRP structure", "irp")) +
     "</div>" +
     (stage.diagram ? '<p>' + navigateLink("explore", stage.diagram === "cycle" ? "Explore the problem-based research cycle" :
       "Explore the path from topic to research question", stage.diagram === "cycle" ? "cycle-methods" : "scope-problem") + "</p>" : "") +
@@ -292,6 +290,21 @@ function updateBibliography() {
         (pdf ? ' <a href="' + pdf + '">Full text (PDF)</a>.' : "") + "</p></li>";
     }).join("") + "</ul>" : "<p>No readings match your search.</p>";
 }
+function goal() {
+  const phases = [
+    ["Start with your proposal and MII work", "Revisit the preliminary proposal from your application and the methodological framework you developed in Research and Innovation Methodologies (MII). Use them to prepare your initial pitch."],
+    ["Develop a feasible research plan", "Work independently in consultation with your supervisors. Use the contact sessions to get feedback on the research problem and contribution, the evidence needed to answer your questions, and the feasibility of the work and publication plans."],
+    ["Review and revise", "Share your complete IRP with three peers. One presents it as if it were their own, and two assess it independently against shared criteria. Use their feedback to revise the plan."],
+    ["Present and defend", "Present the revised IRP at the final seminar. Explain your scientific and methodological choices and discuss the plan’s limitations with the Scientific Committee."]
+  ];
+  return header("Thesis planning", "", "Develop your Individual Research Plan (IRP) from the first pitch to the Scientific Committee seminar.", true,
+    '<div class="actions">' + navigateLink("goal", "IRP structure", "irp") + navigateLink("goal", "Assessment", "assessment") + "</div>") +
+    '<div class="goal-content"><section class="goal-section" aria-labelledby="goal-process-title">' +
+    '<h2 id="goal-process-title">How the course works</h2><ol class="goal-process">' +
+    phases.map(([title, detail]) => '<li><h3>' + title + '</h3><p>' + detail + '</p></li>').join("") +
+    '</ol><p>' + navigateLink("timeline", "Open the semester timeline", "", "notes-button") + '</p></section>' +
+    irp() + assessment() + '</div>';
+}
 function irp() {
   const sections = [
     ["Identification", "Give the project title, your details and your supervisors."],
@@ -305,31 +318,38 @@ function irp() {
     ["Publication plan", "For each planned publication, identify the focus, its link to the research and the expected submission period."],
     ["References", "List the works cited in the plan in APA style."]
   ];
-  return header("IRP structure", "", "Use these sections to assemble the draft shared in Week 12 and the version discussed with the Scientific Committee.") +
-    '<div class="actions"><button type="button" class="notes-button" id="irp-download">Download IRP outline</button></div><section aria-label="IRP sections">' +
+  return '<section class="goal-section" id="goal-irp" aria-labelledby="goal-irp-title">' +
+    '<h2 id="goal-irp-title" tabindex="-1">IRP structure</h2>' +
+    '<p>Use these sections to assemble the draft shared in Week 12 and the version discussed with the Scientific Committee.</p>' +
+    '<div class="actions"><button type="button" class="notes-button" id="irp-download">Download IRP outline</button></div>' +
     sections.map(([title, detail], index) => "<details" + (index === 0 ? " open" : "") + "><summary>" + title +
       "</summary><p>" + detail + "</p></details>").join("") +
-    '<p class="fine">Based on the Doctoral Programme in Informatics regulations, Annex II, section 3.</p></section>' +
-    '<p>' + navigateLink("explore", "Explore the research framework") + "</p>";
+    '<p class="fine">Based on the Doctoral Programme in Informatics regulations, Annex II, section 3.</p>' +
+    '<p>' + navigateLink("explore", "Explore the research framework") + '</p></section>';
 }
 function assessment() {
   const rows = [
-    ["Four interim presentations", "20%", "5% each in Weeks 3, 6, 9 and 10. The criteria follow the focus of each activity."],
-    ["Peer review work", "15%", "5% for presenting a peer’s proposal and 5% for each of two independent reviews."],
-    ["Written IRP", "40%", "Problem and contribution, methodological coherence, feasibility and revision in light of feedback."],
-    ["Final presentation", "10%", "Clear, well-structured account of the research plan."],
-    ["Discussion with the Scientific Committee", "15%", "Ability to answer questions and justify the choices and limitations of the research."]
+    ["Initial pitch · Week 3", "5%", "Clarity of the research intentions and their connection to the application proposal and MII work."],
+    ["Problem and contribution · Week 6", "5%", "Justification of the research problem and clarity of the research questions and intended contribution."],
+    ["Method and evidence · Week 9", "5%", "Justification of the methodology and suitability of the planned evidence for answering the research questions."],
+    ["Feasibility and work plan · Week 10", "5%", "Feasibility of the work plan, timeline and proposed publications."],
+    ["Peer review work", "15%", "5% for accurately and clearly presenting a peer’s proposal as your own. Each independent review is worth 5%, based on how it applies the shared criteria, supports its judgements and offers actionable suggestions."],
+    ["Written IRP", "40%", "Justification of the problem and contribution, coherence between questions, methodology and evidence, feasibility of the work and publication plans, and quality of revisions in light of feedback."],
+    ["Final seminar presentation", "10%", "Clarity, structure and ability to summarise the problem, contribution and research design."],
+    ["Discussion with the Scientific Committee", "15%", "Ability to answer questions, justify scientific and methodological choices, and discuss limitations and their implications for the plan."]
   ];
-  return header("Assessment", "", "Proposed weighting, subject to confirmation in the course specification.") +
+  return '<section class="goal-section" id="goal-assessment" aria-labelledby="goal-assessment-title">' +
+    '<h2 id="goal-assessment-title" tabindex="-1">Assessment</h2>' +
+    '<p>Assessment is individual. The weights below are proposed in the course specification.</p>' +
     '<div class="notes-scroll"><table class="notes-table"><thead><tr><th scope="col">Component</th><th scope="col">Weight</th><th scope="col">Criteria</th></tr></thead><tbody>' +
     rows.map(([name, weight, criteria]) => '<tr><th scope="row">' + name + "</th><td>" + weight + "</td><td>" +
       criteria + "</td></tr>").join("") +
     '</tbody><tfoot><tr><th scope="row">Total</th><td>100%</td><td></td></tr></tfoot></table></div>' +
-    '<section><p>After successful completion of the course unit, the IRP is submitted to the Scientific Committee for formal approval under the applicable programme procedures.</p></section>';
+    '<p>After successfully completing the course, submit your IRP to the Scientific Committee for formal review and approval under the programme procedures.</p></section>';
 }
 function render(focus = false) {
   const { view, selection, stage } = readRoute();
-  const pages = { timeline: overview, explore, irp, assessment };
+  const pages = { goal, timeline: overview, explore };
   markNavigation(view);
   main.innerHTML = stage ? activity(stage) : pages[view](selection);
   if (view === "timeline") updateTimelineDetails(selection);
@@ -341,6 +361,11 @@ function render(focus = false) {
   }
   if (view === "timeline" && selection) {
     main.querySelector('[data-timeline-week][aria-current="true"]').scrollIntoView({block: "nearest"});
+  }
+  if (view === "goal" && selection) {
+    const section = main.querySelector("#goal-" + selection);
+    if (focus) section.querySelector("h2").focus({preventScroll: true});
+    section.scrollIntoView({block: "start"});
   }
 }
 function download(name, content) {
@@ -396,7 +421,7 @@ main.addEventListener("click", event => {
   if (button.dataset.template) downloadActivity(stages.find(stage => stage.id === button.dataset.template));
   if (button.hasAttribute("data-export-role")) downloadRole();
   if (button.id === "irp-download") {
-    const headings = [...main.querySelectorAll("details summary")].map(summary => "## " + summary.textContent);
+    const headings = [...main.querySelectorAll("#goal-irp details summary")].map(summary => "## " + summary.textContent);
     download("individual-research-plan-outline.md", "# Individual Research Plan\n\n" + headings.join("\n\n\n") + "\n");
   }
 });

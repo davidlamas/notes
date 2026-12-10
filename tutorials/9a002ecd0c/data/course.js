@@ -57,7 +57,7 @@ const stages = [
   {
     id: "peer", week: "Week 13", hours: "2 × 3 h", name: "Peer review",
     lead: "See how your proposal reads to others, practise reviewing independent work and turn feedback into revisions.",
-    before: ["Week 12. Share your complete IRP for independent reading. Each proposal is assigned to three peers.", "Prepare the role assigned to you using the presenter or independent reviewer workspace below."],
+    before: ["Week 12. Share your complete IRP for independent reading. Each proposal is assigned to three peers.", "Use the peer review workspace to prepare the role assigned to you."],
     during: ["Week 13. One colleague presents the proposal on behalf of the author as if it were their own. Two other colleagues then present independent reviews using the shared criteria.", "The author listens for differences in interpretation, asks for clarification and notes the revisions that matter most."],
     after: ["Week 14. Decide which changes to make and why. Revise the IRP and prepare it for the Scientific Committee."],
     output: "A peer presentation and two independent reviews per proposal, followed by a revised IRP.",
