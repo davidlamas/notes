@@ -1,0 +1,112 @@
+/* Thesis planning uses the Notes header, typography, controls and palette.
+   These rules define only the tutorial's activity and diagram layouts. */
+.thesis-planning .notes-header-action { text-decoration: none; }
+.thesis-planning #main { scroll-margin-block-start: calc(var(--header-height) + .75rem); }
+.thesis-planning .hero { max-width: 76ch; margin-block: 0 clamp(1.4rem, 3vw, 2.4rem); }
+.thesis-planning .hero p { margin: .7rem 0 0; }
+.thesis-planning .hero .lead { max-width: 65ch; font-size: clamp(1rem, 1.4vw, 1.22rem); }
+.thesis-planning .hero .actions,
+.thesis-planning .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; margin-block: 1.15rem; }
+.thesis-planning .hero .actions { margin-bottom: 0; }
+.thesis-planning .notes-button { display: inline-flex; align-items: center; text-decoration: none; }
+.thesis-planning .actions .primary { background: var(--sage); }
+.thesis-planning .actions .primary:hover { background: var(--ochre); }
+.thesis-planning .schedule { max-width: 72rem; }
+.thesis-planning .schedule .notes-table { font-size: 1rem; }
+.thesis-planning .schedule .notes-table th { font-weight: 650; }
+.thesis-planning .schedule .notes-table th:first-child { white-space: nowrap; }
+.thesis-planning .schedule .independent-row { background: var(--lilac); }
+.thesis-planning .schedule .independent-task { max-width: 64ch; margin: .25rem 0 0; }
+.thesis-planning .schedule .notes-table a { color: var(--ink); }
+.thesis-planning .fine, .thesis-planning .week { color: var(--muted); font-size: .9rem; }
+.thesis-planning .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 2rem; }
+.thesis-planning .activity-heading, .thesis-planning .workspace h2, .thesis-planning .framework h2 { margin: 0 0 .45rem; }
+.thesis-planning .activity-heading { font-size: 1rem; }
+.thesis-planning .activity-grid ul { padding-inline-start: 1.25rem; margin-block: .4rem .8rem; }
+.thesis-planning .activity-grid li + li { margin-top: .35rem; }
+.thesis-planning .deliverable { background: var(--sage); padding: .8rem 1rem; align-self: start; }
+.thesis-planning .deliverable p { margin: 0; }
+.thesis-planning .workspace { background: var(--lilac); padding: clamp(1rem, 3vw, 1.65rem); margin-block: 1.6rem; }
+.thesis-planning .workspace label { display: block; font-weight: 650; margin: .85rem 0 .18rem; }
+.thesis-planning textarea, .thesis-planning input[type="search"] {
+  width: 100%; background: var(--panel); color: var(--ink); border: 1px solid var(--control-line); padding: .5rem .65rem;
+}
+.thesis-planning textarea { min-height: 4.2rem; resize: vertical; }
+.thesis-planning .workspace details { margin-top: .8rem; }
+.thesis-planning .choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+.thesis-planning .checks { padding: 0; border: 0; margin: 1.25rem 0; }
+.thesis-planning .checks legend { font-weight: 740; padding: 0; margin-bottom: .35rem; }
+.thesis-planning .checks label { display: flex; align-items: flex-start; gap: .65rem; padding: .4rem 0; }
+.thesis-planning .checks input { inline-size: 1.05rem; block-size: 1.05rem; margin-top: .25rem; flex-shrink: 0; accent-color: var(--accent); }
+.thesis-planning .activity-nav a { display: block; margin-block: .45rem; }
+.thesis-planning .activity-nav a[aria-current="page"] { font-weight: 750; color: var(--ink); }
+.thesis-planning .framework { max-width: 79rem; }
+.thesis-planning .framework-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.2rem; }
+.thesis-planning .framework figure { margin: 0; padding: clamp(.85rem, 2vw, 1.4rem); min-width: 0; }
+.thesis-planning .cycle-figure { background: var(--blue); }
+.thesis-planning .scope-figure { background: var(--peach); }
+.thesis-planning .framework figure h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+.thesis-planning .framework figure .fine { margin: 0 0 .75rem; }
+.thesis-planning .cycle-track { position: relative; aspect-ratio: 560 / 400; min-height: 340px; }
+.thesis-planning .cycle-track > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.thesis-planning .cycle-track .diagram-node {
+  position: absolute; transform: translate(-50%, -50%); justify-content: center;
+  width: max-content; max-width: 29%; min-height: 2.5rem; padding: .34rem .45rem; text-align: center; line-height: 1.2;
+}
+.thesis-planning .diagram-node[aria-current="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.thesis-planning .foundation-node { display: flex; justify-content: center; margin-top: .45rem; background: var(--sage); }
+.thesis-planning .scope-flow { list-style: none; padding: 0; margin: .95rem auto; max-width: 17rem; }
+.thesis-planning .scope-flow li { display: grid; justify-items: stretch; position: relative; }
+.thesis-planning .scope-flow li + li { padding-top: 1.25rem; }
+.thesis-planning .scope-flow li + li::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 1.25rem; background: var(--control-line);
+}
+.thesis-planning .scope-flow li + li::after {
+  content: ""; position: absolute; top: .7rem; left: calc(50% - .21rem); width: .42rem; height: .42rem;
+  border-right: 1px solid var(--control-line); border-bottom: 1px solid var(--control-line); transform: rotate(45deg);
+}
+.thesis-planning .scope-flow .notes-button { justify-content: center; min-height: 2.65rem; }
+.thesis-planning figcaption { margin-top: .8rem; font-size: .875rem; color: var(--muted); }
+.thesis-planning .concept-detail {
+  margin-block: 1rem 2rem; padding: 1rem 1.2rem; background: var(--sage);
+  scroll-margin-block-start: calc(var(--header-height) + .75rem);
+}
+.thesis-planning .concept-detail h2 { font-size: 1.35rem; margin: 0; }
+.thesis-planning .concept-detail p { max-width: 80ch; margin: .45rem 0; }
+.thesis-planning .concept-detail .actions { margin-block: .65rem 0; }
+.thesis-planning .literature-review-types { max-width: 80ch; padding-inline-start: 1.5rem; }
+.thesis-planning .literature-review-types li + li { margin-block-start: 1.2rem; }
+.thesis-planning .literature-review-types h4 { font-size: 1rem; margin: 0; }
+.thesis-planning .sources-dialog {
+  padding: 0; overscroll-behavior: contain;
+}
+.thesis-planning .sources-heading {
+  position: sticky; inset-block-start: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem clamp(1rem, 3vw, 1.75rem); border-bottom: 1px solid var(--line); background: var(--panel);
+}
+.thesis-planning .sources-heading h2 { margin: 0; }
+.thesis-planning .sources-content { padding: .5rem clamp(1rem, 3vw, 1.75rem) 1.5rem; }
+.thesis-planning .sources-content label { font-weight: 650; }
+.thesis-planning .reading-search { max-width: 34rem; margin: .3rem 0 .65rem; display: block; }
+.thesis-planning .reference-list { max-width: 82ch; list-style: none; padding: 0; }
+.thesis-planning .reference-list li { margin: 0 0 1.2rem; padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
+.thesis-planning .reference-list p { margin: 0; }
+.thesis-planning .reference-list .reading-use { color: var(--muted); text-indent: 0; margin-top: .22rem; }
+.thesis-planning .support-section { margin: 1.35rem 0; }
+.thesis-planning details { margin: .5rem 0; }
+.thesis-planning summary { font-weight: 670; }
+@media (max-width: 52rem) {
+  .thesis-planning .framework-grid { grid-template-columns: 1fr; }
+  .thesis-planning .cycle-track { max-width: 36rem; margin-inline: auto; }
+}
+@media (max-width: 31rem) {
+  .thesis-planning .activity-grid { grid-template-columns: 1fr; }
+  .thesis-planning .schedule .notes-table { font-size: .875rem; }
+  .thesis-planning .schedule .notes-table :is(th, td) { padding-inline: .35rem; }
+  .thesis-planning .framework figure { padding-inline: .65rem; }
+}
+@media print {
+  .thesis-planning .notes-header, .thesis-planning .actions, .thesis-planning .notes-skip { display: none; }
+  .thesis-planning .notes-container { padding: 0; }
+}
