@@ -7,6 +7,24 @@ const literatureReviewSources = new Set(literatureReviewTypes.flatMap(type => ty
 const storageKey = "lusofona-thesis-planning-checklist-v1";
 const completed = new Set(loadChecks());
 const roleNotes = {};
+const compactTimeline = window.matchMedia("(max-width: 46rem)");
+const semesterPhases = [
+  { title: "Frame the research problem", first: 1, last: 6 },
+  { title: "Design the study and plan the work", first: 7, last: 11 },
+  { title: "Review and defend the proposal", first: 12, last: 15 }
+];
+const timelineWeeks = Array.from({length: 15}, (_, index) => {
+  const number = index + 1;
+  const week = "Week " + number;
+  const stage = stages.find(entry => entry.week === week);
+  return {
+    id: "week-" + number,
+    week,
+    stage,
+    title: stage ? stage.name : independentWork[week][0],
+    timing: stage ? stage.hours : "Independent work"
+  };
+});
 let activeRole = "presenter";
 let filter = "All";
 
@@ -40,7 +58,7 @@ function readRoute() {
   const stage = stages.find(entry => entry.id === selection);
   if (view === "activity" && stage) return { view, selection, stage };
   if (["explore", "irp", "assessment"].includes(view)) return { view, selection };
-  return { view: "timeline", selection: "" };
+  return { view: "timeline", selection: view === "timeline" ? selection : "" };
 }
 function markNavigation(view) {
   document.querySelectorAll("#view-switch a").forEach(link => {
@@ -55,32 +73,53 @@ function header(title, eyebrow, lead, isHome = false, actions = "") {
     '<h1 class="' + (isHome ? "notes-display-title" : "notes-title") + '">' + title + "</h1>" +
     (lead ? '<p class="lead">' + lead + "</p>" : "") + actions + "</header>";
 }
+function timelineCard({id, week, title, timing, stage}) {
+  const done = stage?.check.every((_, index) => completed.has(stage.id + ":" + index));
+  return `<li class="timeline-week" id="${id}">
+    <span class="timeline-week-number">${week}</span>
+    <a class="timeline-card${stage ? "" : " independent-week"}" href="${routeUrl("timeline", id)}"
+      data-timeline-week="${id}" aria-controls="week-detail">
+      <span class="sr-only">${week}. </span><strong>${title}</strong>
+      <span class="fine">${timing}${done ? " · Checklist complete" : ""}</span>
+    </a></li>`;
+}
 function overview() {
-  const stagesByWeek = new Map(stages.map(stage => [stage.week, stage]));
-  const rows = Array.from({ length: 15 }, (_, index) => {
-    const week = "Week " + (index + 1);
-    const stage = stagesByWeek.get(week);
-    if (!stage) {
-      const [title, description] = independentWork[week];
-      return '<tr class="independent-row"><th scope="row">' + week + '</th><td><strong>' + title + '</strong>' +
-        '<p class="independent-task">' + description + '</p></td><td>Independent work</td></tr>';
-    }
-    const status = stage.check.every((_, index) => completed.has(stage.id + ":" + index));
-    const label = stage.name + (status ? ' <span aria-label="Checklist complete">✓</span>' : "");
-    return '<tr><th scope="row">' + week + '</th><td><strong>' + navigateLink("activity", label, stage.id) +
-      '</strong></td><td>' + stage.hours + '</td></tr>';
-  });
+  const phases = semesterPhases.map(({title, first, last}) => `<section class="timeline-phase" aria-labelledby="phase-${first}">
+    <p class="notes-label">Weeks ${first}–${last}</p><h3 id="phase-${first}">${title}</h3>
+    <ol class="timeline-weeks" role="list" start="${first}">${timelineWeeks.slice(first - 1, last).map(timelineCard).join("")}</ol>
+  </section>`).join("");
   return header("Thesis planning", "Year 1 · Semester 2 · 20 ECTS",
     "Develop your Individual Research Plan (IRP) from the first pitch to the Scientific Committee seminar.",
     true, '<div class="actions">' + navigateLink("irp", "IRP structure") + navigateLink("assessment", "Assessment") + "</div>") +
-    '<section class="schedule" aria-labelledby="route-title"><h2 id="route-title">Semester timeline</h2>' +
-    '<div class="notes-scroll"><table class="notes-table"><thead><tr><th scope="col">Week</th><th scope="col">Activity</th>' +
-    '<th scope="col">Session</th></tr></thead><tbody>' + rows.join("") + "</tbody></table></div>" +
-    '<p class="fine">Shaded rows show independent work. The sessions total 30 academic contact hours. The Easter break falls between teaching weeks 6 and 7.</p></section>';
+    `<section class="schedule" aria-labelledby="route-title"><h2 id="route-title">Semester timeline</h2>
+      <p class="fine">30 academic contact hours. The Easter break falls between teaching weeks 6 and 7.</p>
+      <div class="timeline-layout"><div>${phases}</div><div id="timeline-preview">
+        <aside class="timeline-detail" id="week-detail" aria-labelledby="week-detail-title" aria-live="polite" tabindex="0"></aside>
+      </div></div></section>`;
 }
-function readingLinks(ids) {
+function updateTimelineDetails(selection, showPreview = false) {
+  const {id, week, title, timing, stage} = timelineWeeks.find(entry => entry.id === selection) || timelineWeeks[0];
+  const detail = main.querySelector("#week-detail");
+  const destination = main.querySelector(compactTimeline.matches ? "#" + id : "#timeline-preview");
+  if (detail.parentElement !== destination) destination.append(detail);
+  main.querySelectorAll("[data-timeline-week]").forEach(link => {
+    if (link.dataset.timelineWeek === id) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+  const content = stage ? `<p>${stage.lead}</p>
+    <h4>What you should have</h4><p>${stage.output}</p>
+    <p>${navigateLink("activity", "Open the full session", stage.id, "notes-button")}</p>
+    <h4>Read for this stage</h4>${readingLinks(stage.reading, false)}` : `<p>${independentWork[week][1]}</p>`;
+  detail.innerHTML = `<p class="notes-label">${week} · ${timing}</p><h3 id="week-detail-title">${title}</h3>${content}`;
+  detail.scrollTop = 0;
+  if (showPreview && compactTimeline.matches) {
+    detail.focus({preventScroll: true});
+    detail.scrollIntoView({block: "nearest"});
+  }
+}
+function readingLinks(ids, includeNotes = true) {
   return list(readings.filter(reading => ids.includes(reading[0])).map(reading =>
-    '<a href="' + reading[4] + '">' + reading[2] + '</a> — ' + reading[5]
+    '<a href="' + reading[4] + '">' + reading[2] + '</a>' + (includeNotes ? ' — ' + reading[5] : '')
   ));
 }
 function diagramNode(diagram, node, selected) {
@@ -186,7 +225,7 @@ function activity(stage) {
     '<nav aria-label="Course activities" class="activity-nav">' + stages.map(item =>
       '<a href="' + routeUrl("activity", item.id) + '"' + (item.id === stage.id ? ' aria-current="page"' : '') + ">" +
       item.week + " · " + item.name + "</a>"
-    ).join("") + '</nav><p>' + navigateLink("timeline", "Full timeline") + "</p></aside></div>";
+    ).join("") + '</nav><p>' + navigateLink("timeline", "Full timeline", timelineWeeks.find(entry => entry.stage === stage).id) + "</p></aside></div>";
 }
 function peerWorkspace() {
   return '<section class="workspace" aria-labelledby="peer-title"><h2 id="peer-title">Peer review workspace</h2>' +
@@ -279,11 +318,15 @@ function render(focus = false) {
   const pages = { timeline: overview, explore, irp, assessment };
   markNavigation(view);
   main.innerHTML = stage ? activity(stage) : pages[view](selection);
+  if (view === "timeline") updateTimelineDetails(selection);
   if (view === "explore") updateConcept(selection);
   if (stage?.id === "peer") updateRole();
   if (focus) {
     window.scrollTo(0, 0);
     main.focus({preventScroll: true});
+  }
+  if (view === "timeline" && selection) {
+    main.querySelector('[data-timeline-week][aria-current="true"]').scrollIntoView({block: "nearest"});
   }
 }
 function download(name, content) {
@@ -348,10 +391,18 @@ document.addEventListener("click", event => {
   event.preventDefault();
   const target = new URL(link.href);
   if (location.search !== target.search) history.pushState(null, "", target.search);
-  if (link.dataset.concept) updateConcept(target.searchParams.get("sel") || "", true);
+  if (link.dataset.timelineWeek) updateTimelineDetails(link.dataset.timelineWeek, true);
+  else if (link.dataset.concept) updateConcept(target.searchParams.get("sel") || "", true);
   else render(true);
 });
-window.addEventListener("popstate", () => render(true));
+window.addEventListener("popstate", () => {
+  const {view, selection} = readRoute();
+  if (view === "timeline" && main.querySelector("#week-detail")) updateTimelineDetails(selection);
+  else render(true);
+});
+compactTimeline.addEventListener("change", () => {
+  if (main.querySelector("#week-detail")) updateTimelineDetails(readRoute().selection);
+});
 render();
 updateBibliography();
 if (new URLSearchParams(location.search).get("view") === "sources") sourcesDialog.showModal();

@@ -11,13 +11,36 @@
 .thesis-planning .notes-button { display: inline-flex; align-items: center; text-decoration: none; }
 .thesis-planning .actions .primary { background: var(--sage); }
 .thesis-planning .actions .primary:hover { background: var(--ochre); }
-.thesis-planning .schedule { max-width: 72rem; }
-.thesis-planning .schedule .notes-table { font-size: 1rem; }
-.thesis-planning .schedule .notes-table th { font-weight: 650; }
-.thesis-planning .schedule .notes-table th:first-child { white-space: nowrap; }
-.thesis-planning .schedule .independent-row { background: var(--lilac); }
-.thesis-planning .schedule .independent-task { max-width: 64ch; margin: .25rem 0 0; }
-.thesis-planning .schedule .notes-table a { color: var(--ink); }
+.thesis-planning .schedule { max-width: 79rem; }
+.thesis-planning .schedule > h2 { margin: 0 0 .25rem; }
+.thesis-planning .schedule > .fine { margin: 0 0 1.4rem; }
+.thesis-planning .timeline-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.25rem; }
+.thesis-planning .timeline-phase + .timeline-phase { margin-block-start: 1.6rem; }
+.thesis-planning .timeline-phase h3 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.4rem); }
+.thesis-planning .timeline-weeks { list-style: none; padding: 0; margin: .65rem 0 0; border-top: 1px solid var(--control-line); }
+.thesis-planning .timeline-week {
+  display: grid; grid-template-columns: minmax(4.5rem, 1fr) minmax(0, 5fr); gap: .65rem;
+  align-items: start; padding-block: .6rem; border-bottom: 1px solid var(--line);
+}
+.thesis-planning .timeline-week-number { padding-block-start: .55rem; font-size: .9rem; font-weight: 700; }
+.thesis-planning .timeline-card {
+  display: grid; gap: .15rem; min-width: 0; padding: .5rem .75rem; background: var(--panel);
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  scroll-margin-block-start: calc(var(--header-height) + .75rem);
+}
+.thesis-planning .timeline-card:hover { border-color: var(--ink); }
+.thesis-planning .timeline-card[aria-current="true"] { border-color: var(--ink); box-shadow: inset 3px 0 var(--ink); }
+.thesis-planning .timeline-card.independent-week { background: var(--lilac); }
+.thesis-planning #timeline-preview { position: sticky; top: calc(var(--header-height) + 1rem); align-self: start; min-width: 0; }
+.thesis-planning .timeline-detail {
+  max-height: calc(100dvh - var(--header-height) - 2rem); overflow: auto; overflow-wrap: anywhere;
+  padding: clamp(.85rem, 2vw, 1.35rem); border: 1px solid var(--control-line); background: var(--panel);
+  scroll-margin-block-start: calc(var(--header-height) + .75rem);
+}
+.thesis-planning .timeline-detail h3 { margin: .3rem 0 .45rem; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.15; }
+.thesis-planning .timeline-detail h4 { margin: .85rem 0 .2rem; font-size: .9rem; }
+.thesis-planning .timeline-detail p { margin: .35rem 0; }
+.thesis-planning .timeline-detail ul { margin: .35rem 0 0; padding-inline-start: 1.2rem; }
 .thesis-planning .fine, .thesis-planning .week { color: var(--muted); font-size: .9rem; }
 .thesis-planning .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 2rem; }
 .thesis-planning .activity-heading, .thesis-planning .workspace h2, .thesis-planning .framework h2 { margin: 0 0 .45rem; }
@@ -100,10 +123,14 @@
   .thesis-planning .framework-grid { grid-template-columns: 1fr; }
   .thesis-planning .cycle-track { max-width: 36rem; margin-inline: auto; }
 }
+@media (max-width: 46rem) {
+  .thesis-planning .timeline-layout { display: block; }
+  .thesis-planning .timeline-detail { grid-column: 2; max-height: none; }
+  .thesis-planning #timeline-preview:empty { display: none; }
+}
 @media (max-width: 31rem) {
   .thesis-planning .activity-grid { grid-template-columns: 1fr; }
-  .thesis-planning .schedule .notes-table { font-size: .875rem; }
-  .thesis-planning .schedule .notes-table :is(th, td) { padding-inline: .35rem; }
+  .thesis-planning .timeline-week { grid-template-columns: 3.6rem minmax(0, 1fr); gap: .45rem; }
   .thesis-planning .framework figure { padding-inline: .65rem; }
 }
 @media print {
