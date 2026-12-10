@@ -24,13 +24,16 @@
 }
 .thesis-planning .timeline-week-number { padding-block-start: .55rem; font-size: .9rem; font-weight: 700; }
 .thesis-planning .timeline-card {
-  display: grid; gap: .15rem; min-width: 0; padding: .5rem .75rem; background: var(--panel);
-  border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  min-width: 0; background: var(--panel); border: 1px solid var(--line);
+}
+.thesis-planning .timeline-week-link {
+  display: grid; gap: .15rem; padding: .5rem .75rem; color: var(--ink); text-decoration: none;
   scroll-margin-block-start: calc(var(--header-height) + .75rem);
 }
-.thesis-planning .timeline-card:hover { border-color: var(--ink); }
-.thesis-planning .timeline-card[aria-current="true"] { border-color: var(--ink); box-shadow: inset 3px 0 var(--ink); }
+.thesis-planning .timeline-card:has(.timeline-week-link:hover) { border-color: var(--ink); }
+.thesis-planning .timeline-card:has([aria-current="true"]) { border-color: var(--ink); box-shadow: inset 3px 0 var(--ink); }
 .thesis-planning .timeline-card.independent-week { background: var(--lilac); }
+.thesis-planning .timeline-task { margin: 0; padding: 0 .75rem .65rem; max-width: 66ch; font-size: .95rem; }
 .thesis-planning #timeline-preview { position: sticky; top: calc(var(--header-height) + 1rem); align-self: start; min-width: 0; }
 .thesis-planning .timeline-detail {
   max-height: calc(100dvh - var(--header-height) - 2rem); overflow: auto; overflow-wrap: anywhere;

@@ -77,11 +77,13 @@ function timelineCard({id, week, title, timing, stage}) {
   const done = stage?.check.every((_, index) => completed.has(stage.id + ":" + index));
   return `<li class="timeline-week" id="${id}">
     <span class="timeline-week-number">${week}</span>
-    <a class="timeline-card${stage ? "" : " independent-week"}" href="${routeUrl("timeline", id)}"
-      data-timeline-week="${id}" aria-controls="week-detail">
-      <span class="sr-only">${week}. </span><strong>${title}</strong>
-      <span class="fine">${timing}${done ? " · Checklist complete" : ""}</span>
-    </a></li>`;
+    <div class="timeline-card${stage ? "" : " independent-week"}">
+      <a class="timeline-week-link" href="${routeUrl("timeline", id)}" data-timeline-week="${id}" aria-controls="week-detail">
+        <span class="sr-only">${week}. </span><strong>${title}</strong>
+        <span class="fine">${timing}${done ? " · Checklist complete" : ""}</span>
+      </a>
+      ${stage ? "" : `<p class="timeline-task">${independentWork[week][1]}</p>`}
+    </div></li>`;
 }
 function overview() {
   const phases = semesterPhases.map(({title, first, last}) => `<section class="timeline-phase" aria-labelledby="phase-${first}">
@@ -98,7 +100,8 @@ function overview() {
       </div></div></section>`;
 }
 function updateTimelineDetails(selection, showPreview = false) {
-  const {id, week, title, timing, stage} = timelineWeeks.find(entry => entry.id === selection) || timelineWeeks[0];
+  const selected = timelineWeeks.find(entry => entry.id === selection) || timelineWeeks[0];
+  const {id, week, title, timing, stage} = selected;
   const detail = main.querySelector("#week-detail");
   const destination = main.querySelector(compactTimeline.matches ? "#" + id : "#timeline-preview");
   if (detail.parentElement !== destination) destination.append(detail);
@@ -106,11 +109,16 @@ function updateTimelineDetails(selection, showPreview = false) {
     if (link.dataset.timelineWeek === id) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   });
-  const content = stage ? `<p>${stage.lead}</p>
-    <h4>What you should have</h4><p>${stage.output}</p>
-    <p>${navigateLink("activity", "Open the full session", stage.id, "notes-button")}</p>
-    <h4>Read for this stage</h4>${readingLinks(stage.reading, false)}` : `<p>${independentWork[week][1]}</p>`;
-  detail.innerHTML = `<p class="notes-label">${week} · ${timing}</p><h3 id="week-detail-title">${title}</h3>${content}`;
+  if (stage) {
+    detail.innerHTML = `<p class="notes-label">${week} · ${timing}</p><h3 id="week-detail-title">${title}</h3>
+      <p>${stage.lead}</p><h4>What you should have</h4><p>${stage.output}</p>
+      <p>${navigateLink("activity", "Open the full session", stage.id, "notes-button")}</p>
+      <h4>Read for this stage</h4>${readingLinks(stage.reading, false)}`;
+  } else {
+    const next = timelineWeeks.slice(timelineWeeks.indexOf(selected) + 1).find(entry => entry.stage);
+    detail.innerHTML = `<p class="notes-label">After ${week}</p><h3 id="week-detail-title">Next session</h3>
+      <p>${navigateLink("activity", next.week + " · " + next.title, next.stage.id)}</p>`;
+  }
   detail.scrollTop = 0;
   if (showPreview && compactTimeline.matches) {
     detail.focus({preventScroll: true});
