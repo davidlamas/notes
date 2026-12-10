@@ -111,9 +111,10 @@ function updateTimelineDetails(selection, showPreview = false) {
   });
   if (stage) {
     detail.innerHTML = `<p class="notes-label">${week} · ${timing}</p><h3 id="week-detail-title">${title}</h3>
-      <p>${stage.lead}</p><h4>What you should have</h4><p>${stage.output}</p>
-      <p>${navigateLink("activity", "Open the full session", stage.id, "notes-button")}</p>
-      <h4>Read for this stage</h4>${readingLinks(stage.reading, false)}`;
+      <p>${stage.lead}</p><p>${navigateLink("activity", "Open the full session", stage.id, "notes-button")}</p>
+      <div class="timeline-session-plan">${sessionPlan(stage, "h4")}</div>
+      <h4>What you should have</h4><p>${stage.output}</p>
+      <h4>Read for this stage</h4>${readingLinks(stage.reading)}`;
   } else {
     const next = timelineWeeks.slice(timelineWeeks.indexOf(selected) + 1).find(entry => entry.stage);
     detail.innerHTML = `<p class="notes-label">After ${week}</p><h3 id="week-detail-title">Next session</h3>
@@ -125,9 +126,17 @@ function updateTimelineDetails(selection, showPreview = false) {
     detail.scrollIntoView({block: "nearest"});
   }
 }
-function readingLinks(ids, includeNotes = true) {
+function sessionSections(stage) {
+  return [["Before the session", stage.before], ["In the session", stage.during], ["After the session", stage.after]];
+}
+function sessionPlan(stage, heading) {
+  return sessionSections(stage).map(([label, items]) =>
+    `<div><${heading} class="activity-heading">${label}</${heading}>${list(items)}</div>`
+  ).join("");
+}
+function readingLinks(ids) {
   return list(readings.filter(reading => ids.includes(reading[0])).map(reading =>
-    '<a href="' + reading[4] + '">' + reading[2] + '</a>' + (includeNotes ? ' — ' + reading[5] : '')
+    '<a href="' + reading[4] + '">' + reading[2] + '</a> — ' + reading[5]
   ));
 }
 function diagramNode(diagram, node, selected) {
@@ -211,10 +220,7 @@ function explore(selection) {
 function activity(stage) {
   const next = stages[stages.indexOf(stage) + 1];
   const content =
-    '<div class="activity-grid">' +
-    [["Before the session", stage.before], ["In the session", stage.during], ["After the session", stage.after]].map(([label, items]) =>
-      '<div><h2 class="activity-heading">' + label + "</h2>" + list(items) + "</div>"
-    ).join("") +
+    '<div class="activity-grid">' + sessionPlan(stage, "h2") +
     '<div class="deliverable"><h2 class="activity-heading">What you should have</h2><p>' + stage.output + "</p></div></div>" +
     (stage.id === "peer" ? peerWorkspace() : "") +
     '<fieldset class="checks"><legend>Before you move on</legend>' + stage.check.map((item, index) => {
@@ -348,8 +354,9 @@ function download(name, content) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function downloadActivity(stage) {
-  const headings = [["Before the session", stage.before], ["In the session", stage.during], ["After the session", stage.after]];
-  const sections = headings.map(([label, items]) => "## " + label + "\n\n" + items.map(item => "- [ ] " + item).join("\n")).join("\n\n");
+  const sections = sessionSections(stage).map(([label, items]) =>
+    "## " + label + "\n\n" + items.map(item => "- [ ] " + item).join("\n")
+  ).join("\n\n");
   download(stage.id + "-activity.md", "# " + stage.name + "\n\n" + stage.week + "\n\n" + sections + "\n\n## Notes\n");
 }
 function downloadRole() {

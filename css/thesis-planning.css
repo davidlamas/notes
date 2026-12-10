@@ -44,6 +44,8 @@
 .thesis-planning .timeline-detail h4 { margin: .85rem 0 .2rem; font-size: .9rem; }
 .thesis-planning .timeline-detail p { margin: .35rem 0; }
 .thesis-planning .timeline-detail ul { margin: .35rem 0 0; padding-inline-start: 1.2rem; }
+.thesis-planning .timeline-session-plan { margin-block-start: 1rem; }
+.thesis-planning .timeline-session-plan li + li { margin-block-start: .25rem; }
 .thesis-planning .fine, .thesis-planning .week { color: var(--muted); font-size: .9rem; }
 .thesis-planning .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 2rem; }
 .thesis-planning .activity-heading, .thesis-planning .workspace h2, .thesis-planning .framework h2 { margin: 0 0 .45rem; }
