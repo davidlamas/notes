@@ -148,7 +148,6 @@ function updateConcept(value, moveToDetail = false) {
   detail.innerHTML = '<h2 tabindex="-1">' + concept.label + '</h2><p>' + concept.purpose + '</p>' +
     (isLiterature ? literatureReviewGuide() : '<p><strong>Example.</strong> ' + concept.example + '</p>') +
     '<p><strong>For your IRP.</strong> ' + concept.prompt + '</p><div class="actions">' +
-    (isLiterature ? '<button class="notes-button" type="button" data-literature-sources>Literature review sources</button>' : '') +
     navigateLink("activity", "Open " + stage.name + " (" + stage.week + ")", stage.id) + "</div>";
   if (isLiterature && moveToDetail) {
     detail.querySelector("h2").focus({preventScroll: true});
@@ -338,12 +337,6 @@ main.addEventListener("click", event => {
   }
   if (button.dataset.template) downloadActivity(stages.find(stage => stage.id === button.dataset.template));
   if (button.hasAttribute("data-export-role")) downloadRole();
-  if (button.hasAttribute("data-literature-sources")) {
-    filter = "Literature reviews";
-    readingSearch.value = "";
-    updateBibliography();
-    sourcesDialog.showModal();
-  }
   if (button.id === "irp-download") {
     const headings = [...main.querySelectorAll("details summary")].map(summary => "## " + summary.textContent);
     download("individual-research-plan-outline.md", "# Individual Research Plan\n\n" + headings.join("\n\n\n") + "\n");
