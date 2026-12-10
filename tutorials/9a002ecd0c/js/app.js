@@ -69,7 +69,7 @@ function overview() {
     return '<tr><th scope="row">' + week + '</th><td><strong>' + navigateLink("activity", label, stage.id) +
       '</strong></td><td>' + stage.hours + '</td></tr>';
   });
-  return header("Thesis Planning", "Year 1 · Semester 2 · 20 ECTS",
+  return header("Thesis planning", "Year 1 · Semester 2 · 20 ECTS",
     "Develop your Individual Research Plan (IRP) from the first pitch to the Scientific Committee seminar.",
     true, '<div class="actions">' + navigateLink("irp", "IRP structure") + navigateLink("assessment", "Assessment") + "</div>") +
     '<section class="schedule" aria-labelledby="route-title"><h2 id="route-title">Semester timeline</h2>' +
@@ -235,7 +235,7 @@ function irp() {
     '<div class="actions"><button type="button" class="notes-button" id="irp-download">Download IRP outline</button></div><section aria-label="IRP sections">' +
     sections.map(([title, detail], index) => "<details" + (index === 0 ? " open" : "") + "><summary>" + title +
       "</summary><p>" + detail + "</p></details>").join("") +
-    '<p class="fine">Based on the PhD in Informatics programme regulations, Annex II, section 3.</p></section>' +
+    '<p class="fine">Based on the Doctoral Programme in Informatics regulations, Annex II, section 3.</p></section>' +
     '<p>' + navigateLink("explore", "Explore the research framework") + "</p>";
 }
 function assessment() {
