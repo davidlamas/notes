@@ -329,10 +329,10 @@ function irp() {
 }
 function assessment() {
   const rows = [
-    ["Initial pitch · Week 3", "5%", "Clarity of the research intentions and their connection to the application proposal and MII work."],
-    ["Problem and contribution · Week 6", "5%", "Justification of the research problem and clarity of the research questions and intended contribution."],
-    ["Method and evidence · Week 9", "5%", "Justification of the methodology and suitability of the planned evidence for answering the research questions."],
-    ["Feasibility and work plan · Week 10", "5%", "Feasibility of the work plan, timeline and proposed publications."],
+    ["Initial pitch", "5%", "Clarity of the research intentions and their connection to the application proposal and MII work."],
+    ["Problem and contribution", "5%", "Justification of the research problem and clarity of the research questions and intended contribution."],
+    ["Method and evidence", "5%", "Justification of the methodology and suitability of the planned evidence for answering the research questions."],
+    ["Feasibility and work plan", "5%", "Feasibility of the work plan, timeline and proposed publications."],
     ["Peer review work", "15%", "5% for accurately and clearly presenting a peer’s proposal as your own. Each independent review is worth 5%, based on how it applies the shared criteria, supports its judgements and offers actionable suggestions."],
     ["Written IRP", "40%", "Justification of the problem and contribution, coherence between questions, methodology and evidence, feasibility of the work and publication plans, and quality of revisions in light of feedback."],
     ["Final seminar presentation", "10%", "Clarity, structure and ability to summarise the problem, contribution and research design."],
