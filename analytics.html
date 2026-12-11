@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/site-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/analytics.css">
-  <script defer src="assets/analytics-dashboard.js"></script>
+  <script defer src="assets/analytics-dashboard.js?v=2"></script>
 </head>
 <body class="notes-page notes-canvas notes-analytics">
   <a class="notes-skip" href="#main">Skip to main content</a>
@@ -108,7 +108,7 @@
               <select id="tech-series">
                 <option value="sizes">Screen sizes</option>
                 <option value="browsers">Browsers</option>
-                <option value="languages">Browser languages</option>
+                <option value="systems">Operating systems</option>
               </select>
             </div>
             <div id="tech-data"></div>
@@ -128,7 +128,7 @@
       </div>
       <details class="analytics-access" id="repo-connection">
         <summary>GitHub connection</summary>
-        <p class="analytics-muted" id="repo-key-help">Use a fine-grained GitHub token scoped to <code>davidlamas/notes</code> with Administration set to read-only. The token stays in this tab.</p>
+        <p class="analytics-muted" id="repo-key-help">Use a fine-grained GitHub token scoped to <code>davidlamas/notes</code> with Administration set to read-only. The token stays in this tab. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a GitHub token ↗</a></p>
         <form class="analytics-form" id="repo-form" autocomplete="off">
           <label for="repo-key">GitHub token
             <input type="password" id="repo-key" required spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="repo-key-help">

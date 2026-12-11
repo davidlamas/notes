@@ -18,6 +18,13 @@
     ["/notes/tutorials/950c718fbe/", "Research Proposal"],
     ["/notes/tutorials/9a002ecd0c/", "Thesis Planning"]
   ]);
+  const screenSizes = new Map([
+    ["phone", "Phone-sized screen"],
+    ["tablet", "Tablet-sized screen"],
+    ["desktop", "Desktop-sized screen"],
+    ["desktophd", "Large desktop screen"],
+    ["unknown", "Unknown screen size"]
+  ]);
   const number = new Intl.NumberFormat("en");
   const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   const fullDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -85,7 +92,11 @@
     if (response.status === 401) throw new Error("The service rejected this key or token. Check it and reconnect.");
     if (response.status === 403) throw new Error("The key or token lacks access to these statistics. Check its permissions.");
     if (response.status === 429) throw new Error("The service is temporarily limiting requests. Try again in a minute.");
-    if (!response.ok) throw new Error("The analytics service returned HTTP " + response.status + ".");
+    if (!response.ok) {
+      const error = new Error("The analytics service returned HTTP " + response.status + ".");
+      error.status = response.status;
+      throw error;
+    }
     return response.json();
   }
 
@@ -213,12 +224,16 @@
       const unavailable = [];
       if (pages.length) {
         const scope = { ...params, include_paths: pages.map(row => row.path_id) };
-        for (const name of ["locations", "toprefs", "campaigns", "sizes", "browsers", "languages"]) {
+        for (const name of ["locations", "toprefs", "sizes", "browsers", "systems", "campaigns"]) {
           try {
             dimensions[name] = await readDimension(name, scope, key, signal);
           } catch (error) {
             if (signal.aborted) throw error;
-            unavailable.push(name);
+            if (name === "campaigns" && dimensions.toprefs && [400, 404].includes(error.status)) {
+              dimensions.campaigns = dimensions.toprefs.filter(row => row.ref_scheme === "c");
+            } else {
+              unavailable.push(name);
+            }
           }
         }
       }
@@ -339,11 +354,17 @@
   }
 
   function renderDimension(id, name, empty) {
-    const rows = siteData.dimensions[name] || [];
-    const ranked = name === "toprefs"
-      ? combineRows(rows, row => shortenReferrer(row.name) || "Direct / unknown", row => shortenReferrer(row.name) || "Direct / unknown")
-      : rows;
-    ranking(id, ranked, siteData.unavailable.includes(name) ? "This breakdown could not load." : empty);
+    let rows = siteData.dimensions[name] || [];
+    if (name === "toprefs") {
+      const domain = row => shortenReferrer(row.name) || "Direct / unknown";
+      rows = combineRows(rows.filter(row => row.ref_scheme !== "c"), domain, domain);
+    }
+    if (name === "sizes") {
+      rows = rows.filter(row => row.count > 0)
+        .map(row => ({ ...row, name: row.name || screenSizes.get(row.id) || "Unknown screen size" }))
+        .sort((a, b) => b.count - a.count);
+    }
+    ranking(id, rows, siteData.unavailable.includes(name) ? "This breakdown could not load." : empty);
   }
 
   function renderDiscovery() {
