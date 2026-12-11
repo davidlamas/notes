@@ -78,7 +78,7 @@
 .thesis-planning .activity-nav a { display: block; margin-block: .45rem; }
 .thesis-planning .activity-nav a[aria-current="page"] { font-weight: 750; color: var(--ink); }
 .thesis-planning .framework { max-width: 79rem; }
-.thesis-planning .framework-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.2rem; }
+.thesis-planning .framework-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 1.2rem; }
 .thesis-planning .framework figure { margin: 0; padding: clamp(.85rem, 2vw, 1.4rem); min-width: 0; }
 .thesis-planning .cycle-figure { background: var(--blue); }
 .thesis-planning .scope-figure { background: var(--peach); }

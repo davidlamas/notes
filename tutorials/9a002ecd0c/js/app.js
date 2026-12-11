@@ -246,7 +246,7 @@ function updateConcept(value, moveToDetail = false) {
 function explore() {
   return header("Explore the research framework", "", "Select a concept to open its guide for the Individual Research Plan.") +
     '<section class="framework" aria-label="Problem-based research diagrams"><div class="framework-grid">' +
-    diagramFigure("cycle") + diagramFigure("scope") +
+    diagramFigure("scope") + diagramFigure("cycle") +
     '</div><section id="concept-detail" class="concept-detail" aria-labelledby="concept-title" hidden></section></section>';
 }
 function activity(stage) {
