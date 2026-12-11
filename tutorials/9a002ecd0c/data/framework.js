@@ -90,29 +90,44 @@ const concepts = {
   },
   goal: {
     label: "Research goal",
-    purpose: "The goal states what the study intends to accomplish in response to the problem. Objectives give it more detail and help determine the questions, evidence and work plan.",
+    purpose: "The research goal states what the study aims to establish, explain, design or evaluate in response to the research problem. It sets the scope of what the study promises to achieve. Specific objectives clarify what needs to be established within that scope.",
     sections: [
-      ["From one goal to several objectives", ["State what the study intends to establish, such as a property of a system, an explanation of a phenomenon or the conditions in which a design works.", "Give each objective a distinct purpose. One might define the property or phenomenon. Another might determine under which conditions it occurs or holds. Order the objectives so that later ones can build on what the earlier ones establish.", "Check the set by asking what knowledge would remain missing if you met all the objectives. An objective that names only an activity, such as building a prototype, should say what that activity helps establish."]]
+      ["From one goal to several objectives", [
+        "State the overall goal in one sentence. Name the phenomenon, property or design and specify the users, systems or conditions that bound the claim.",
+        "Give each objective a distinct purpose. One might characterise the phenomenon, while another determines the conditions under which it occurs. If an objective involves building a prototype, say what studying that prototype will help establish."
+      ]],
+      ["From the goal to the research questions", [
+        "For each part of the goal, ask what you would need to find out to achieve it. Use the objectives to frame questions the study can answer. For each question, say what its answer would establish.",
+        "Read the questions together and imagine you have credible answers to all of them. If a necessary part of the goal would remain unresolved, revise the questions. If you can support only a narrower claim, revise the goal and check the questions again."
+      ]]
+    ],
+    examples: [
+      ["Error recovery in public-service forms", "Determine whether adding actionable correction guidance to a generic validation message improves successful recovery for first-time users of public-service forms.", "The goal specifies the comparison, outcome and users. The causal example under Research questions asks whether the proposed change makes a difference. If you can observe only whether users notice the message, narrow the goal to noticeability or plan evidence that captures successful recovery."]
     ],
     references: ["ellis", "baptista"],
-    prompt: "If you achieve this goal, how will it address the problem you identified?",
+    prompt: "What would count as achieving your goal, and what would each research question need to establish to get you there?",
     stage: "pitch"
   },
   questions: {
     label: "Research questions",
-    purpose: "Research questions specify what the study must establish. The type of question helps you decide what evidence would count as an answer.",
+    purpose: "Research questions specify what the study needs to find out to achieve its goal. Each answer should establish something the goal requires. The type of question helps you decide what evidence would count as an answer.",
     examplesHeading: "Types of research question",
     examples: [
       ["Descriptive", "Where do first-time users abandon a public-service form after a validation error?", "An answer characterises what happens. It needs a defined population and records of where users abandon the form."],
       ["Exploratory", "How do first-time users interpret validation messages when they attempt to correct an error?", "An answer describes patterns in users’ interpretations and reasoning. Observations and interviews can help elicit them."],
       ["Associational", "How is successful recovery associated with prior experience using online public-service forms?", "An observational study can estimate the association. Experience may be related to other factors, such as digital literacy."],
-      ["Causal", "Does adding an actionable correction to a generic error message increase successful recovery?", "A controlled comparison can isolate the effect of the correction. Define successful recovery and the comparison conditions in advance."],
+      ["Causal", "Among first-time users of public-service forms, does adding actionable correction guidance to a generic validation message improve successful recovery?", "A controlled comparison can isolate the effect of the correction. Define successful recovery and the comparison conditions in advance."],
       ["Design and evaluation", "Which message and focus-management design helps users recover with a screen reader, and under what conditions?", "The study needs an explicit design rationale and evaluation in relevant tasks, with evidence of how the design performs."],
       ["Analytical", "Under which assumptions does a validation algorithm detect every violation in a specified class of form constraints?", "The answer requires a formal definition, a proof or a counterexample, and an account of the conditions under which it holds."]
     ],
     references: ["ellis", "shaw", "sanders", "alvesson"],
-    sections: [["Test a question before adopting it", ["Define the terms that make a difference to the answer, including what counts as an instance and where a claim would apply. Split compound questions when their parts could receive different answers.", "Write two plausible answers and identify what would distinguish them. A question about differences may need a comparison. A question about causation needs a way to distinguish the proposed cause from alternatives.", "Use a hypothesis for a defensible prediction under specified conditions. A qualitative question can guide inquiry without predicting themes. A formal question may instead specify a conjecture and the conditions for a proof or counterexample."]]],
-    prompt: "Could someone identify what you need to observe or establish to answer this question?",
+    sections: [
+      ["From the research questions back to the goal", [
+        "For each question, name the part of the goal its answer would advance. Reword or remove questions whose answers would have no bearing on the goal.",
+        "Read the questions as a set. If all were answered, what part of the goal would still be open? Add or revise a question if you can obtain the missing evidence. If the study can answer only a narrower question, narrow the goal and review the whole set again."
+      ]],
+      ["Test a question before adopting it", ["Define the terms that make a difference to the answer, including what counts as an instance and where a claim would apply. Split compound questions when their parts could receive different answers.", "Write two plausible answers and identify what would distinguish them. A question about differences may need a comparison. A question about causation needs a way to distinguish the proposed cause from alternatives.", "Use a hypothesis for a defensible prediction under specified conditions. A qualitative question can guide inquiry without predicting themes. A formal question may instead specify a conjecture and the conditions for a proof or counterexample."]]],
+    prompt: "What would each answer contribute to the goal? What would remain unresolved even if every question were answered?",
     stage: "methods"
   },
   methods: {
