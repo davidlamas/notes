@@ -134,24 +134,30 @@ function sessionPlan(stage, heading) {
 }
 function readingLinks(ids) {
   return list(readings.filter(reading => ids.includes(reading[0])).map(reading =>
-    '<a href="' + reading[4] + '">' + reading[2] + '</a> — ' + reading[5]
+    readingLink(reading) + ' — ' + reading[5]
   ));
 }
-function diagramNode(diagram, node, selected) {
+function readingLink(reading) {
+  return '<a href="' + reading[6] + '">' + reading[2] + '</a>';
+}
+function inlineReadings(ids) {
+  return readings.filter(reading => ids.includes(reading[0])).map(readingLink).join(' · ');
+}
+function diagramNode(diagram, node) {
   const [id, label, x, y] = node;
   const position = x == null ? "" : ' style="left:' + x + "%;top:" + y + '%"';
   const foundation = id === "literature" ? " foundation-node" : "";
   return '<a class="notes-button diagram-node' + foundation + '" href="' + routeUrl("explore", diagram + "-" + id) +
-    '" data-diagram="' + diagram + '" data-concept="' + id + '" aria-controls="concept-detail"' +
-    (diagram + "-" + id === selected ? ' aria-current="true"' : "") + position + ">" + label + "</a>";
+    '" data-diagram="' + diagram + '" data-concept="' + id + '" aria-controls="concept-detail" aria-expanded="false"' +
+    position + ">" + label + "</a>";
 }
-function diagramFigure(id, selected) {
+function diagramFigure(id) {
   const diagram = researchDiagrams[id];
   const credit = '<figcaption>Adapted from Ellis and Levy (2008), Figure ' + diagram.figure +
-    (id === "scope" ? ", which they adapted from Creswell (2005)" : "") +
+    (id === "scope" ? ", which they adapted from Creswell (2005)" : ", with Discussion added for this tutorial") +
     '. <a href="' + readings[0][6] + "#page=" + diagram.page + '">Open the original figure</a>.</figcaption>';
   const diagramNotes = id === "cycle"
-    ? 'Goals guide the research questions, and refining the questions can reshape the goals. The questions address the research problem. Methods generate results that support conclusions and answer the questions. Literature informs every part.'
+    ? 'Goals guide questions that address the research problem. Methods produce results. Discussion interprets those results, and conclusions answer the research questions. Literature informs every part.'
     : 'Narrow the topic into a research problem. State a goal that addresses it and turn that goal into an answerable research question.';
   const drawing = '<svg viewBox="0 0 560 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>' +
     '<marker id="cycle-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">' +
@@ -159,12 +165,16 @@ function diagramFigure(id, selected) {
     '<g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#cycle-arrow)">' +
     '<path d="M270 65 V95"/><path d="M290 95 V65"/>' +
     '<path d="M270 153 V183"/><path d="M290 183 V153"/>' +
-    '<path d="M365 130 Q445 152 452 228"/><path d="M435 292 Q405 346 364 357"/>' +
-    '<path d="M196 357 Q136 346 112 292"/><path d="M101 227 Q83 151 195 130"/></g></svg>';
+    '<path d="M365 130 Q445 152 454 222"/><path d="M450 286 Q439 316 408 325"/>' +
+    '<path d="M308 356 H254"/><path d="M156 325 Q112 313 108 287"/>' +
+    '<path d="M99 223 Q83 151 195 130"/></g></svg>';
   const diagramContent = id === "cycle"
-    ? '<div class="cycle-track">' + drawing + diagram.nodes.slice(0, -1).map(node => diagramNode(id, node, selected)).join("") +
-      '</div>' + diagramNode(id, diagram.nodes.at(-1), selected)
-    : '<ol class="scope-flow">' + diagram.nodes.map(node => "<li>" + diagramNode(id, node, selected) + "</li>").join("") + "</ol>";
+    ? '<div class="cycle-track">' + drawing + diagram.nodes.slice(0, -1).map(node => diagramNode(id, node)).join("") +
+      '</div>' + diagramNode(id, diagram.nodes.at(-1))
+    : '<div class="scope-steps"><ol class="scope-flow">' +
+      diagram.nodes.map(node => "<li>" + diagramNode(id, node) + "</li>").join("") +
+      '</ol><div class="scope-scale"><span>General</span><span class="scope-scale-line" aria-hidden="true"></span>' +
+      '<span>Specific</span></div></div>';
   return '<figure class="' + id + '-figure" aria-labelledby="' + id + '-title">' +
     '<h2 id="' + id + '-title">' + diagram.title + '</h2><p class="fine">' + diagramNotes + "</p>" +
     diagramContent + credit + "</figure>";
@@ -174,46 +184,52 @@ function selectionFor(value) {
   if (Object.hasOwn(researchDiagrams, diagram) && researchDiagrams[diagram].nodes.some(node => node[0] === concept)) {
     return diagram + "-" + concept;
   }
-  return "cycle-problem";
+  return "";
 }
 function literatureReviewGuide() {
   return '<h3>Types of literature review</h3>' +
     '<p>These examples use the same topic, error recovery in online public-service forms, to show how the review changes with its purpose.</p>' +
     '<ol class="literature-review-types">' + literatureReviewTypes.map(({name, purpose, example, references}) => {
-      const links = references.map(id => {
-        const [, , citation, , url] = readings.find(reading => reading[0] === id);
-        return '<a href="' + url + '">' + citation + '</a>';
-      });
       return '<li><h4>' + name + '</h4><p>' + purpose + '</p><p><strong>Example.</strong> ' + example +
-        '</p><p class="fine">Read ' + links.join(' · ') + '</p></li>';
+        '</p><p class="fine">Read ' + inlineReadings(references) + '</p></li>';
     }).join("") + '</ol>';
 }
+function conceptGuide(concept) {
+  const examples = '<h3>' + (concept.examplesHeading || (concept.examples.length === 1 ? 'Worked example' : 'Types of research question')) +
+    '</h3><ol class="concept-examples">' + concept.examples.map(([name, statement, annotation, references]) =>
+      '<li><h4>' + name + '</h4><p>' + statement + '</p><p class="fine">' + annotation + '</p>' +
+      (references ? '<p class="fine">Read ' + inlineReadings(references) + '</p>' : '') + '</li>'
+    ).join("") + '</ol>';
+  return '<h3>Guidelines</h3>' + list(concept.guidelines) + examples + '<h3>References</h3>' + readingLinks(concept.references);
+}
 function updateConcept(value, moveToDetail = false) {
-  const selected = selectionFor(value);
-  const [, id] = selected.split("-");
-  const concept = concepts[id];
-  const stage = stages.find(entry => entry.id === concept.stage);
+  const [, id] = selectionFor(value).split("-");
   main.querySelectorAll("[data-concept]").forEach(link => {
-    if (link.dataset.diagram + "-" + link.dataset.concept === selected) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
+    link.setAttribute("aria-expanded", String(link.dataset.concept === id));
   });
   const detail = main.querySelector("#concept-detail");
-  const isLiterature = id === "literature";
-  detail.innerHTML = '<h2 tabindex="-1">' + concept.label + '</h2><p>' + concept.purpose + '</p>' +
-    (isLiterature ? literatureReviewGuide() : '<p><strong>Example.</strong> ' + concept.example + '</p>') +
+  detail.hidden = !id;
+  if (!id) {
+    detail.innerHTML = "";
+    return;
+  }
+  const concept = concepts[id];
+  const stage = stages.find(entry => entry.id === concept.stage);
+  detail.innerHTML = '<div class="concept-heading"><h2 id="concept-title" tabindex="-1">' + concept.label + '</h2>' +
+    '<button class="notes-button" type="button" id="close-concept">Close guide</button></div><p>' + concept.purpose + '</p>' +
+    (id === "literature" ? literatureReviewGuide() : conceptGuide(concept)) +
     '<p><strong>For your IRP.</strong> ' + concept.prompt + '</p><div class="actions">' +
     navigateLink("activity", "Open " + stage.name + " (" + stage.week + ")", stage.id) + "</div>";
-  if (isLiterature && moveToDetail) {
+  if (moveToDetail) {
     detail.querySelector("h2").focus({preventScroll: true});
     detail.scrollIntoView({block: "start"});
   }
 }
-function explore(selection) {
-  const selected = selectionFor(selection);
-  return header("Explore the research framework", "", "Choose a concept to see how it shapes the Individual Research Plan.") +
+function explore() {
+  return header("Explore the research framework", "", "Select a concept to open its guide for the Individual Research Plan.") +
     '<section class="framework" aria-label="Problem-based research diagrams"><div class="framework-grid">' +
-    diagramFigure("cycle", selected) + diagramFigure("scope", selected) +
-    '</div><section id="concept-detail" class="concept-detail" aria-live="polite"></section></section>';
+    diagramFigure("cycle") + diagramFigure("scope") +
+    '</div><section id="concept-detail" class="concept-detail" aria-labelledby="concept-title" hidden></section></section>';
 }
 function activity(stage) {
   const next = stages[stages.indexOf(stage) + 1];
@@ -281,13 +297,14 @@ function updateBibliography() {
   sourcesDialog.querySelectorAll("[data-filter]").forEach(button =>
     button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
   results.innerHTML = items.length ? '<ul class="reference-list" role="list">' +
-    items.map(([id, , , , url, use, pdf]) => {
-      const [authors, year, title, journal, volume, issue, pages] = citationDetails[id];
+    items.map(([id, , , , url, use, fullText]) => {
+      const [authors, year, title, journal, volume, issue, pages, publisher] = citationDetails[id];
       const punctuation = title.endsWith("?") ? "" : ".";
+      const publication = publisher ? "In <em>" + journal + "</em> (pp. " + pages + "). " + publisher :
+        "<em>" + journal + ", " + volume + "</em>" + (issue ? "(" + issue + ")" : "") + ", " + pages;
       return '<li><p>' + authors.replaceAll("&", "&amp;") + " (" + year + "). " + title + punctuation +
-        " <em>" + journal + ", " + volume + "</em>" + (issue ? "(" + issue + ")" : "") +
-        ', ' + pages + '. <a href="' + url + '">' + url + '</a></p><p class="reading-use">' + use +
-        (pdf ? ' <a href="' + pdf + '">Full text (PDF)</a>.' : "") + "</p></li>";
+        ' ' + publication + '. ' + url + '</p><p class="reading-use">' + use +
+        ' <a href="' + fullText + '">Full text</a>.</p></li>';
     }).join("") + "</ul>" : "<p>No readings match your search.</p>";
 }
 function goal() {
@@ -344,8 +361,7 @@ function assessment() {
     '<div class="notes-scroll"><table class="notes-table"><thead><tr><th scope="col">Component</th><th scope="col">Weight</th><th scope="col">Criteria</th></tr></thead><tbody>' +
     rows.map(([name, weight, criteria]) => '<tr><th scope="row">' + name + "</th><td>" + weight + "</td><td>" +
       criteria + "</td></tr>").join("") +
-    '</tbody><tfoot><tr><th scope="row">Total</th><td>100%</td><td></td></tr></tfoot></table></div>' +
-    '<p>After successfully completing the course, submit your IRP to the Scientific Committee for formal review and approval under the programme procedures.</p></section>';
+    '</tbody><tfoot><tr><th scope="row">Total</th><td>100%</td><td></td></tr></tfoot></table></div></section>';
 }
 function render(focus = false) {
   const { view, selection, stage } = readRoute();
@@ -353,7 +369,6 @@ function render(focus = false) {
   markNavigation(view);
   main.innerHTML = stage ? activity(stage) : pages[view](selection);
   if (view === "timeline") updateTimelineDetails(selection);
-  if (view === "explore") updateConcept(selection);
   if (stage?.id === "peer") updateRole();
   if (focus) {
     window.scrollTo(0, 0);
@@ -362,6 +377,7 @@ function render(focus = false) {
   if (view === "timeline" && selection) {
     main.querySelector('[data-timeline-week][aria-current="true"]').scrollIntoView({block: "nearest"});
   }
+  if (view === "explore") updateConcept(selection, Boolean(selection));
   if (view === "goal" && selection) {
     const section = main.querySelector("#goal-" + selection);
     if (focus) section.querySelector("h2").focus({preventScroll: true});
@@ -420,6 +436,13 @@ main.addEventListener("click", event => {
   }
   if (button.dataset.template) downloadActivity(stages.find(stage => stage.id === button.dataset.template));
   if (button.hasAttribute("data-export-role")) downloadRole();
+  if (button.id === "close-concept") {
+    const selection = selectionFor(readRoute().selection);
+    const opener = main.querySelector('[href="' + routeUrl("explore", selection) + '"][data-concept]');
+    history.pushState(null, "", routeUrl("explore"));
+    updateConcept("");
+    opener?.focus();
+  }
   if (button.id === "irp-download") {
     const headings = [...main.querySelectorAll("#goal-irp details summary")].map(summary => "## " + summary.textContent);
     download("individual-research-plan-outline.md", "# Individual Research Plan\n\n" + headings.join("\n\n\n") + "\n");
@@ -430,9 +453,14 @@ document.addEventListener("click", event => {
   if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const target = new URL(link.href);
+  if (link.dataset.concept) {
+    const open = link.getAttribute("aria-expanded") === "true";
+    history.pushState(null, "", open ? routeUrl("explore") : target.search);
+    updateConcept(open ? "" : target.searchParams.get("sel"), !open);
+    return;
+  }
   if (location.search !== target.search) history.pushState(null, "", target.search);
   if (link.dataset.timelineWeek) updateTimelineDetails(link.dataset.timelineWeek, true);
-  else if (link.dataset.concept) updateConcept(target.searchParams.get("sel") || "", true);
   else render(true);
 });
 window.addEventListener("popstate", () => {

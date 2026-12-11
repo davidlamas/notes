@@ -19,7 +19,7 @@ const stages = [
     after: ["Record the most consequential feedback and use it to revise the problem statement before Week 6."],
     output: "A concise pitch and one documented revision priority.",
     check: ["I can distinguish my topic from the problem.", "The pitch names a provisional contribution.", "I have identified a revision prompted by feedback."],
-    reading: ["ellis", "sanganyado"],
+    reading: ["ellis", "baptista"],
     diagram: "problem"
   },
   {
@@ -30,7 +30,7 @@ const stages = [
     after: ["Revise the problem statement and identify what evidence could answer each question."],
     output: "A revised problem statement, research questions and a contribution claim grounded in the literature.",
     check: ["Each key claim has a source I can explain.", "Each research question addresses the stated problem.", "I can say what knowledge the study could add."],
-    reading: ["ellis", "webster", "sandberg"],
+    reading: ["ellis", "webster", "alvesson"],
     diagram: "problem"
   },
   {
@@ -62,17 +62,17 @@ const stages = [
     after: ["Week 14. Decide which changes to make and why. Revise the IRP and prepare it for the Scientific Committee."],
     output: "A peer presentation and two independent reviews per proposal, followed by a revised IRP.",
     check: ["I shared a complete IRP for review.", "I prepared my assigned presentation or reviews independently.", "I used the feedback to revise the proposal and can explain my choices."],
-    reading: ["sanganyado", "shaw"]
+    reading: ["baptista", "shaw"]
   },
   {
     id: "final", week: "Week 15", hours: "3 × 3 h", name: "Scientific Committee seminar",
     lead: "Present the revised IRP and defend the research decisions that make the plan coherent and feasible.",
     before: ["Prepare a presentation covering the problem, contribution, method, planned evidence and timeline.", "Identify changes arising from peer review and rehearse explaining why you made them.", "Prepare for questions about assumptions, alternatives, limitations and the feasibility of the work."],
     during: ["Present your revised proposal and answer questions from the Scientific Committee.", "Explain what a suggested change would mean for the design or schedule."],
-    after: ["Record the Committee's questions and any actions relevant to the proposal.", "After successful completion of the course unit, follow the programme procedure for submitting the IRP for formal approval."],
+    after: ["Record the Committee's questions and any actions relevant to the proposal."],
     output: "A revised written IRP, an oral presentation and a discussion with the Scientific Committee.",
     check: ["I can explain the contribution and the evidence expected to support it.", "I can justify a main methodological decision and discuss an alternative.", "I can explain how peer feedback changed my plan."],
-    reading: ["sanganyado", "shaw"]
+    reading: ["baptista", "shaw"]
   }
 ];
 
@@ -89,23 +89,31 @@ const independentWork = {
 
 const readings = [
   ["ellis", "Core", "Ellis & Levy (2008)", "Framework of Problem-Based Research: A Guide for Novice Researchers on the Development of a Research-Worthy Problem", "https://doi.org/10.28945/438", "Use the figures to test the problem statement and the links between questions, methods and conclusions.", "https://inform.nu/Articles/Vol11/ISJv11p017-033Ellis486.pdf"],
-  ["webster", "Core", "Webster & Watson (2002)", "Analyzing the Past to Prepare for the Future: Writing a Literature Review", "https://doi.org/10.2307/4132319", "Organise the review around concepts and explain how prior work supports the research problem."],
-  ["shaw", "Core", "Shaw (2002)", "What makes good research in software engineering?", "https://doi.org/10.1007/s10009-002-0083-4", "Match the kind of question you ask and result you intend to produce with the evidence needed to evaluate it."],
-  ["sanganyado", "Further", "Sanganyado, Nunu & Sanganyado (2023)", "Towards a framework for embedding doctorateness in research proposals", "https://doi.org/10.1080/14703297.2022.2124186", "Check what the proposal shows about your original contribution and independent research decisions."],
-  ["sandberg", "Further", "Sandberg & Alvesson (2011)", "Ways of constructing research questions: gap-spotting or problematization?", "https://doi.org/10.1177/1350508410372151", "Consider whether challenging an assumption yields a more useful question than filling an identified gap."],
-  ["peffers", "Further", "Peffers, Tuunanen, Rothenberger & Chatterjee (2007)", "A Design Science Research Methodology for Information Systems Research", "https://doi.org/10.2753/MIS0742-1222240302", "Specify what an artefact is meant to achieve and how you will demonstrate and evaluate it."],
-  ["runeson", "Further", "Runeson & Höst (2009)", "Guidelines for conducting and reporting case study research in software engineering", "https://doi.org/10.1007/s10664-008-9102-8", "Define the case, justify its selection and identify the unit of analysis and sources of evidence."],
-  ["kitchenham", "Further", "Kitchenham et al. (2002)", "Preliminary guidelines for empirical research in software engineering", "https://doi.org/10.1109/TSE.2002.1027796", "Check the design, data collection and analysis decisions for an empirical study."],
-  ["sanders", "Further", "Sanders, Pilkington & Pretorius (2022)", "Making research methodologies in theoretical computing explicit", "https://doi.org/10.18489/sacj.v34i1.881", "Explain the approach and what would make a theoretical or algorithmic result valid."],
-  ["teresi", "Further", "Teresi, Yu, Stewart & Hays (2022)", "Guidelines for Designing and Evaluating Feasibility Pilot Studies", "https://doi.org/10.1097/MLR.0000000000001664", "Use the feasibility examples to define what a pilot can test about a procedure. The paper concerns studies in health."],
-  ["grant", "Further", "Grant & Booth (2009)", "A typology of reviews: An analysis of 14 review types and associated methodologies", "https://doi.org/10.1111/j.1471-1842.2009.00848.x", "Compare what different review types require at the search, appraisal, synthesis and analysis stages."],
-  ["snyder", "Further", "Snyder (2019)", "Literature review as a research methodology: An overview and guidelines", "https://doi.org/10.1016/j.jbusres.2019.07.039", "Choose between systematic, semi-systematic and integrative approaches based on the purpose of the review."],
-  ["peters", "Further", "Peters et al. (2020)", "Updated methodological guidance for the conduct of scoping reviews", "https://doi.org/10.11124/JBIES-20-00167", "Frame a scoping question and plan how to select, chart and present the available evidence."],
-  ["petersen", "Further", "Petersen, Vakkalanka & Kuzniarz (2015)", "Guidelines for conducting systematic mapping studies in software engineering: An update", "https://doi.org/10.1016/j.infsof.2015.03.007", "Design a systematic map and document the search, classification and presentation of studies."],
-  ["kitchenhamreviews", "Further", "Kitchenham et al. (2009)", "Systematic literature reviews in software engineering – A systematic literature review", "https://doi.org/10.1016/j.infsof.2008.09.009", "See how software engineering researchers applied a systematic review method and reported their findings."],
-  ["borenstein", "Further", "Borenstein et al. (2010)", "A basic introduction to fixed-effect and random-effects models for meta-analysis", "https://doi.org/10.1002/jrsm.12", "Understand the assumptions behind two approaches to pooling effect estimates."],
-  ["garritty", "Further", "Garritty et al. (2024)", "Updated recommendations for the Cochrane rapid review methods guidance for rapid reviews of effectiveness", "https://doi.org/10.1136/bmj-2023-076335", "Use this health-research guidance to understand how rapid reviews streamline and document review steps."],
-  ["aromataris", "Further", "Aromataris et al. (2015)", "Summarizing systematic reviews: Methodological development, conduct and reporting of an umbrella review approach", "https://doi.org/10.1097/XEB.0000000000000055", "Plan how to identify, appraise and synthesise existing systematic reviews."]
+  ["webster", "Core", "Webster & Watson (2002)", "Analyzing the Past to Prepare for the Future: Writing a Literature Review", "https://doi.org/10.2307/4132319", "Organise the review around concepts and explain how prior work supports the research problem.", "https://cci.drexel.edu/faculty/sgasson/Readings/Webster%26Watson%5B2002%5D-WritingALiteratureReview.pdf#page=1"],
+  ["shaw", "Core", "Shaw (2002)", "What makes good research in software engineering?", "https://doi.org/10.1007/s10009-002-0083-4", "Match the kind of question you ask and result you intend to produce with the evidence needed to evaluate it.", "https://www-2.cs.cmu.edu/~Compose/ftp/shaw-fin-etaps.pdf"],
+  ["baptista", "Further", "Baptista et al. (2015)", "The doctorate as an original contribution to knowledge: Considering relationships between originality, creativity, and innovation", "https://doi.org/10.14786/flr.v3i3.147", "Clarify the proposed original contribution to knowledge and explain why it matters in your field.", "https://files.eric.ed.gov/fulltext/EJ1091022.pdf"],
+  ["alvesson", "Further", "Alvesson & Sandberg (2011)", "Generating research questions through problematization", "https://doi.org/10.5465/amr.2009.0188", "Consider how questioning assumptions in the literature can generate a research question.", "https://www.4cities.eu/wp-content/uploads/2021/11/ALVESSON-and-SANDBERG-Generating-research-questions-through-problematization.pdf#page=1"],
+  ["peffers", "Further", "Peffers, Tuunanen, Rothenberger & Chatterjee (2007)", "A Design Science Research Methodology for Information Systems Research", "https://doi.org/10.2753/MIS0742-1222240302", "Specify what an artefact is meant to achieve and how you will demonstrate and evaluate it.", "https://wise.vub.ac.be/sites/default/files/thesis_info/Design_Science_Research_Methodology_2008.pdf"],
+  ["runeson", "Further", "Runeson & Höst (2009)", "Guidelines for conducting and reporting case study research in software engineering", "https://doi.org/10.1007/s10664-008-9102-8", "Define the case, justify its selection and identify the unit of analysis and sources of evidence.", "https://lup.lub.lu.se/search/ws/files/2838283/1276782.pdf"],
+  ["kitchenham", "Further", "Kitchenham et al. (2002)", "Preliminary guidelines for empirical research in software engineering", "https://doi.org/10.1109/TSE.2002.1027796", "Check the design, data collection and analysis decisions for an empirical study.", "https://www.cin.ufpe.br/~in1002/leituras/preliminaryGuidelinesEmpiricalResearchSE.pdf"],
+  ["sanders", "Further", "Sanders, Pilkington & Pretorius (2022)", "Making research methodologies in theoretical computing explicit", "https://doi.org/10.18489/sacj.v34i1.881", "Explain the approach and what would make a theoretical or algorithmic result valid.", "https://www.scielo.org.za/scielo.php?pid=S2313-78352022000100009&script=sci_arttext"],
+  ["teresi", "Further", "Teresi, Yu, Stewart & Hays (2022)", "Guidelines for Designing and Evaluating Feasibility Pilot Studies", "https://doi.org/10.1097/MLR.0000000000001664", "Use the feasibility examples to define what a pilot can test about a procedure. The paper concerns studies in health.", "https://escholarship.org/content/qt7wg2h8n1/qt7wg2h8n1.pdf"],
+  ["grant", "Further", "Grant & Booth (2009)", "A typology of reviews: An analysis of 14 review types and associated methodologies", "https://doi.org/10.1111/j.1471-1842.2009.00848.x", "Compare what different review types require at the search, appraisal, synthesis and analysis stages.", "https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1471-1842.2009.00848.x"],
+  ["snyder", "Further", "Snyder (2019)", "Literature review as a research methodology: An overview and guidelines", "https://doi.org/10.1016/j.jbusres.2019.07.039", "Choose between systematic, semi-systematic and integrative approaches based on the purpose of the review.", "https://cmapspublic2.ihmc.us/rid%3D1TWLFN7V2-KPZVYL-SS/Snyder_2019_Literature%20review%20as%20a%20research%20methodology.pdf#page=1"],
+  ["munn", "Further", "Munn et al. (2018)", "Systematic review or scoping review? Guidance for authors when choosing between a systematic or scoping review approach", "https://doi.org/10.1186/s12874-018-0611-x", "Choose a scoping or systematic review according to what the review question asks.", "https://link.springer.com/article/10.1186/s12874-018-0611-x"],
+  ["petersen", "Further", "Petersen, Vakkalanka & Kuzniarz (2015)", "Guidelines for conducting systematic mapping studies in software engineering: An update", "https://doi.org/10.1016/j.infsof.2015.03.007", "Design a systematic map and document the search, classification and presentation of studies.", "https://ebse.webspace.durham.ac.uk/wp-content/uploads/sites/49/2023/10/Performing-a-Mapping-Study-web-version.pdf#page=24"],
+  ["kitchenhamreviews", "Further", "Kitchenham et al. (2009)", "Systematic literature reviews in software engineering – A systematic literature review", "https://doi.org/10.1016/j.infsof.2008.09.009", "See how software engineering researchers applied a systematic review method and reported their findings.", "https://homepages.dcc.ufmg.br/~rodolfo/dcc823-2-10/SLR/SLRSE_SLR_BK.pdf"],
+  ["borenstein", "Further", "Borenstein et al. (2010)", "A basic introduction to fixed-effect and random-effects models for meta-analysis", "https://doi.org/10.1002/jrsm.12", "Understand the assumptions behind two approaches to pooling effect estimates.", "https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%2011/Borenstein%20Hedges%20Higgins%20and%20Rothstein%202009.pdf"],
+  ["garritty", "Further", "Garritty et al. (2021)", "Cochrane Rapid Reviews Methods Group offers evidence-informed guidance to conduct rapid reviews", "https://doi.org/10.1016/j.jclinepi.2020.10.007", "See which steps rapid reviews can streamline and how to document the resulting limitations.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7557165/"],
+  ["fusar", "Further", "Fusar-Poli & Radua (2018)", "Ten simple rules for conducting umbrella reviews", "https://doi.org/10.1136/ebmental-2018-300014", "Plan how to identify, appraise and synthesise existing systematic reviews.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10270421/"],
+  ["docherty", "Further", "Docherty & Smith (1999)", "The case for structuring the discussion of scientific papers: Much the same as that for structuring abstracts", "https://doi.org/10.1136/bmj.318.7193.1224", "Structure the discussion around principal findings, strengths and limitations, prior work, implications and open questions.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC1115625/"],
+  ["denning", "Further", "Denning et al. (1989)", "Computing as a discipline", "https://doi.org/10.1145/63238.63239", "Use the account of theory, abstraction and design to distinguish the kinds of reasoning your project needs.", "https://www.cs.auckland.ac.nz/courses/compsci747s2c/lectures/denning-1989.pdf#page=1"],
+  ["eden", "Further", "Eden (2007)", "Three paradigms of computer science", "https://doi.org/10.1007/s11023-007-9060-8", "Compare what deduction, experimentation and engineering evaluation can establish in computing research.", "https://cse.sc.edu/~mgv/csce190f19/three_paradigms_of_computer_science.pdf"],
+  ["floyd", "Further", "Floyd & Paxson (2001)", "Difficulties in simulating the Internet", "https://doi.org/10.1109/90.944338", "Explain why a network model is fit for the question and where simulation claims may fail to generalise.", "https://www.icir.org/floyd/papers/simulate_2001.pdf"],
+  ["saltzer", "Further", "Saltzer & Schroeder (1975)", "The protection of information in computer systems", "https://doi.org/10.1109/PROC.1975.9939", "Use the protection principles to reason about which properties a defensive design should satisfy.", "https://www.mit.edu/~Saltzer/publications/protection/index.html"],
+  ["pineau", "Further", "Pineau et al. (2021)", "Improving reproducibility in machine learning research (a report from the NeurIPS 2019 reproducibility program)", "https://www.jmlr.org/papers/v22/20-303.html", "Use the reproducibility guidance to document and evaluate an AI experiment.", "https://www.jmlr.org/papers/volume22/20-303/20-303.pdf"],
+  ["gruber", "Further", "Gruber (1993)", "A translation approach to portable ontology specifications", "https://doi.org/10.1006/knac.1993.1008", "See how an ontology specifies a shared vocabulary and supports reuse across systems.", "https://tomgruber.org/writing/ontolingua-kaj-1993.pdf"],
+  ["mackay", "Further", "Mackay & Fayard (1997)", "HCI, natural science and design: A framework for triangulation across disciplines", "https://doi.org/10.1145/263552.263612", "Consider how design, observation and experiments can inform one another in HCI research.", "https://perso.lisn.upsaclay.fr/mbl/ENS/DEA-IHM/papers/DIS97.Triangulate.pdf"]
 ];
 
 const roles = {
