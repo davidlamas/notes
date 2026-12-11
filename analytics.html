@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://davidlamas.goatcounter.com https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Notes analytics · David Lamas</title>
+  <link rel="icon" href="assets/site-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/analytics.css">
+  <script defer src="assets/analytics-dashboard.js"></script>
+</head>
+<body class="notes-page notes-canvas notes-analytics">
+  <a class="notes-skip" href="#main">Skip to main content</a>
+  <header class="notes-header">
+    <a class="notes-wordmark" href="index.html">
+      <span>David Lamas <small>Maps for thinking</small></span>
+    </a>
+    <nav class="notes-view-switch" aria-label="Site tools">
+      <a class="notes-tab" href="hidden.html">Unlisted pages</a>
+      <a class="notes-tab" href="analytics.html" aria-current="page">Analytics</a>
+    </nav>
+  </header>
+
+  <main id="main" class="notes-container analytics-shell" tabindex="-1">
+    <header class="analytics-hero">
+      <div>
+        <h1 class="notes-display-title">Notes analytics</h1>
+        <p>See where readers come from and which pages and tools they use.</p>
+      </div>
+      <a href="https://davidlamas.goatcounter.com/" target="_blank" rel="noopener noreferrer">Open GoatCounter ↗</a>
+    </header>
+
+    <details class="analytics-access" id="site-connection" open>
+      <summary>GoatCounter connection</summary>
+      <p class="analytics-muted" id="site-key-help">In GoatCounter, open your account menu, choose API, and create a key with only the statistics permission. The key stays in this tab until you close, reload, or disconnect it.</p>
+      <form class="analytics-form" id="site-form" autocomplete="off">
+        <label for="site-key">Statistics API key
+          <input type="password" id="site-key" required spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="site-key-help">
+        </label>
+        <button class="notes-button analytics-primary" type="submit">Connect</button>
+        <button class="notes-button" type="button" id="site-disconnect" hidden>Disconnect</button>
+      </form>
+    </details>
+
+    <section aria-labelledby="usage-title">
+      <div class="analytics-section-header">
+        <h2 id="usage-title">Site usage</h2>
+        <div class="analytics-controls">
+          <label for="site-period">Period
+            <select id="site-period" disabled>
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+          </label>
+          <label for="site-page">Page
+            <select id="site-page" disabled><option value="">All notes</option></select>
+          </label>
+          <button class="notes-button" type="button" id="site-refresh" disabled>Refresh</button>
+        </div>
+      </div>
+      <p class="analytics-status" id="site-status" role="status">Connect GoatCounter to load site usage.</p>
+      <div id="site-data" hidden>
+        <dl class="analytics-metrics" id="site-metrics"></dl>
+        <section class="analytics-panel analytics-timeline" aria-labelledby="site-timeline-title">
+          <div class="analytics-panel-header">
+            <h3 id="site-timeline-title">Activity over time</h3>
+            <label for="site-series" class="sr-only">Timeline metric</label>
+            <select id="site-series">
+              <option value="views">Page views</option>
+              <option value="events">Interactions</option>
+            </select>
+          </div>
+          <div id="site-timeline"></div>
+        </section>
+
+        <div class="analytics-grid">
+          <section class="analytics-panel analytics-geography" aria-labelledby="countries-title">
+            <h3 id="countries-title">Top countries</h3>
+            <div id="countries-data"></div>
+          </section>
+          <section class="analytics-panel analytics-acquisition" aria-labelledby="acquisition-title">
+            <div class="analytics-panel-header">
+              <h3 id="acquisition-title">Discovery</h3>
+              <label for="discovery-series" class="sr-only">Discovery metric</label>
+              <select id="discovery-series">
+                <option value="toprefs">Referrers</option>
+                <option value="campaigns">Campaigns</option>
+              </select>
+            </div>
+            <div id="discovery-data"></div>
+          </section>
+          <section class="analytics-panel" aria-labelledby="pages-title">
+            <h3 id="pages-title">Most viewed pages</h3>
+            <div id="pages-data"></div>
+          </section>
+          <section class="analytics-panel" aria-labelledby="events-title">
+            <h3 id="events-title">Interactions by action</h3>
+            <div id="events-data"></div>
+          </section>
+          <section class="analytics-panel" aria-labelledby="technology-title">
+            <div class="analytics-panel-header">
+              <h3 id="technology-title">Reading setup</h3>
+              <label for="tech-series" class="sr-only">Reading setup metric</label>
+              <select id="tech-series">
+                <option value="sizes">Screen sizes</option>
+                <option value="browsers">Browsers</option>
+                <option value="languages">Browser languages</option>
+              </select>
+            </div>
+            <div id="tech-data"></div>
+          </section>
+        </div>
+        <p class="analytics-muted analytics-method">GoatCounter counts page visits and selected interactions. Country is estimated from the connection. Dates are shown in UTC.</p>
+      </div>
+    </section>
+
+    <section class="analytics-repository" aria-labelledby="repo-title">
+      <div class="analytics-section-header">
+        <div>
+          <h2 id="repo-title">GitHub repository traffic</h2>
+          <p>Views and clones of the source repository over the past 14 days.</p>
+        </div>
+        <a href="https://github.com/davidlamas/notes/graphs/traffic" target="_blank" rel="noopener noreferrer">Open GitHub Insights ↗</a>
+      </div>
+      <details class="analytics-access" id="repo-connection">
+        <summary>GitHub connection</summary>
+        <p class="analytics-muted" id="repo-key-help">Use a fine-grained GitHub token scoped to <code>davidlamas/notes</code> with Administration set to read-only. The token stays in this tab.</p>
+        <form class="analytics-form" id="repo-form" autocomplete="off">
+          <label for="repo-key">GitHub token
+            <input type="password" id="repo-key" required spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="repo-key-help">
+          </label>
+          <button class="notes-button analytics-primary" type="submit">Connect</button>
+          <button class="notes-button" type="button" id="repo-refresh" hidden>Refresh</button>
+          <button class="notes-button" type="button" id="repo-disconnect" hidden>Disconnect</button>
+        </form>
+      </details>
+      <p class="analytics-status" id="repo-status" role="status">Connect GitHub to load repository traffic.</p>
+      <div id="repo-data" hidden>
+        <dl class="analytics-metrics" id="repo-metrics"></dl>
+        <section class="analytics-panel analytics-timeline" aria-labelledby="repo-timeline-title">
+          <div class="analytics-panel-header">
+            <h3 id="repo-timeline-title">Repository timeline</h3>
+            <label for="repo-series" class="sr-only">Repository timeline metric</label>
+            <select id="repo-series">
+              <option value="views">Repository views</option>
+              <option value="clones">Repository clones</option>
+            </select>
+          </div>
+          <div id="repo-timeline"></div>
+        </section>
+        <div class="analytics-grid">
+          <section class="analytics-panel" aria-labelledby="repo-paths-title">
+            <h3 id="repo-paths-title">Popular repository content</h3>
+            <div id="repo-paths"></div>
+          </section>
+          <section class="analytics-panel" aria-labelledby="repo-referrers-title">
+            <h3 id="repo-referrers-title">Repository referrers</h3>
+            <div id="repo-referrers"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

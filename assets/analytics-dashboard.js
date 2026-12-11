@@ -1,0 +1,482 @@
+(() => {
+  "use strict";
+
+  const goatApi = "https://davidlamas.goatcounter.com/api/v0/stats/";
+  const githubApi = "https://api.github.com/repos/davidlamas/notes/traffic/";
+  const notesPath = "/notes/";
+  const pageNames = new Map([
+    ["/notes/", "Maps for thinking"],
+    ["/notes/hidden.html", "Unlisted pages"],
+    ["/notes/designerly-ways-of-knowing/", "Designerly Ways of Knowing"],
+    ["/notes/designerly-ways-of-knowing/reading.html", "Designerly Ways of Knowing · Reading edition"],
+    ["/notes/digital-transformation-of-higher-education/", "Digital Transformation of Higher Education"],
+    ["/notes/ways-of-knowing-in-hci/", "Ways of Knowing in HCI"],
+    ["/notes/proposals/6bf2bd8d7b/", "MOZBEATS"],
+    ["/notes/proposals/e30d2e8679/", "DARAJA"],
+    ["/notes/tutorials/303a77ca38/", "Evaluation project"],
+    ["/notes/tutorials/7ba3806ee6/", "Evaluation sprints"],
+    ["/notes/tutorials/950c718fbe/", "Research Proposal"],
+    ["/notes/tutorials/9a002ecd0c/", "Thesis Planning"]
+  ]);
+  const number = new Intl.NumberFormat("en");
+  const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  const fullDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const dayMs = 86400000;
+  const $ = id => document.getElementById(id);
+  const credentials = { site: "", repo: "" };
+  const controllers = { site: null, repo: null };
+  let siteData = null;
+  let repoData = null;
+  let nextGoatRequest = 0;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function displayDate(day, format = shortDate) {
+    return format.format(new Date(day + "T00:00:00Z"));
+  }
+
+  function daysEndingToday(length) {
+    const today = new Date();
+    today.setUTCHours(0, 0, 0, 0);
+    return Array.from({ length }, (_, i) =>
+      new Date(today.getTime() - (length - i - 1) * dayMs).toISOString().slice(0, 10));
+  }
+
+  function status(source, message, error = false) {
+    const node = $(source + "-status");
+    node.textContent = message;
+    node.dataset.error = error;
+  }
+
+  function setControls(source, busy = false) {
+    const connected = Boolean(credentials[source]);
+    const form = $(source + "-form");
+    form.querySelector('button[type="submit"]').disabled = busy;
+    $(source + "-key").disabled = busy;
+    $(source + "-disconnect").hidden = !connected;
+    $(source + "-refresh").disabled = busy || !connected;
+    if (source === "repo") $("repo-refresh").hidden = !connected;
+    if (source === "site") {
+      $("site-period").disabled = busy || !connected;
+      $("site-page").disabled = busy || !connected;
+    }
+  }
+
+  async function getJson(url, secret, headers, signal) {
+    let response;
+    try {
+      response = await fetch(url, {
+        headers: { ...headers, Authorization: "Bearer " + secret },
+        signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+        credentials: "omit",
+        cache: "no-store",
+        redirect: "error",
+        referrerPolicy: "no-referrer"
+      });
+    } catch (error) {
+      if (signal.aborted) throw error;
+      throw new Error("Could not reach the analytics service. Check your connection and try again.");
+    }
+    if (response.status === 401) throw new Error("The service rejected this key or token. Check it and reconnect.");
+    if (response.status === 403) throw new Error("The key or token lacks access to these statistics. Check its permissions.");
+    if (response.status === 429) throw new Error("The service is temporarily limiting requests. Try again in a minute.");
+    if (!response.ok) throw new Error("The analytics service returned HTTP " + response.status + ".");
+    return response.json();
+  }
+
+  async function goat(endpoint, params, key, signal) {
+    // GoatCounter allows four API requests per second.
+    const now = Date.now();
+    const start = Math.max(now, nextGoatRequest);
+    nextGoatRequest = start + 280;
+    if (start > now) await new Promise(resolve => setTimeout(resolve, start - now));
+    signal.throwIfAborted();
+
+    const url = new URL(endpoint, goatApi);
+    for (const [name, value] of Object.entries(params)) {
+      if (Array.isArray(value) && !value.length) continue;
+      url.searchParams.set(name, Array.isArray(value) ? value.join(",") : value);
+    }
+    return getJson(url, key, { "Content-Type": "application/json" }, signal);
+  }
+
+  function canonicalPath(path) {
+    return path.split(/[?#]/, 1)[0].replace(/\/index\.html$/, "/").replace(/^\/notes$/, notesPath);
+  }
+
+  function pageForEvent(path) {
+    const match = path.match(/^\/?notes\/(.+)\/[^/]+$/);
+    if (!match) return "";
+    const slug = match[1];
+    if (slug === "home") return notesPath;
+    return notesPath + slug + (slug.endsWith(".html") ? "" : "/");
+  }
+
+  function pageLabel(path, title) {
+    return pageNames.get(path) || title || path.slice(notesPath.length);
+  }
+
+  function refreshOptions(paths) {
+    const select = $("site-page");
+    const previous = select.value;
+    const pages = new Map(pageNames);
+    for (const page of paths) pages.set(canonicalPath(page.path), pageLabel(canonicalPath(page.path), page.title));
+    select.replaceChildren(new Option("All notes", ""));
+    for (const [path, title] of [...pages].sort((a, b) => a[1].localeCompare(b[1]))) {
+      select.add(new Option(title, path));
+    }
+    select.value = pages.has(previous) ? previous : "";
+  }
+
+  function mergeDaily(rows) {
+    const totals = new Map();
+    for (const row of rows) {
+      for (const entry of row.stats || []) {
+        totals.set(entry.day, (totals.get(entry.day) || 0) + entry.daily);
+      }
+    }
+    return totals;
+  }
+
+  function total(rows) {
+    return rows.reduce((sum, row) => sum + row.count, 0);
+  }
+
+  function combineRows(rows, key, label) {
+    const grouped = new Map();
+    for (const row of rows) {
+      const id = key(row);
+      const current = grouped.get(id) || { id, name: label(row), count: 0 };
+      current.count += row.count;
+      grouped.set(id, current);
+    }
+    return [...grouped.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  }
+
+  async function siteHits(params, key, signal) {
+    const rows = [];
+    let more = false;
+    do {
+      const result = await goat("hits", {
+        ...params, limit: 100, group: "day", exclude_paths: rows.map(row => row.path_id)
+      }, key, signal);
+      const batch = result.hits || [];
+      const ids = new Set(rows.map(row => row.path_id));
+      const newRows = batch.filter(row => !ids.has(row.path_id));
+      rows.push(...newRows);
+      more = result.more && newRows.length > 0;
+    } while (more);
+    return rows;
+  }
+
+  async function readDimension(name, params, key, signal) {
+    const rows = [];
+    let more = false;
+    do {
+      const result = await goat(name, { ...params, limit: 100, offset: rows.length }, key, signal);
+      const batch = result.stats || [];
+      rows.push(...batch);
+      more = name === "locations" && result.more && batch.length > 0;
+    } while (more);
+    return rows;
+  }
+
+  function shortenReferrer(name) {
+    try { return new URL(name).hostname || name; } catch { return name; }
+  }
+
+  async function loadSite(key = credentials.site) {
+    if (!key) return;
+    controllers.site?.abort();
+    const controller = new AbortController();
+    const { signal } = controller;
+    controllers.site = controller;
+    setControls("site", true);
+    status("site", "Loading site usage…");
+
+    try {
+      const days = daysEndingToday(Number($("site-period").value));
+      const params = { start: days[0] + "T00:00:00Z", end: days.at(-1) + "T23:59:59Z" };
+      const selection = $("site-page").value;
+      const all = await siteHits(params, key, signal);
+      const allPages = all.filter(row => !row.event && canonicalPath(row.path).startsWith(notesPath));
+      const pages = allPages.filter(row => !selection || canonicalPath(row.path) === selection);
+      const events = all.filter(row => row.event && pageForEvent(row.path) &&
+        (!selection || pageForEvent(row.path) === selection));
+
+      const dimensions = {};
+      const unavailable = [];
+      if (pages.length) {
+        const scope = { ...params, include_paths: pages.map(row => row.path_id) };
+        for (const name of ["locations", "toprefs", "campaigns", "sizes", "browsers", "languages"]) {
+          try {
+            dimensions[name] = await readDimension(name, scope, key, signal);
+          } catch (error) {
+            if (signal.aborted) throw error;
+            unavailable.push(name);
+          }
+        }
+      }
+      signal.throwIfAborted();
+
+      credentials.site = key;
+      $("site-key").value = "";
+      $("site-connection").open = false;
+      refreshOptions(allPages);
+      siteData = {
+        days,
+        pages: combineRows(pages, row => canonicalPath(row.path), row => pageLabel(canonicalPath(row.path), row.title)),
+        events: combineRows(events, row => row.path.split("/").at(-1),
+          row => row.title?.split(" · ")[0] || row.path.split("/").at(-1)),
+        dimensions,
+        unavailable,
+        totals: { views: total(pages), events: total(events) },
+        series: { views: mergeDaily(pages), events: mergeDaily(events) }
+      };
+      renderSite();
+      $("site-data").hidden = false;
+      const range = displayDate(days[0], fullDate) + " – " + displayDate(days.at(-1), fullDate);
+      const refreshed = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }).format(new Date());
+      status("site", range + " (UTC) · Updated " + refreshed + " UTC" +
+        (unavailable.length ? " · Some breakdowns could not load." : ""));
+    } catch (error) {
+      if (!signal.aborted) {
+        status("site", error.message + (siteData ? " The previous results are still shown." : ""), true);
+      }
+    } finally {
+      if (controllers.site === controller) {
+        controllers.site = null;
+        setControls("site");
+      }
+    }
+  }
+
+  function metrics(id, items) {
+    const target = $(id);
+    target.replaceChildren(...items.map(([name, value]) => {
+      const metric = element("div", undefined, "analytics-metric");
+      metric.append(element("dt", name), element("dd", value === null ? "—" : number.format(value)));
+      return metric;
+    }));
+  }
+
+  function ranking(id, rows, empty, selectPage) {
+    const target = $(id);
+    target.replaceChildren();
+    if (!rows.length) {
+      target.append(element("p", empty, "analytics-empty"));
+      return;
+    }
+    const max = Math.max(1, ...rows.map(row => row.count));
+    const list = element("ul", undefined, "analytics-ranking");
+    list.setAttribute("role", "list");
+    for (const row of rows.slice(0, 10)) {
+      const item = element("li");
+      item.style.setProperty("--width", (100 * row.count / max) + "%");
+      let name = element("span", row.name);
+      if (selectPage && $("site-page").value !== row.id) {
+        name = element("button", row.name);
+        name.type = "button";
+        name.addEventListener("click", () => selectPage(row.id));
+      }
+      item.append(name, element("span", number.format(row.count)));
+      list.append(item);
+    }
+    target.append(list);
+  }
+
+  function timeline(id, days, series, label, values) {
+    const target = $(id);
+    const entries = days.map(day => ({ day, count: values.get(day) || 0 }));
+    const max = Math.max(1, ...entries.map(entry => entry.count));
+    const figure = element("figure", undefined, "analytics-plot");
+    figure.dataset.series = series;
+    const peak = Math.max(...entries.map(entry => entry.count));
+    const initial = peak ? `Highest day · ${number.format(peak)} ${label.toLowerCase()}` : "No " + label.toLowerCase() + " recorded in this period";
+    const caption = element("figcaption", initial);
+    const chart = element("div", undefined, "analytics-chart");
+    chart.setAttribute("aria-hidden", "true");
+    for (const { day, count } of entries) {
+      const bar = element("span");
+      bar.style.setProperty("--height", (100 * count / max) + "%");
+      const description = displayDate(day, fullDate) + " · " + number.format(count) + " " + label.toLowerCase();
+      bar.addEventListener("pointerenter", () => { caption.textContent = description; });
+      bar.addEventListener("click", () => { caption.textContent = description; });
+      chart.append(bar);
+    }
+    chart.addEventListener("pointerleave", () => { caption.textContent = initial; });
+
+    const axis = element("div", undefined, "analytics-axis");
+    axis.setAttribute("aria-hidden", "true");
+    for (const index of [0, Math.floor(days.length / 2), days.length - 1]) {
+      axis.append(element("span", displayDate(days[index])));
+    }
+    const actions = element("div", undefined, "analytics-chart-actions");
+    const details = element("details");
+    const table = element("table");
+    const header = table.createTHead().insertRow();
+    header.append(element("th", "Date"), element("th", label));
+    const body = table.createTBody();
+    for (const { day, count } of entries) {
+      body.insertRow().append(element("td", displayDate(day, fullDate)), element("td", number.format(count)));
+    }
+    details.append(element("summary", "Daily figures"), table);
+    actions.append(details);
+    figure.append(caption, chart, axis, actions);
+    target.replaceChildren(figure);
+  }
+
+  function drawSiteTimeline() {
+    if (!siteData) return;
+    const series = $("site-series").value;
+    const label = $("site-series").selectedOptions[0].textContent;
+    timeline("site-timeline", siteData.days, series, label, siteData.series[series]);
+  }
+
+  function renderDimension(id, name, empty) {
+    const rows = siteData.dimensions[name] || [];
+    const ranked = name === "toprefs"
+      ? combineRows(rows, row => shortenReferrer(row.name) || "Direct / unknown", row => shortenReferrer(row.name) || "Direct / unknown")
+      : rows;
+    ranking(id, ranked, siteData.unavailable.includes(name) ? "This breakdown could not load." : empty);
+  }
+
+  function renderDiscovery() {
+    if (!siteData) return;
+    const series = $("discovery-series").value;
+    renderDimension("discovery-data", series, series === "toprefs" ? "No referrers recorded." : "No tagged campaigns recorded.");
+  }
+
+  function renderTechnology() {
+    if (siteData) renderDimension("tech-data", $("tech-series").value, "No reading setup recorded.");
+  }
+
+  function renderSite() {
+    const countries = siteData.dimensions.locations || [];
+    const known = countries.filter(row => row.name && !/unknown|unspecified/i.test(row.name));
+    metrics("site-metrics", [
+      ["Page views", siteData.totals.views],
+      ["Countries identified", siteData.unavailable.includes("locations") ? null : known.length],
+      ["Pages viewed", siteData.pages.length],
+      ["Interactions", siteData.totals.events]
+    ]);
+    drawSiteTimeline();
+    renderDimension("countries-data", "locations", "No country data recorded.");
+    renderDiscovery();
+    renderTechnology();
+    ranking("pages-data", siteData.pages, "No pages viewed in this period.", path => {
+      $("site-page").value = path;
+      loadSite();
+    });
+    ranking("events-data", siteData.events, "No tracked interactions in this period.");
+  }
+
+  function drawRepoTimeline() {
+    if (!repoData) return;
+    const series = $("repo-series").value;
+    const label = $("repo-series").selectedOptions[0].textContent;
+    const rows = repoData[series][series] || [];
+    const values = new Map(rows.map(row => [row.timestamp.slice(0, 10), row.count]));
+    timeline("repo-timeline", daysEndingToday(14), series, label, values);
+  }
+
+  async function loadRepo(key = credentials.repo) {
+    if (!key) return;
+    controllers.repo?.abort();
+    const controller = new AbortController();
+    const { signal } = controller;
+    controllers.repo = controller;
+    setControls("repo", true);
+    status("repo", "Loading repository traffic…");
+    const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+
+    try {
+      const results = await Promise.allSettled(["views", "clones", "popular/paths", "popular/referrers"].map(
+        path => getJson(githubApi + path, key, headers, signal)
+      ));
+      signal.throwIfAborted();
+      const [views, clones, paths, refs] = results;
+      if (views.status === "rejected") throw views.reason;
+      if (clones.status === "rejected") throw clones.reason;
+      credentials.repo = key;
+      $("repo-key").value = "";
+      $("repo-connection").open = false;
+      repoData = { views: views.value, clones: clones.value };
+      metrics("repo-metrics", [
+        ["Repository views", repoData.views.count],
+        ["Unique repository visitors", repoData.views.uniques],
+        ["Repository clones", repoData.clones.count],
+        ["Unique cloners", repoData.clones.uniques]
+      ]);
+      drawRepoTimeline();
+      ranking("repo-paths", (paths.value || []).map(row => ({ name: row.path, count: row.count })),
+        paths.status === "rejected" ? "Popular content could not load." : "No popular content reported.");
+      ranking("repo-referrers", (refs.value || []).map(row => ({ name: row.referrer, count: row.count })),
+        refs.status === "rejected" ? "Referrers could not load." : "No referrers reported.");
+      $("repo-data").hidden = false;
+      status("repo", "GitHub’s rolling 14-day window (UTC).");
+    } catch (error) {
+      if (!signal.aborted) {
+        status("repo", error.message + (repoData ? " The previous results are still shown." : ""), true);
+      }
+    } finally {
+      if (controllers.repo === controller) {
+        controllers.repo = null;
+        setControls("repo");
+      }
+    }
+  }
+
+  function disconnect(source) {
+    controllers[source]?.abort();
+    controllers[source] = null;
+    credentials[source] = "";
+    $(source + "-key").value = "";
+    $(source + "-data").hidden = true;
+    $(source + "-connection").open = true;
+    if (source === "site") {
+      siteData = null;
+      $("site-page").value = "";
+      for (const id of ["site-metrics", "site-timeline", "countries-data", "discovery-data", "pages-data", "events-data", "tech-data"]) {
+        $(id).replaceChildren();
+      }
+    } else {
+      repoData = null;
+      for (const id of ["repo-metrics", "repo-timeline", "repo-paths", "repo-referrers"]) $(id).replaceChildren();
+    }
+    setControls(source);
+    status(source, source === "site" ? "Connect GoatCounter to load site usage." : "Connect GitHub to load repository traffic.");
+  }
+
+  for (const [source, load] of [["site", loadSite], ["repo", loadRepo]]) {
+    $(source + "-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const input = $(source + "-key");
+      const key = input.value.trim();
+      input.value = "";
+      if (source === "site" && (key.includes("://") || key.includes("access-token="))) {
+        status("site", "Use a statistics API key from the GoatCounter account menu. A dashboard access URL cannot connect this form.", true);
+      } else if (key) {
+        load(key);
+      }
+    });
+    $(source + "-refresh").addEventListener("click", () => load());
+    $(source + "-disconnect").addEventListener("click", () => disconnect(source));
+  }
+  $("site-period").addEventListener("change", () => loadSite());
+  $("site-page").addEventListener("change", () => loadSite());
+  $("site-series").addEventListener("change", drawSiteTimeline);
+  $("discovery-series").addEventListener("change", renderDiscovery);
+  $("tech-series").addEventListener("change", renderTechnology);
+  $("repo-series").addEventListener("change", drawRepoTimeline);
+  refreshOptions([]);
+
+  setInterval(() => {
+    if (document.visibilityState === "visible" && credentials.site && !controllers.site) loadSite();
+  }, 300000);
+})();
