@@ -194,13 +194,17 @@ function literatureReviewGuide() {
         '</p><p class="fine">Read ' + inlineReadings(references) + '</p></li>';
     }).join("") + '</ol>';
 }
+function guideSections(concept) {
+  return (concept.sections || []).map(([title, items]) => '<h3>' + title + '</h3>' + list(items)).join("");
+}
 function conceptGuide(concept) {
-  const examples = '<h3>' + (concept.examplesHeading || (concept.examples.length === 1 ? 'Worked example' : 'Types of research question')) +
+  const examples = concept.examples ? '<h3>' + (concept.examplesHeading || 'Worked examples') +
     '</h3><ol class="concept-examples">' + concept.examples.map(([name, statement, annotation, references]) =>
       '<li><h4>' + name + '</h4><p>' + statement + '</p><p class="fine">' + annotation + '</p>' +
       (references ? '<p class="fine">Read ' + inlineReadings(references) + '</p>' : '') + '</li>'
-    ).join("") + '</ol>';
-  return '<h3>Guidelines</h3>' + list(concept.guidelines) + examples + '<h3>References</h3>' + readingLinks(concept.references);
+    ).join("") + '</ol>' : '';
+  const guidelines = concept.guidelines ? '<h3>Guidelines</h3>' + list(concept.guidelines) : '';
+  return guidelines + guideSections(concept) + examples + '<h3>References</h3>' + readingLinks(concept.references);
 }
 function updateConcept(value, moveToDetail = false) {
   const [, id] = selectionFor(value).split("-");
@@ -216,8 +220,8 @@ function updateConcept(value, moveToDetail = false) {
   const concept = concepts[id];
   const stage = stages.find(entry => entry.id === concept.stage);
   detail.innerHTML = '<div class="concept-heading"><h2 id="concept-title" tabindex="-1">' + concept.label + '</h2>' +
-    '<button class="notes-button" type="button" id="close-concept">Close guide</button></div><p>' + concept.purpose + '</p>' +
-    (id === "literature" ? literatureReviewGuide() : conceptGuide(concept)) +
+    '<button class="notes-button" type="button" id="close-concept">Close</button></div><p>' + concept.purpose + '</p>' +
+    (id === "literature" ? guideSections(concept) + literatureReviewGuide() : conceptGuide(concept)) +
     '<p><strong>For your IRP.</strong> ' + concept.prompt + '</p><div class="actions">' +
     navigateLink("activity", "Open " + stage.name + " (" + stage.week + ")", stage.id) + "</div>";
   if (moveToDetail) {

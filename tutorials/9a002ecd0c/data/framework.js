@@ -35,8 +35,12 @@ const concepts = {
   topic: {
     label: "Topic",
     purpose: "A topic names the area of inquiry. It gives readers a way into the literature and a context for the more specific problem your study will address.",
-    guidelines: ["Name the phenomenon or technical area and the setting that matters to you.", "Try several combinations of search terms. Record how relevant fields name the same phenomenon and which bodies of work could inform your study.", "Narrow the topic until you can name a tension, uncertainty or limitation worth investigating."],
-    examples: [["Narrowing a topic", "Digital public services → online public-service forms → recovery from form-validation errors.", "Each step reduces the scope. The final phrase is still a topic. It leaves open what is unresolved about recovery."]],
+    sections: [["What to delimit", ["Scope the phenomenon, the setting and the unit of analysis. A study of packet delay, a study of access decisions and a study of how people recover from errors start from different units of analysis.", "Decide which situations belong within the topic and which are out of scope. Use a substantive reason for the boundary, such as a genuinely different network environment or a different kind of work practice.", "Keep an alternative framing in view while you read. If a change of vocabulary reveals a better-established body of research, use it to refine the topic before committing to a question."]]],
+    examples: [
+      ["Digital public services", "Narrow from digital public services to online forms and then to first-time users recovering from form-validation errors.", "This limits the service, interaction and user population. It leaves open what is unresolved about recovery."],
+      ["Telecommunications", "Narrow from network performance to uplink delay for interactive applications in a shared wireless network.", "Delay, traffic type and network environment provide useful search terms. The topic still needs a reason to study a particular delay pattern."],
+      ["Knowledge engineering", "Narrow from knowledge representation to maintaining consistent definitions of public-service eligibility across local services.", "The context and modelling unit are now identifiable. The topic leaves open whether the difficulty lies in representing, updating or using the definitions."]
+    ],
     references: ["ellis", "webster"],
     prompt: "What narrower part of the topic is relevant to your study?",
     stage: "pitch"
@@ -44,8 +48,12 @@ const concepts = {
   problem: {
     label: "Research problem",
     purpose: "The research problem identifies something consequential that remains unresolved. It can arise from conflicting findings, a limitation of current methods, or an assumption that deserves scrutiny.",
-    guidelines: ["State what relevant evidence already establishes. Identify the specific uncertainty and the context in which it arises.", "Explain who or what is affected and why resolving the uncertainty would matter to the field.", "Show that the proposed scope is feasible. A missing study is a starting point for the argument. Its absence alone gives little reason to carry it out."],
-    examples: [["Evidence gap with a consequence", "Existing studies of form-error messages measure whether users notice them. For first-time users of public-service forms, it remains unclear which message designs help them correct the error.", "A proposal would need to cite evidence for both claims and explain why successful correction matters."]],
+    sections: [["Build the case for the problem", ["State the strongest relevant finding or prevailing assumption before you identify what remains open. Cite the work that establishes both the current position and its limits.", "Distinguish a practical symptom from the research problem. Slow recovery, for instance, can motivate a study. The research problem identifies which mechanism, trade-off or boundary is still poorly understood.", "Ask what would change if the uncertainty were resolved. An answer might revise an explanation, establish the conditions under which a method transfers, or provide evidence for choosing between two designs."]]],
+    examples: [
+      ["A measurement gap", "Suppose prior studies show that users notice messages but leave open whether the messages help first-time users correct the error.", "The unresolved issue is the relationship between noticing and correcting. The proposal needs citations for the previous measures and a reason why correction matters."],
+      ["A transfer problem", "A model performs well on data from one institution, yet the evidence gives little basis for judging performance in organisations with different reporting practices.", "Specify which shift in the data could change performance and why the affected decision matters. The study could establish conditions for transfer."],
+      ["An assumption worth testing", "A network model treats aggregate load as sufficient to explain delay. Two networks with similar average loads show different delay patterns during bursts.", "The discrepancy makes the aggregate-load assumption investigable. The proposed study should distinguish burstiness from other plausible explanations."]
+    ],
     references: ["ellis", "alvesson", "webster"],
     prompt: "Which cited finding or limitation shows that this problem warrants investigation?",
     stage: "problem"
@@ -53,8 +61,10 @@ const concepts = {
   goal: {
     label: "Research goal",
     purpose: "The goal states what the study intends to accomplish in response to the problem. Objectives give it more detail and help determine the questions, evidence and work plan.",
-    guidelines: ["Use a verb that makes the intended outcome clear, such as explain, compare, design and evaluate, or establish.", "Identify the people, systems or conditions to which the goal applies. Check that the time, expertise and access required are realistic.", "Separate the intended research outcome from the activities you will carry out. Explain what you would learn by doing those activities."],
-    examples: [["Comparative goal", "Determine whether actionable messages improve first-time users’ recovery from validation errors in public-service forms.", "This commits the study to comparing recovery under specified conditions. It leaves the method and outcome measures to be justified."]],
+    sections: [
+      ["From one goal to several objectives", ["Start with the knowledge you intend to produce. A goal can establish a property, explain a phenomenon, or evaluate the conditions under which a design works.", "Break the goal into objectives with distinct roles. One may define the phenomenon or formal conditions. Another may obtain the evidence. A third may assess whether an explanation transfers or a design meets its requirements.", "Read the objectives together and ask whether achieving them would meet the goal. Remove or justify work that produces an output without addressing the main uncertainty."]],
+      ["Check the commitments", ["Name the most important boundary on the goal. A claim about one deployment, a family of systems or a formal model commits you to different evidence.", "Check feasibility with your supervisors. If access, data quality or time makes the goal unrealistic, narrow the population, setting or property and adjust the research questions accordingly."]]
+    ],
     references: ["ellis", "baptista"],
     prompt: "If you achieve this goal, how will it address the problem you identified?",
     stage: "pitch"
@@ -62,7 +72,8 @@ const concepts = {
   questions: {
     label: "Research questions",
     purpose: "Research questions specify what the study must establish. The type of question helps you decide what evidence would count as an answer.",
-    guidelines: ["Trace each question to the goal. Define its key terms, relevant population or system, and scope.", "Check the kind of claim your design can support. A causal question calls for evidence that can distinguish the proposed cause from competing explanations.", "Use subquestions when they divide a larger question into answerable parts. State hypotheses where prior work and the study design warrant a specific, testable prediction."],
+    guidelines: ["Trace each question to the goal. Define its key terms, relevant population or system, and scope.", "Check the kind of claim your design can support. A causal question calls for evidence that can distinguish the proposed cause from competing explanations.", "Use subquestions when they divide a larger question into answerable parts."],
+    examplesHeading: "Types of research question",
     examples: [
       ["Descriptive", "Where do first-time users abandon a public-service form after a validation error?", "An answer characterises what happens. It needs a defined population and records of where users abandon the form."],
       ["Exploratory", "How do first-time users interpret validation messages when they attempt to correct an error?", "An answer describes patterns in users’ interpretations and reasoning. Observations and interviews can help elicit them."],
@@ -72,6 +83,7 @@ const concepts = {
       ["Analytical", "Under which assumptions does a validation algorithm detect every violation in a specified class of form constraints?", "The answer requires a formal definition, a proof or a counterexample, and an account of the conditions under which it holds."]
     ],
     references: ["ellis", "shaw", "sanders", "alvesson"],
+    sections: [["Test a question before adopting it", ["Write a plausible answer in one sentence, then ask what evidence could support a different answer. If no observation or argument could change the answer, revise the question.", "Specify the unit of analysis and the comparison or boundary you need. Interactions, participants, firms, algorithms and network links support different claims.", "Use a hypothesis for a defensible prediction under specified conditions. A qualitative question can guide inquiry without predicting themes. A formal question may instead specify a conjecture and the conditions for a proof or counterexample."]]],
     prompt: "Could someone identify what you need to observe or establish to answer this question?",
     stage: "methods"
   },
@@ -93,14 +105,19 @@ const concepts = {
       ["Evidence synthesis", "Conduct a systematic review of controlled studies on validation-message design.", "Specify the search, selection, appraisal and synthesis procedures, and justify the scope of the review.", ["kitchenhamreviews"]]
     ],
     references: ["denning", "eden", "shaw", "sanders"],
+    sections: [["What counts as evidence in your study?", ["A proof establishes a property under stated assumptions. If the intended claim concerns a real implementation, connect the formal assumptions to the implementation and explain what the test or verification covers.", "A controlled comparison estimates a difference under specified conditions. A field study can explain how practice and context shape what happened. Make clear which of those claims you can support and where the study would need a different design.", "A working artefact demonstrates feasibility. A knowledge contribution also requires evidence about the principles, mechanisms or conditions that make it work and why they matter beyond the implementation itself.", "When combining approaches, assign each one a question or claim. Show how the results will be integrated and how you will investigate disagreements among them."]]],
     prompt: "Which design decision protects the interpretation of your main result?",
     stage: "methods"
   },
   results: {
     label: "Results",
     purpose: "Results show what the study found, produced or established. In the IRP, specify what the results will look like and how you will report them across plausible outcomes.",
-    guidelines: ["Organise results by research question. Include the evidence needed to judge each answer, such as an effect and its uncertainty, a theme and supporting observations, or a theorem and its conditions.", "Explain how you will handle missing observations, unexpected findings and outcomes with unclear effects.", "Use displays proportionate to the claim. Give units and denominators for numbers, context for excerpts, and exact assumptions for analytical results."],
-    examples: [["Illustrative comparison", "For each message design, report the number of users who recovered out of the number tested, the difference between recovery rates and the uncertainty around that difference.", "This gives the reader a basis for interpreting both the magnitude and precision of the observed difference."]],
+    sections: [["Plan the outputs before collecting evidence", ["For each question, draft the result you expect to present, such as a table, worked trace, annotated theme or theorem statement. List the observations, conditions or artefacts the reader would need to inspect it.", "Plan for favourable, inconclusive and adverse results. Make space for estimates that are imprecise, failures observed only in some cases, and findings that complicate the original explanation.", "Keep the evidence traceable. Record which analysis produced a figure, how cases were selected, and which artefact or model version was evaluated."]]],
+    examples: [
+      ["Empirical comparison", "For each message design, report the number of users who recovered out of the number tested, the difference between rates and the uncertainty around it.", "Show the denominator and estimate so readers can judge the magnitude and precision of the difference."],
+      ["Qualitative result", "Report a pattern in how support staff resolve conflicting records, supported by observations from distinct cases and one case that diverges.", "Explain the circumstances of the divergent case. It helps readers see the conditions under which the pattern holds."],
+      ["Formal result", "State which class of constraints the validator covers. Give a proof under the stated assumptions and a counterexample when an assumption is removed.", "The reader can inspect both the guarantee and its boundary."]
+    ],
     references: ["shaw", "kitchenham", "sanders"],
     prompt: "What will you report if the results are uncertain or the expected pattern does not emerge?",
     stage: "methods"
@@ -108,8 +125,10 @@ const concepts = {
   discussion: {
     label: "Discussion",
     purpose: "The discussion explains what the results mean, relates them to existing research and examines how far the evidence supports the proposed interpretation. It connects the findings to the contribution you can defend.",
-    guidelines: ["State the main finding for each question and explain how it bears on your interpretation.", "Compare it with relevant prior work. Consider why findings agree or differ, including differences in participants, tasks, assumptions or measures.", "Test alternative explanations, examine unexpected findings and explain how limitations affect the strength and reach of each claim.", "Develop the implications for research or practice. Identify what evidence would distinguish the remaining explanations."],
-    examples: [["Interpreting a hypothetical result", "Actionable messages improved recovery in the desktop task, while estimates for the screen-reader condition were imprecise.", "Discuss why the result may depend on how focus is managed. Compare the pattern with accessibility studies and explain what further evidence is needed before advising a change across settings."]],
+    sections: [
+      ["Build an interpretation the reader can examine", ["For each main finding, make three moves. State what the evidence establishes, explain the interpretation you favour, and make clear why other interpretations are less convincing or remain plausible.", "Compare studies on the point that matters. Differences in the population, tasks, measures or model assumptions may explain why findings differ. Identify which explanation the evidence supports and which is still conjecture.", "Examine conflicting evidence. If two methods point in different directions, check whether they studied the same cases or measured the same construct before deciding how they bear on the claim."]],
+      ["Connect limitations and implications to claims", ["Explain the effect of a limitation on a specific conclusion. A narrow sample may limit transfer to other settings. A measurement problem may weaken the finding within the setting studied.", "Separate implications for understanding the phenomenon from implications for action. State what a decision-maker could reasonably take from the evidence and what further study would change your advice."]]
+    ],
     references: ["docherty", "shaw", "baptista"],
     prompt: "What competing explanation could fit an expected result, and how would you assess it?",
     stage: "methods"
@@ -117,8 +136,11 @@ const concepts = {
   conclusions: {
     label: "Conclusions",
     purpose: "The conclusion gives the warranted answer to the research questions and states the contribution to knowledge. It also shows where the claim applies and what remains open.",
-    guidelines: ["Recall the research questions and answer each directly. State where the evidence leaves an answer uncertain.", "Name the original contribution to knowledge and explain what the results establish about it. Specify the settings, data, systems or assumptions that limit the claim.", "Avoid introducing new results. Identify one or two future studies that address a concrete open question or limitation and explain what they could establish."],
-    examples: [["A conclusion from hypothetical findings", "In the tested desktop tasks, actionable messages increased successful recovery. The study adds evidence that specifying the correction can improve recovery in this setting. Whether the effect carries over to screen-reader use remains open.", "The conclusion answers the comparison question, names the contribution and limits its reach. A follow-up study could examine the role of focus management in screen-reader tasks."]],
+    sections: [["A structure for the closing argument", ["Revisit the problem and give a direct answer to each research question. State which answers are well supported, conditional or still unresolved.", "Make the advance explicit. Identify what the work adds to prior knowledge, whether it establishes a property, refines an explanation or shows the conditions in which a design can work.", "Use the most consequential limitation to motivate future work. Specify an observation, comparison or extension that could establish something the current study could not."]]],
+    examples: [
+      ["An empirical contribution", "In the tested desktop tasks, actionable messages increased successful recovery. The study adds evidence that specifying the correction can improve recovery in this setting. A follow-up study could test whether focus management changes that effect for screen-reader users.", "The conclusion answers the comparison, names the contribution, limits its reach and ties future work to a specific uncertainty."],
+      ["A formal contribution", "For the stated class of constraints, the validator detects every violation when the rule set is acyclic. The proof establishes a guarantee for that class. Extending the result to cyclic rule sets would require a different termination argument.", "The conclusion distinguishes the new guarantee from the boundary imposed by its assumptions and explains what a follow-up would need to establish."]
+    ],
     references: ["ellis", "shaw", "docherty"],
     prompt: "What would remain unresolved even if the study goes as planned?",
     stage: "final"
@@ -126,6 +148,10 @@ const concepts = {
   literature: {
     label: "Literature review",
     purpose: "Use scholarship throughout the cycle to establish the problem, justify the approach and interpret the findings. Choose a review approach that fits what you need to learn from the literature.",
+    sections: [
+      ["Choose the review by the answer you need", ["For a proposal’s background, you may need a focused synthesis that gives readers the concepts and evidence behind your problem. If the review itself is a study, define what question it will answer and what output it will produce.", "If you need to see the shape of an area, consider a scoping review or mapping study. If you need to answer a defined question across studies, consider a systematic review. A pooled estimate needs comparable studies and a defensible basis for combining them.", "Choose an approach you can carry out with the time and access you have. Document the trade-offs imposed by language, dates, database coverage and your appraisal process."]],
+      ["Make the synthesis inspectable", ["Keep a search record and a record of how sources were selected. Use a matrix to track the context, methods, evidence and limitations of each study against the concepts you care about.", "Organise the argument by claims, themes or comparisons. Explain whether agreement reflects similar evidence or repeated assumptions, and whether disagreements can be traced to differences in method or context.", "When arguing that a problem remains open, state the boundaries of your search and the question the existing evidence leaves unresolved."]]
+    ],
     prompt: "Explain why your review approach fits the proposal. State what you searched, how you chose and synthesised the sources, and what the evidence can support.",
     stage: "problem"
   }
