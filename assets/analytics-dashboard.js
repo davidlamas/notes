@@ -1,3 +1,5 @@
+import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
+
 (() => {
   "use strict";
 
@@ -35,6 +37,44 @@
   let siteData = null;
   let repoData = null;
   let nextGoatRequest = 0;
+  const keyStore = createAnalyticsKeyStore();
+  let managingKeys = false;
+
+  function updateKeyControls() {
+    if (!keyStore) return;
+    const saved = keyStore.hasSaved();
+    const connected = Boolean(credentials.site || credentials.repo);
+    $("saved-keys").hidden = !saved && !connected;
+    $("save-keys").hidden = !connected;
+    $("unlock-keys").hidden = !saved;
+    $("forget-keys").hidden = !saved;
+    for (const id of ["save-keys", "unlock-keys", "forget-keys"]) $(id).disabled = managingKeys;
+  }
+
+  async function manageKeys(action, success) {
+    managingKeys = true;
+    updateKeyControls();
+    const message = $("saved-keys-status");
+    message.hidden = false;
+    message.dataset.error = false;
+    message.textContent = "Waiting for your passkey…";
+    try {
+      await action();
+      message.textContent = success;
+    } catch (error) {
+      message.dataset.error = true;
+      if (error.name === "NotAllowedError" || error.name === "AbortError") {
+        message.textContent = "The passkey request was cancelled or timed out.";
+      } else if (error.name === "OperationError") {
+        message.textContent = "These saved keys could not be decrypted. Reconnect and forget the saved copy before saving again.";
+      } else {
+        message.textContent = error.message || "The passkey request did not complete.";
+      }
+    } finally {
+      managingKeys = false;
+      updateKeyControls();
+    }
+  }
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -72,6 +112,7 @@
       $("site-period").disabled = busy || !connected;
       $("site-page").disabled = busy || !connected;
     }
+    updateKeyControls();
   }
 
   async function getJson(url, secret, headers, signal) {
@@ -496,6 +537,33 @@
   $("tech-series").addEventListener("change", renderTechnology);
   $("repo-series").addEventListener("change", drawRepoTimeline);
   refreshOptions([]);
+
+  if (keyStore) {
+    $("save-keys").addEventListener("click", () => manageKeys(
+      () => keyStore.save(credentials),
+      "Connected keys saved on this browser."
+    ));
+    $("unlock-keys").addEventListener("click", () => manageKeys(async () => {
+      const saved = await keyStore.unlock();
+      if (saved.site) loadSite(saved.site);
+      if (saved.repo) loadRepo(saved.repo);
+    }, "Saved keys unlocked. See the connection status below."));
+    $("forget-keys").addEventListener("click", () => {
+      const message = $("saved-keys-status");
+      message.hidden = false;
+      try {
+        keyStore.forget();
+        message.dataset.error = false;
+        message.textContent = "Saved keys removed from this browser.";
+      } catch {
+        message.dataset.error = true;
+        message.textContent = "Could not remove the saved keys from this browser.";
+      }
+      updateKeyControls();
+    });
+    window.addEventListener("storage", updateKeyControls);
+    updateKeyControls();
+  }
 
   setInterval(() => {
     if (document.visibilityState === "visible" && credentials.site && !controllers.site) loadSite();

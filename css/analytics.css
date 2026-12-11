@@ -32,6 +32,8 @@
 }
 
 .analytics-access summary { font-weight: 680; }
+.analytics-saved-keys h2 { margin: 0; font-size: 1.05rem; }
+.analytics-saved-keys .analytics-status { margin-bottom: 0; }
 .analytics-access p { margin: .5rem 0 .8rem; }
 .analytics-form,
 .analytics-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem .85rem; }
