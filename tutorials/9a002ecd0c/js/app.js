@@ -3,7 +3,10 @@
 const main = document.querySelector("#main");
 const sourcesDialog = document.querySelector("#sources-dialog");
 const readingSearch = sourcesDialog.querySelector("#reading-search");
-const literatureReviewSources = new Set(literatureReviewTypes.flatMap(type => type.references));
+const literatureReviewSources = new Set([
+  ...concepts.literature.references,
+  ...literatureReviewTypes.flatMap(type => type.references)
+]);
 const storageKey = "lusofona-thesis-planning-checklist-v1";
 const completed = new Set(loadChecks());
 const roleNotes = {};
@@ -187,8 +190,9 @@ function selectionFor(value) {
   return "";
 }
 function literatureReviewGuide() {
-  return '<h3>Types of literature review</h3>' +
-    '<p>These examples use the same topic, error recovery in online public-service forms, to show how the review changes with its purpose.</p>' +
+  return '<h3>Read about searching and reviewing the literature</h3>' + readingLinks(concepts.literature.references) +
+    '<h3>Types of literature review</h3>' +
+    '<p>Use this list when planning a fuller review. The examples share one topic, error recovery in online public-service forms, to show how the review changes with its purpose.</p>' +
     '<ol class="literature-review-types">' + literatureReviewTypes.map(({name, purpose, example, references}) => {
       return '<li><h4>' + name + '</h4><p>' + purpose + '</p><p><strong>Example.</strong> ' + example +
         '</p><p class="fine">Read ' + inlineReadings(references) + '</p></li>';
@@ -197,6 +201,15 @@ function literatureReviewGuide() {
 function guideSections(concept) {
   return (concept.sections || []).map(([title, items]) => '<h3>' + title + '</h3>' + list(items)).join("");
 }
+function workedProblemExamples(examples) {
+  return '<h3>Worked examples</h3>' +
+    '<p>These hypothetical problem statements draw on Ellis and Levy’s framework. Each note explains what the paragraph establishes and what evidence you would need to make the case in an IRP.</p>' +
+    '<ol class="concept-examples">' + examples.map(({name, blocks}) =>
+      '<li><h4>' + name + '</h4>' + blocks.map(([criterion, statement, note]) =>
+        '<p>' + statement + '</p><p class="fine"><strong>' + criterion + '.</strong> ' + note + '</p>'
+      ).join("") + '</li>'
+    ).join("") + '</ol>';
+}
 function conceptGuide(concept) {
   const examples = concept.examples ? '<h3>' + (concept.examplesHeading || 'Worked examples') +
     '</h3><ol class="concept-examples">' + concept.examples.map(([name, statement, annotation, references]) =>
@@ -204,7 +217,8 @@ function conceptGuide(concept) {
       (references ? '<p class="fine">Read ' + inlineReadings(references) + '</p>' : '') + '</li>'
     ).join("") + '</ol>' : '';
   const guidelines = concept.guidelines ? '<h3>Guidelines</h3>' + list(concept.guidelines) : '';
-  return guidelines + guideSections(concept) + examples + '<h3>References</h3>' + readingLinks(concept.references);
+  const problems = concept.workedExamples ? workedProblemExamples(concept.workedExamples) : '';
+  return guidelines + guideSections(concept) + examples + problems + '<h3>References</h3>' + readingLinks(concept.references);
 }
 function updateConcept(value, moveToDetail = false) {
   const [, id] = selectionFor(value).split("-");

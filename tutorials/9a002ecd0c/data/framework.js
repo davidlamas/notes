@@ -47,14 +47,45 @@ const concepts = {
   problem: {
     label: "Research problem",
     purpose: "The research problem identifies something consequential that remains unresolved. It can arise from conflicting findings, a limitation of current methods, or an assumption that deserves scrutiny.",
-    sections: [["Build the case for the problem", ["State the strongest relevant finding or prevailing assumption before you identify what remains open. Cite the work that establishes both the current position and its limits.", "Distinguish a practical symptom from the research problem. Slow recovery, for instance, can motivate a study. The research problem identifies which mechanism, trade-off or boundary is still poorly understood.", "Ask what would change if the uncertainty were resolved. An answer might revise an explanation, establish the conditions under which a method transfers, or provide evidence for choosing between two designs."]]],
-    examples: [
-      ["A measurement gap", "Suppose prior studies show that users notice messages but leave open whether the messages help first-time users correct the error.", "The unresolved issue is the relationship between noticing and correcting. The proposal needs citations for the previous measures and a reason why correction matters."],
-      ["A transfer problem", "A model performs well on data from one institution, yet the evidence gives little basis for judging performance in organisations with different reporting practices.", "Specify which shift in the data could change performance and why the affected decision matters. The study could establish conditions for transfer."],
-      ["An assumption worth testing", "A network model treats aggregate load as sufficient to explain delay. Two networks with similar average loads show different delay patterns during bursts.", "The discrepancy makes the aggregate-load assumption investigable. The proposed study should distinguish burstiness from other plausible explanations."]
+    sections: [
+      ["What makes a problem research-worthy?", [
+        "Document what is unresolved. Start with what the best available sources establish and pinpoint where their findings, explanations or guarantees leave an important question open. A practical difficulty can provide the starting point. Identify the uncertainty about it that research could resolve.",
+        "Show where the problem arises and why it matters. Specify the settings and conditions in which it is observed, who or what is affected, and what consequence follows. Cite evidence for the consequences as well as for the problem itself.",
+        "Explain why it may arise. Use prior findings, a theory or a model to make a plausible account explicit. State what remains uncertain so readers can see what the investigation needs to establish.",
+        "Identify what resolving it could add to knowledge. A contribution can come from filling a documented gap, testing whether a finding holds in another setting, examining an overlooked aspect in detail, or establishing why an existing solution falls short."
+      ]]
+    ],
+    workedExamples: [
+      {
+        name: "Recovering from online form errors",
+        blocks: [
+          ["Documented problem", "Usability studies of multi-step public-service forms report that users notice highlighted validation messages. Those studies rarely measure whether first-time users can make the required correction and continue.", "The gap concerns what the studies measure. Cite the studies that demonstrate noticeability and show how they measure recovery, if at all."],
+          ["Context and consequences", "The distinction matters when a failed submission returns a user to a form with several possible errors. Someone unfamiliar with the service can see the warning and still be unable to complete the application.", "This identifies the users, the point of failure and the consequence. Use observations or service records that link unresolved errors to incomplete submissions."],
+          ["Conceptual basis", "Message salience can draw attention to a problem. Recovery also depends on whether the message gives users enough information to locate the error and work out how to correct it.", "This separates two plausible mechanisms. Connect them to research on attention and feedback so the distinction can guide a comparison."],
+          ["Contribution to knowledge", "Establishing when specific correction guidance improves recovery would clarify what makes validation feedback effective for first-time users of multi-step forms.", "The contribution addresses the gap between noticing and correcting. A study could establish whether and under what conditions the distinction changes outcomes."]
+        ]
+      },
+      {
+        name: "Transferring a service-triage model between organisations",
+        blocks: [
+          ["Documented problem", "Published evaluations of a model for prioritising service requests report good performance on held-out records from the organisation that trained it. Whether that performance transfers to organisations that record and label requests differently remains open.", "The evidence establishes performance within one setting and leaves transfer uncertain. Cite the evaluations and compare how their source and target organisations define and record urgent cases."],
+          ["Context and consequences", "An organisation that uses the model to route requests may miss urgent cases if the scores lose their meaning when it applies local thresholds.", "This names the decision affected by transfer and the consequence that matters. Use triage records or audits to establish the importance of missed urgent cases in the proposed settings."],
+          ["Conceptual basis", "A recorded priority can reflect a local escalation rule as well as the actual urgency of a request. Differences in that rule could change the relationship between the model’s inputs and the priority labels.", "This identifies a specific feature of the data-generating process that could explain poor transfer. Document the labelling rules and establish whether the records support the comparison."],
+          ["Contribution to knowledge", "Repeating the evaluation in organisations with different escalation rules could establish under which labelling conditions the model transfers and when local revalidation is needed.", "Replication tests a boundary of the existing result. Explaining that boundary would give others a basis for judging transfer to another organisation."]
+        ]
+      },
+      {
+        name: "Explaining uplink delay under bursty traffic",
+        blocks: [
+          ["Documented problem", "A model for shared wireless uplinks uses mean offered load to estimate delay and fits measurements under steady traffic. Tests at comparable mean loads show longer delays among the slowest transmissions when traffic arrives in bursts.", "This specifies a discrepancy between a model and measurements. Cite the model’s assumptions and the tests, checking that the loads and network conditions are comparable."],
+          ["Context and consequences", "The discrepancy matters for interactive applications that operate under a delay budget. Short peaks can push a share of transmissions past that budget even where the mean delay looks acceptable.", "This identifies an operating condition and ties the discrepancy to missed deadlines. Use measurements and documented delay requirements to establish the consequence."],
+          ["Conceptual basis", "Bursts can create queues that take time to drain. Two traffic patterns with similar mean loads could therefore produce different upper-percentile delays, depending on how closely their bursts arrive.", "Queue formation offers an explanation with observable consequences. Use queueing research to support it and consider other plausible causes, such as changes in scheduling."],
+          ["Contribution to knowledge", "Establishing when burst structure explains upper-percentile delay would delimit the conditions under which the mean-load model is adequate and inform how workloads are represented in future evaluations.", "The study tests the limits of an assumption and could identify a workload property that needs to be represented to make the model useful."]
+        ]
+      }
     ],
     references: ["ellis", "alvesson", "webster"],
-    prompt: "Which cited finding or limitation shows that this problem warrants investigation?",
+    prompt: "What evidence documents the problem, which decision or understanding does it affect, and what would resolving it add to knowledge?",
     stage: "problem"
   },
   goal: {
@@ -90,7 +121,7 @@ const concepts = {
     examplesHeading: "Approaches in informatics",
     examples: [
       ["Formal reasoning and security assurance", "Test whether a model of access control enforces a stated policy.", "Define the trust assumptions and prove the target property or identify a counterexample. Implementation checks provide separate evidence about whether the model describes the deployed system.", ["sanders", "saltzer"]],
-      ["Empirical comparison and AI benchmarking", "Compare two models on a classification task with separate development and evaluation data.", "Prespecify the baseline, metrics and split. Check how results change across training runs or datasets, and record what another researcher needs to repeat the comparison.", ["kitchenham", "pineau"]],
+      ["Empirical comparison and benchmarking", "Compare two models on a classification task with separate development and evaluation data.", "Prespecify the baseline, metrics and split. Check how results change across training runs or datasets, and record what another researcher needs to repeat the comparison.", ["kitchenham", "pineau"]],
       ["Sociotechnical case study", "Study how an organisation adopts a new information system using interviews, observations and records of work.", "Bound the case and use each source to examine a different facet of the claim. An interview can establish how staff explain a practice. Observations and records can show when the practice occurs and where accounts diverge.", ["runeson", "mackay"]],
       ["Design science", "Build and evaluate an accessible error-feedback component for transaction forms.", "Specify the requirements, comparison or baseline, and criteria for judging how the artefact performs.", ["peffers", "mackay"]],
       ["Network modelling and measurement", "Compare latency under different traffic loads using a model informed by network measurements.", "Justify the model and workloads. Check whether the conclusions hold under plausible changes in the assumptions.", ["floyd"]],
@@ -142,10 +173,19 @@ const concepts = {
     label: "Literature review",
     purpose: "Use scholarship throughout the cycle to establish the problem, justify the approach and interpret the findings. Choose a review approach that fits what you need to learn from the literature.",
     sections: [
-      ["Decide what the review must establish", ["A review that motivates the IRP should establish the relevant state of knowledge and the problem it leaves open. A review conducted as a study needs its own question, scope and output."]],
-      ["Make the synthesis inspectable", ["Keep a record of where you searched, the terms and dates you used, and why you selected or excluded sources. Use a matrix to track the context, methods and evidence behind each major claim.", "Organise the review by concepts or claims. Compare the strength and coverage of the available evidence, then identify what remains open within the boundaries of your search."]]
+      ["What is enough for the IRP?", [
+        "A focused preliminary search, sometimes called a “quick and dirty” literature review, or a small scoping study is sufficient at the proposal stage. Use a focused search to check whether your question has already been answered. Use a scoping study when you need to map the concepts, settings or kinds of evidence before narrowing the problem.",
+        "Use the strongest relevant work to show what is known, what remains unresolved and why it matters. Look for credible findings that could contradict your framing, and explain how the evidence informs your proposed approach. Limit claims about gaps to the literature you have examined.",
+        "When a literature review is itself a research output, outline its question, scope and method in the IRP."
+      ]],
+      ["Make the synthesis inspectable", ["Keep a record of where you searched, the terms and dates you used, and why you selected or excluded sources. Use a matrix to track the context, methods and evidence behind each major claim.", "Organise the review by concepts or claims. Compare the strength and coverage of the available evidence, then identify what remains open within the boundaries of your search."]],
+      ["Review how others have studied the problem", [
+        "A more extensive review can examine the methodological toolbox used to address the research problem. Compare the relevant designs, definitions, measures, datasets, instruments, benchmarks or ways of validating results. Ask what each approach could establish and how its assumptions limited the conclusions.",
+        "Use that comparison to justify which methods you will adopt or adapt, which limitations your design should address, and what evidence your chosen approach can provide."
+      ]]
     ],
-    prompt: "Explain why your review approach fits the proposal. State what you searched, how you chose and synthesised the sources, and what the evidence can support.",
+    references: ["mitchell", "arksey", "levy"],
+    prompt: "Which sources establish the problem, what do they leave open, and how has prior work informed your choice of methods?",
     stage: "problem"
   }
 };
@@ -173,7 +213,7 @@ const literatureReviewTypes = [
     name: "Scoping review",
     purpose: "Charts the breadth of evidence on a topic, including how key concepts are defined and what kinds of studies are available.",
     example: "Identify how online-form studies define successful recovery, which users and settings they cover, and what measures researchers use.",
-    references: ["munn"]
+    references: ["arksey", "munn"]
   },
   {
     name: "Systematic mapping study",
@@ -203,6 +243,9 @@ const literatureReviewTypes = [
 
 const citationDetails = {
   ellis:      ["Ellis, T. J., & Levy, Y.", 2008, "Framework of problem-based research: A guide for novice researchers on the development of a research-worthy problem", "Informing Science: The International Journal of an Emerging Transdiscipline", "11", "", "17–33"],
+  mitchell:   ["Mitchell, M.", 2017, "In and out of the rabbit hole: Unpacking the research proposal", "Evidence Based Library and Information Practice", "12", "2", "65–67"],
+  arksey:     ["Arksey, H., & O’Malley, L.", 2005, "Scoping studies: Towards a methodological framework", "International Journal of Social Research Methodology", "8", "1", "19–32"],
+  levy:       ["Levy, Y., & Ellis, T. J.", 2006, "A systems approach to conduct an effective literature review in support of information systems research", "Informing Science: The International Journal of an Emerging Transdiscipline", "9", "", "181–212"],
   webster:   ["Webster, J., & Watson, R. T.", 2002, "Analyzing the past to prepare for the future: Writing a literature review", "MIS Quarterly", "26", "2", "xiii–xxiii"],
   shaw:      ["Shaw, M.", 2002, "What makes good research in software engineering?", "International Journal on Software Tools for Technology Transfer", "4", "1", "1–7"],
   baptista: ["Baptista, A., Frick, L., Holley, K., Remmik, M., Tesch, J., & Åkerlind, G.", 2015, "The doctorate as an original contribution to knowledge: Considering relationships between originality, creativity, and innovation", "Frontline Learning Research", "3", "3", "55–67"],
