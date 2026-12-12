@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:,">
   <title>Ways of Knowing in HCI</title>
-  <link rel="stylesheet" href="../css/site.css?v=21bcc01">
+  <link rel="stylesheet" href="../css/site.css?v=111df9d">
   <script defer src="../assets/notes-analytics.js"></script>
   <script defer data-goatcounter="https://davidlamas.goatcounter.com/count"
           src="https://gc.zgo.at/count.js"></script>
@@ -22,7 +22,7 @@
       <button class="notes-tab mode-button is-active" type="button" data-mode="presentation" aria-pressed="true">Presentation</button>
       <button class="notes-tab mode-button" type="button" data-mode="exploration" aria-pressed="false">Explore map</button>
     </nav>
-    <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog">Sources</button>
+    <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog" aria-controls="sources-dialog">About</button>
   </header>
 
   <main id="main" tabindex="-1">
@@ -163,12 +163,9 @@
     </section>
   </main>
 
-  <dialog class="drawer" id="sources-dialog" aria-labelledby="sources-title">
-    <div class="drawer-head">
-      <div><p class="notes-label">Reading trail</p><h2 id="sources-title">Sources & featured studies</h2></div>
-      <button class="icon-button" type="button" data-close="sources-dialog" aria-label="Close sources">×</button>
-    </div>
-    <p class="drawer-intro">The map uses two foundational books and complementary scholarship for qualitative inquiry, cognition, disciplinary history, critique, research through design, and newer developments. Examples are selected because their warrants are visible, not because a venue or method fixes their epistemology.</p>
+  <dialog class="notes-dialog" id="sources-dialog" aria-label="About">
+    <form class="notes-dialog-close" method="dialog"><button class="notes-button" type="submit" autofocus>Close</button></form>
+    <p class="source-intro">This map draws on two foundational books and scholarship in qualitative inquiry, cognition, disciplinary history, critique, and research through design. Featured studies show what makes each kind of claim credible.</p>
     <div class="source-tabs" id="source-tabs" role="tablist" aria-label="Source categories"></div>
     <div id="bibliography"></div>
   </dialog>
@@ -176,7 +173,7 @@
   <dialog class="position-dialog" id="position-dialog" aria-labelledby="position-title">
     <div class="drawer-head">
       <div><p class="notes-label">Inquiry reflection</p><h2 id="position-title">Position your study</h2></div>
-      <button class="icon-button" type="button" data-close="position-dialog" aria-label="Close study positioner">×</button>
+      <button class="notes-button" type="button" data-close="position-dialog">Close</button>
     </div>
     <p>This is a conversation prompt, not a classifier. Pick the statement closest to your present emphasis.</p>
     <form id="position-form"></form>

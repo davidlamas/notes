@@ -262,6 +262,15 @@
 
 .notes-page .notes-dialog::backdrop { background: rgb(32 38 36 / .4); }
 
+.notes-page .notes-dialog-close {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  float: inline-end;
+  margin-inline-start: .85rem;
+  margin-block-end: .3rem;
+}
+
 @media (min-width: 44rem) {
   .notes-page .notes-header { position: sticky; top: 0; z-index: 30; }
 }
@@ -1434,11 +1443,6 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   color: var(--accent);
   font: .85rem/1.5 var(--font-sans);
 }
-:where(.notes-collection) .collection-about > form {
-  float: inline-end;
-  margin-inline-start: .85rem;
-  margin-block-end: .3rem;
-}
 :where(.notes-collection) .collection-about section { margin-top: 1.5rem; }
 :where(.notes-collection) .collection-about :is(section p, .collection-revision) {
   margin: .5rem 0 0;
@@ -1529,8 +1533,7 @@ html:has(> body.hci-inquiry) { scroll-behavior: smooth; }
   white-space: nowrap;
   border: 0;
 }
-:where(.hci-inquiry) .text-button,
-:where(.hci-inquiry) .icon-button {
+:where(.hci-inquiry) .text-button {
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -2239,7 +2242,7 @@ html:has(> body.hci-inquiry) { scroll-behavior: smooth; }
   display: flex;
   gap: 7px;
   flex-wrap: wrap;
-  padding: 4px 28px 8px;
+  padding-bottom: .75rem;
 }
 :where(.hci-inquiry) .featured-source {
   padding: 18px;
@@ -2263,7 +2266,6 @@ html:has(> body.hci-inquiry) { scroll-behavior: smooth; }
   padding-left: 20px;
   color: var(--muted);
 }
-:where(.hci-inquiry) .drawer,
 :where(.hci-inquiry) .position-dialog {
   width: min(760px,calc(100% - 28px));
   max-height: 90vh;
@@ -2289,9 +2291,7 @@ html:has(> body.hci-inquiry) { scroll-behavior: smooth; }
   font-size: 2rem;
   letter-spacing: -.035em;
 }
-:where(.hci-inquiry) .icon-button { font-size: 2rem; line-height: 1; }
-:where(.hci-inquiry) .drawer-intro { padding: 0 28px; color: var(--muted); }
-:where(.hci-inquiry) #bibliography { padding: 8px 28px 32px; }
+:where(.hci-inquiry) .source-intro { margin: 0 0 1rem; color: var(--muted); }
 :where(.hci-inquiry) .bib-item { padding: 16px 0; border-top: 1px solid var(--line); }
 :where(.hci-inquiry) .bib-item a { color: var(--ink); font-weight: 800; }
 :where(.hci-inquiry) .bib-item p {
