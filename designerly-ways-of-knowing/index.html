@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:,">
   <title>Designerly Ways of Knowing</title>
-  <link rel="stylesheet" href="../css/site.css?v=21bcc01">
+  <link rel="stylesheet" href="../css/site.css?v=756d111">
   <script defer src="../assets/notes-analytics.js"></script>
   <script defer data-goatcounter="https://davidlamas.goatcounter.com/count"
           src="https://gc.zgo.at/count.js"></script>
@@ -23,20 +23,15 @@
     </nav>
     <div class="header-actions" role="group" aria-label="Reading and sources">
       <a class="notes-button" href="reading.html">Read all</a>
-      <button class="notes-button" id="sources-open" type="button" aria-haspopup="dialog">Sources</button>
+      <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog" aria-controls="sources-dialog">Sources</button>
     </div>
   </header>
   <div id="state-notice" class="notice" role="status" hidden></div>
   <main id="main"><h1 class="visually-hidden">Designerly Ways of Knowing</h1>
-    <section class="intro" aria-label="About this inquiry"><details class="inquiry-about"><summary>About Designerly Ways of Knowing</summary>
-      <p class="notes-label">An interactive scholarly inquiry</p>
-      <h2 id="page-title">Designerly Ways of Knowing</h2>
-      <p class="standfirst">How can proposing, making and reflecting help people understand a situation while trying to change it? Explore design as inquiry, generative research as an arranged encounter, and Democracy Labs as a case with visible evidence and limits.</p>
-      <p class="evidence-note">The inquiry uses a bounded set of inspected records. An unverified link is not proof that nothing happened beyond those records.</p>
-    </details></section>
     <div id="app" aria-live="off">
       <section class="fallback-reading" aria-labelledby="fallback-title">
-        <h2 id="fallback-title">Three ways into the inquiry</h2>
+        <h2 id="fallback-title">Designerly Ways of Knowing</h2>
+        <p class="standfirst">How can proposing, making and reflecting help people understand a situation while trying to change it? Explore design as inquiry, generative research as an arranged encounter, and Democracy Labs as a case with visible evidence and limits.</p>
         <div class="entrances">
           <a href="?v=1&amp;mode=presentation&amp;step=S01&amp;display=reading"><strong>Follow the argument</strong><span>From material moves to interpretation, evidence and limits.</span></a>
           <a href="?v=1&amp;mode=explore&amp;entry=question&amp;graphView=relations"><strong>Begin with a question</strong><span>Read concepts through meaningful, typed relations.</span></a>
@@ -45,13 +40,13 @@
       </section>
     </div>
   </main>
-  <dialog id="sources-dialog" aria-labelledby="sources-title">
-    <div class="dialog-head"><div><p class="notes-label">Source system</p><h2 id="sources-title">Reading and evidence</h2></div><button type="button" data-close-dialog aria-label="Close sources">Close</button></div>
-    <p>Sources are identified by citation, inspected version, reading coverage and evidential role. A citation route does not expand what was read.</p>
+  <dialog class="notes-dialog" id="sources-dialog" aria-label="Sources">
+    <form class="notes-dialog-close" method="dialog"><button class="notes-button" type="submit" data-close-dialog autofocus>Close</button></form>
+    <p class="sources-intro">The inquiry uses a bounded set of inspected records. An unverified link is not proof that nothing happened beyond those records.</p>
     <div id="source-list"></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><div class="noscript"><strong>The interactive controls need JavaScript.</strong> The complete argument, concepts, case records, gaps and citations remain available in the <a href="reading.html">static reading edition</a>.</div></noscript>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=2f12c4e"></script>
 </body>
 </html>
