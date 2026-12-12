@@ -4,6 +4,20 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+  async function copyThisView(button, failure) {
+    try { await navigator.clipboard.writeText(location.href); announce('Link copied'); }
+    catch { announce(failure); }
+    button.focus();
+  }
+  if ($('#reading-main')) {
+    const button=$('[data-copy]');
+    if (navigator.clipboard) {
+      button.hidden=false;
+      button.addEventListener('click', () => copyThisView(button,'Could not copy the link.'));
+    }
+    return;
+  }
+
   async function loadContent() {
     if (location.protocol !== 'file:') {
       const response = await fetch('data/content.json');
@@ -159,83 +173,60 @@
   }
   const headingText = text => String(text).replace(/(?<!\.)\.$/, '');
   const viewActions = actions => `<div class="mode-actions view-actions">${actions}</div>`;
-  const masthead = '<header class="inquiry-masthead"><h1>Designerly Ways of Knowing</h1></header>';
   const figureKinds = {
-    illustration: 'Illustrative example',
-    'explanatory-synthesis': 'Conceptual synthesis',
-    'case-reconstruction': 'Case reconstruction'
+    illustration:'Illustrative example',
+    'explanatory-synthesis':'Conceptual synthesis',
+    'case-reconstruction':'Case reconstruction'
   };
-  const flowFigures = ['FV01','FV05','FV17C','FV21'];
-  function slideFigure(id) {
-    const figure=M.figures.get(id), kind=figureKinds[figure.kind];
-    const list=flowFigures.includes(id) ? 'ol' : 'ul';
-    const includeDetails=figure.columns.length === 2 && figure.rows.length <= 4;
-    const items=figure.rows.map(([heading, detail]) => {
-      const label=esc(headingText(heading));
-      return `<li>${includeDetails ? `<strong>${label}</strong><span class="slide-detail">: ${esc(detail)}</span>` : label}</li>`;
-    }).join('');
-    return `<figure class="slide-figure figure-kind-${esc(figure.kind)}" aria-labelledby="slide-figure-title">
-      <h3 id="slide-figure-title">${esc(headingText(figure.label))}</h3>
-      <p class="figure-kind">${kind}</p>
-      <${list}>${items}</${list}>
-      <figcaption>${esc(figure.caption)} <a class="slide-notes-link" href="#reader-notes">Reader notes</a></figcaption>
-    </figure>`;
+  function denseFigure(figure) {
+    return figure.rows.length > 4 || (figure.columns.length > 2 && figure.rows.length > 2) ||
+      figure.rows.some(row => row.join(' ').length > 150);
   }
-  function renderFigure(step) {
-    return step.figureViewRefs.map(id => {
-      const f=M.figures.get(id), flow=flowFigures.includes(id), paired=['FV03','FV04','FV06','FV13','FV18'].includes(id);
-      const kind=figureKinds[f.kind];
-      const annotation=f.caption.startsWith(kind) ? '' : `<p class="figure-kind">${kind}</p>`;
-      const row = (cells,i) => `<div class="figure-row"${id === 'FV13' ? ` data-invitation-row="${i}"` : ''}><h4>${flow ? `<span class="figure-number" aria-hidden="true">${i+1}</span>` : ''}${esc(cells[0])}</h4><dl>${cells.slice(1).map((cell,j) => `<div><dt>${esc(f.columns[j+1])}</dt><dd>${esc(cell)}</dd></div>`).join('')}</dl></div>`;
-      return `<figure class="figure figure-${flow ? 'flow' : paired ? 'paired' : 'matrix'} figure-kind-${esc(f.kind)}" aria-labelledby="figure-${id}"><div class="figure-heading"><h3 id="figure-${id}">${esc(headingText(f.label))}</h3>${annotation}</div>${id === 'FV13' ? '<div class="chips invitation-controls" aria-label="Foreground an illustrative invitation"><button type="button" data-invitation="0" aria-pressed="false">Invitation A</button><button type="button" data-invitation="1" aria-pressed="false">Invitation B</button></div>' : ''}<div class="figure-rows">${f.rows.map(row).join('')}</div><figcaption>${esc(f.caption)}</figcaption></figure>`;
-    }).join('');
+  function renderFigure(id, {compact=false, controls=true} = {}) {
+    const f=M.figures.get(id), flow=['FV01','FV05','FV17C','FV21'].includes(id), paired=['FV03','FV04','FV06','FV13','FV18'].includes(id);
+    const kind = figureKinds[f.kind];
+    const annotation = f.caption.startsWith(kind) ? '' : `<span class="record-meta">${kind}</span>`;
+    const headingId=`figure-${id}${compact ? '-slide' : ''}`;
+    const row = (cells,i) => `<div class="figure-row"${id === 'FV13' ? ` data-invitation-row="${i}"` : ''}><h4>${flow ? `<span class="figure-number" aria-hidden="true">${i+1}</span>` : ''}${esc(cells[0])}</h4><dl>${cells.slice(1,compact ? 2 : undefined).map((cell,j) => `<div><dt>${esc(f.columns[j+1])}</dt><dd>${esc(cell)}</dd></div>`).join('')}</dl></div>`;
+    return `<figure class="figure figure-${flow ? 'flow' : paired ? 'paired' : 'matrix'} figure-kind-${esc(f.kind)}${compact && f.rows.length > 4 ? ' figure-compact-grid' : ''}" aria-labelledby="${headingId}">
+      <div class="figure-heading"><h3 id="${headingId}" tabindex="-1">${esc(headingText(f.label))}</h3>${annotation}</div>
+      ${controls && id === 'FV13' ? '<div class="chips invitation-controls" aria-label="Foreground an illustrative invitation"><button type="button" data-invitation="0" aria-pressed="false">Invitation A</button><button type="button" data-invitation="1" aria-pressed="false">Invitation B</button></div>' : ''}
+      <div class="figure-rows">${f.rows.map(row).join('')}</div>
+      <figcaption>${esc(f.caption)}${compact ? ` <a href="#figure-${id}" data-reader-note>Full figure in reader notes</a>` : ''}</figcaption>
+    </figure>`;
   }
   function presentation() {
     const step=currentStep(), i=D.presentation.indexOf(step), prev=D.presentation[i-1], next=D.presentation[i+1], display=params.get('display') || 'reading';
-    const stepPatch=s => ({mode:'presentation',step:s.id,pclaim:null});
-    const nav=`<nav class="step-nav" aria-label="Step navigation">
-      ${prev ? link('← Previous',stepPatch(prev),'nav-button',`data-step aria-label="Previous step: ${esc(prev.title)}"`) : '<span></span>'}
-      <span aria-label="Step ${step.number} of ${D.presentation.length}">${step.number} / ${D.presentation.length}</span>
-      ${next ? link('Next →',stepPatch(next),'nav-button',`data-step aria-label="Next step: ${esc(next.title)}"`) : link('Explore →',cross('explore',{entry:'question',question:null}),'nav-button','data-mode-switch')}
-    </nav>`;
-    return `<section class="mode-shell">
-      ${masthead}
-      <div class="inquiry-layout">
-        <details class="step-index browse-index"${matchMedia('(min-width:901px)').matches ? ' open' : ''}>
-          <summary>Argument outline</summary>
-          <nav aria-label="Presentation steps">
-            <ol>${D.presentation.map(s => `<li>${link(headingText(s.title),stepPatch(s),'',s.id === step.id ? 'data-step aria-current="step"' : 'data-step')}</li>`).join('')}</ol>
-          </nav>
-        </details>
-        <article class="step-reader" id="${step.id}">
-          <div class="step-controls">
-            ${nav}
-            ${viewActions(`${returnLink()}<button class="notes-button" type="button" data-projection>${display === 'projection' ? 'Exit projection' : 'Projection view'}</button>${copyButton}`)}
+    const [primaryId,...additionalFigures]=step.figureViewRefs;
+    const compact=primaryId && denseFigure(M.figures.get(primaryId));
+    const noteFigures=compact ? [primaryId,...additionalFigures] : additionalFigures;
+    return `<section class="mode-shell">${viewActions(`${returnLink()}${display === 'projection' ? '<button class="notes-button" type="button" data-projection>Exit projection</button>' : ''}${copyButton}`)}
+      <article class="step-reader" id="${step.id}">
+        <div class="step-composition">
+          <div>
+            <h2 id="view-heading" tabindex="-1">${esc(headingText(step.title))}</h2>
+            <p class="step-copy">${esc(step.copy)}</p>
+            <aside class="qualification"><strong>Keep in view</strong><p>${esc(step.visibleQualification)}</p></aside>
           </div>
-          <div class="step-composition">
-            <div class="step-argument">
-              <h2 id="view-heading" tabindex="-1">${esc(headingText(step.title))}</h2>
-              <p class="step-copy">${esc(step.copy)}</p>
-              <aside class="qualification"><strong>Qualification</strong><p>${esc(step.visibleQualification)}</p></aside>
-            </div>
-            ${step.figureViewRefs.length ? slideFigure(step.figureViewRefs[0]) : ''}
+          <div class="step-figures">${primaryId ? renderFigure(primaryId,{compact}) : ''}</div>
+        </div>
+        <nav class="deck-controls" aria-label="Step navigation">
+          <button type="button" class="round-button" data-step-direction="-1" aria-label="Previous slide"${prev ? '' : ' disabled'}>←</button>
+          <div class="deck-progress"><span aria-live="polite">${step.number} / ${D.presentation.length}</span><progress class="step-progress" max="${D.presentation.length}" value="${step.number}" aria-label="Presentation progress"></progress></div>
+          <button type="button" class="round-button" data-step-direction="1" aria-label="Next slide"${next ? '' : ' disabled'}>→</button>
+        </nav>
+        <section class="reader-notes" aria-labelledby="reader-notes-heading">
+          <h3 id="reader-notes-heading">Reader notes</h3>
+          ${noteFigures.map(id => renderFigure(id,{controls:id !== primaryId})).join('')}
+          <div class="step-support">
+            ${evidenceBlock(step.claimRefs)}
+            <div class="related-reading"><h3>Explore the concepts</h3><div class="chips">${step.conceptRefs.map(conceptLink).join('')}</div>
+            ${step.caseRefs.length ? `<h3>Inspect the case</h3><ul>${step.caseRefs.map(id => `<li>${caseLink(id)}</li>`).join('')}</ul>` : ''}</div>
           </div>
-          <section class="reader-notes" aria-labelledby="reader-notes">
-            <h3 id="reader-notes" tabindex="-1">Reader notes</h3>
-            <div class="step-figures">${renderFigure(step)}</div>
-            <div class="step-support">
-              ${evidenceBlock(step.claimRefs)}
-              <div class="related-reading">
-                <h4>Explore the concepts</h4>
-                <div class="chips">${step.conceptRefs.map(conceptLink).join('')}</div>
-                ${step.caseRefs.length ? `<h4>Inspect the case</h4><ul>${step.caseRefs.map(id => `<li>${caseLink(id)}</li>`).join('')}</ul>` : ''}
-              </div>
-            </div>
-            <p class="transition"><b>Next in the argument:</b> ${esc(step.transition)}</p>
-            ${step.id === 'S29' ? `<div class="case-questions">${link('How did this become evidence?',cross('explore',{entry:'question',question:'Q03',graphView:'relations'}))}${link('Who controlled the next transformation?',journeyPatch('J08'))}</div>` : ''}
-          </section>
-        </article>
-      </div>
+          <p class="transition"><b>Next in the argument:</b> ${esc(step.transition)}</p>
+          ${step.id === 'S29' ? `<div class="case-questions">${link('How did this become evidence?',cross('explore',{entry:'question',question:'Q03',graphView:'relations'}))}${link('Who controlled the next transformation?',journeyPatch('J08'))}</div>` : ''}
+        </section>
+      </article>
     </section>`;
   }
   const exploreEntries=[['question','Questions'],['concept','Concepts'],['function','Epistemic functions'],['method','Method families'],['movement','Process movements'],['tension','Critical tensions']];
@@ -270,7 +261,7 @@
   }
   function explore() {
     const entry=params.get('entry') || 'question';
-    return `<section class="mode-shell">${masthead}<div class="inquiry-layout">${browseIndex(exploreEntries,entry,{mode:'explore'},'Browse Explore')}<section class="explore-content">${viewActions(`${returnLink()}${copyButton}`)}${exploreEntry(entry)}</section></div></section>`;
+    return `<section class="mode-shell">${viewActions(`${returnLink()}${copyButton}`)}<div class="explore-grid">${browseIndex(exploreEntries,entry,{mode:'explore'},'Browse Explore')}<section>${exploreEntry(entry)}</section></div></section>`;
   }
   function levels() {
     return `<div class="levels">${D.levels.map((l,i) => `<article class="level"><span>0${i+1}</span><div><h3>${esc(headingText(l.label))}</h3><p><b>${esc(l.question)}</b></p></div><div><p>${esc(l.material)}</p><p class="muted">${esc(l.limit)}</p></div></article>`).join('')}</div>`;
@@ -342,7 +333,7 @@
     if (view === 'journey') content=journeyView(facets);
     if (view === 'compare') content=comparison();
     const items=[['overview','About this case'],['instances','Instances'],['journey','Journeys'],['system','Research conditions'],['compare','Compare']];
-    return `<section class="mode-shell">${masthead}<div class="inquiry-layout">${browseIndex(items,view,{mode:'labs',dlv:1,claim:null},'Democracy Labs views')}<section class="labs-content">${viewActions(`${returnLink()}${copyButton}`)}${view !== 'overview' ? orientation(true) + filterPanel(facets) : ''}${content}</section></div></section>`;
+    return `<section class="mode-shell">${viewActions(`${returnLink()}${copyButton}`)}${view !== 'overview' ? orientation(true) : ''}<div class="labs-grid">${browseIndex(items,view,{mode:'labs',dlv:1,claim:null},'Democracy Labs views')}<section>${view !== 'overview' ? filterPanel(facets) : ''}${content}</section></div></section>`;
   }
   function sourceRecord(s) {
     return `<article class="source-detail" id="source-${s.id}"><h3>${esc(headingText(s.citation))}</h3><dl class="evidence-facts">${[['Role',s.evidentialRole],['Reading coverage',s.readingCoverage],['Version',s.versionNote],['Locator convention',s.locatorConvention],['Independence',s.independenceNote],['Rights',s.rights]].filter(([,v]) => v).map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p><a href="${esc(s.url)}" target="_blank" rel="noopener">Open source record <span class="visually-hidden">(opens a new tab)</span> ↗</a></p><p class="muted">${esc(D.uiCopy.sourceUnavailable)}</p></article>`;
@@ -381,10 +372,16 @@
       window.scrollTo(0,options.scroll || 0); announce(counts(selectedFacets())); return;
     }
     if (options.initial) return;
+    if (options.stepDirection) {
+      const direction=options.stepDirection;
+      const control=$(`[data-step-direction="${direction}"]:enabled`) ||
+        $(`[data-step-direction="${-direction}"]:enabled`);
+      (control || $('#view-heading')).focus({preventScroll:true});
+      window.scrollTo(0,options.scroll);
+      return;
+    }
     const el=options.evidence ? $('[id^="evidence-heading"]') : options.relation ? $('#relation-heading') : $('#view-heading');
-    el?.focus({preventScroll:true});
-    if (options.top) window.scrollTo({top:0, behavior:'instant'});
-    else el?.scrollIntoView({block:'start',behavior:'instant'});
+    el?.focus({preventScroll:true}); el?.scrollIntoView({block:'start',behavior:'instant'});
   }
   function render(options = {}) {
     normalise();
@@ -395,16 +392,7 @@
       document.body.classList.toggle('mode-' + route, mode === route);
     }
     document.body.classList.toggle('projection', mode === 'presentation' && params.get('display') === 'projection');
-    const previousOutline=$('.step-index');
-    const outlineScroll=previousOutline?.scrollTop || 0;
     $('#app').innerHTML=mode === 'presentation' ? presentation() : mode === 'explore' ? explore() : labs();
-    const outline=$('.step-index');
-    if (outline?.open) {
-      const current=outline.querySelector('[aria-current="step"]');
-      const top=current.getBoundingClientRect().top - outline.getBoundingClientRect().top;
-      const bottom=top + current.offsetHeight - outline.clientHeight;
-      outline.scrollTop=Math.max(0, Math.min(top, Math.max(bottom, outlineScroll)));
-    }
     $$('[data-mode]').forEach(a => { a.href=url({mode:a.dataset.mode,source:null}); a.setAttribute('aria-current',a.dataset.mode === mode ? 'page' : 'false'); });
     document.title=`Designerly Ways of Knowing: ${$('#view-heading')?.textContent || modeNames[mode]}`;
     $('#state-notice').hidden=!notices.length; $('#state-notice').textContent=notices.join(' ');
@@ -415,6 +403,10 @@
   function navigate(href, options = {}) {
     savePosition();
     history.pushState({},'',href); render(options);
+  }
+  function changeStep(direction, scroll) {
+    const step=D.presentation[D.presentation.indexOf(currentStep()) + direction];
+    if (step) navigate(url({step:step.id,pclaim:null}),{stepDirection:direction,scroll});
   }
   function announce(message) {
     const toast=$('#toast'); toast.textContent='';
@@ -430,11 +422,11 @@
   document.addEventListener('click',async event => {
     const a=event.target.closest('a');
     if (a && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0 && !a.target && !a.hasAttribute('download')) {
-      if (a.matches('.slide-notes-link')) {
+      if (a.hasAttribute('data-reader-note')) {
         event.preventDefault();
-        const notes=$('#reader-notes');
-        notes.focus({preventScroll:true});
-        notes.scrollIntoView({block:'start',behavior:'instant'});
+        const heading=document.getElementById(a.hash.slice(1));
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:'start',behavior:'instant'});
         return;
       }
       const target=new URL(a.href,location.href);
@@ -448,13 +440,14 @@
           sourceInvoker=a; sourceReturn=location.href;
           a.focus({preventScroll:true});
         }
-        navigate(target.href,{restore:a.hasAttribute('data-return'), evidence:a.hasAttribute('data-focus-evidence'), relation:a.hasAttribute('data-focus-relation'), filters:a.hasAttribute('data-filter-change'), top:a.matches('[data-step], [data-mode], [data-mode-switch]'), scroll:scrollY});
+        navigate(target.href,{restore:a.hasAttribute('data-return'), evidence:a.hasAttribute('data-focus-evidence'), relation:a.hasAttribute('data-focus-relation'), filters:a.hasAttribute('data-filter-change'), scroll:scrollY});
         return;
       }
     }
     const button=event.target.closest('button'); if (!button) return;
-    if (button.hasAttribute('data-copy')) { try { await navigator.clipboard.writeText(location.href); announce('Link copied'); } catch { announce(D.uiCopy.copyFailure); } button.focus(); }
-    if (button.hasAttribute('data-projection')) navigate(url({display:params.get('display') === 'projection' ? 'reading' : 'projection'}),{top:true});
+    if (button.hasAttribute('data-copy')) await copyThisView(button,D.uiCopy.copyFailure);
+    if (button.hasAttribute('data-step-direction')) changeStep(Number(button.dataset.stepDirection),scrollY);
+    if (button.hasAttribute('data-projection')) navigate(url({display:params.get('display') === 'projection' ? 'reading' : 'projection'}));
     if (button.id === 'sources-open') { sourceInvoker=button; showSources(); }
     if (button.hasAttribute('data-clear-filters')) navigate(url(Object.fromEntries(facetConfig.map(([key]) => [key,null]))),{filters:true,scroll:scrollY});
     if (button.hasAttribute('data-invitation')) { $$('[data-invitation]').forEach(b => b.setAttribute('aria-pressed',String(b === button))); $$('[data-invitation-row]').forEach(row => row.classList.toggle('is-emphasized',row.dataset.invitationRow === button.dataset.invitation)); }
@@ -472,14 +465,17 @@
     }
   });
   document.addEventListener('keydown',event => {
-    if ($('#sources-dialog').open || mode !== 'presentation' || event.metaKey || event.altKey || event.ctrlKey || /INPUT|TEXTAREA|SELECT|BUTTON|A/.test(event.target.tagName) || event.target.isContentEditable) return;
-    const index=D.presentation.indexOf(currentStep()), step=event.key === 'ArrowRight' ? D.presentation[index+1] : event.key === 'ArrowLeft' ? D.presentation[index-1] : null;
-    if (step) { event.preventDefault(); navigate(url({step:step.id,pclaim:null}),{top:true}); }
+    if ($('#sources-dialog').open || mode !== 'presentation' || event.metaKey || event.altKey || event.ctrlKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || event.target.isContentEditable) return;
+    const direction=['ArrowRight','PageDown'].includes(event.key) ? 1 : ['ArrowLeft','PageUp'].includes(event.key) ? -1 : 0;
+    if (direction) {
+      event.preventDefault();
+      const fromNotes=!!event.target.closest('.reader-notes');
+      changeStep(direction,fromNotes ? 0 : scrollY);
+    }
   });
   $('#sources-dialog').addEventListener('cancel',event => { event.preventDefault(); closeSources(); });
   window.addEventListener('popstate',() => render({restore:true}));
   window.addEventListener('pagehide',savePosition);
   let scrollTimer; window.addEventListener('scroll',() => { clearTimeout(scrollTimer); scrollTimer=setTimeout(savePosition,200); },{passive:true});
-  matchMedia('(min-width:901px)').addEventListener('change',event => { if ($('.step-index')) $('.step-index').open=event.matches; });
   render({initial:true,restore:performance.getEntriesByType('navigation')[0]?.type === 'reload'});
 })();
