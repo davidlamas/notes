@@ -4860,7 +4860,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   width: 100%; background: var(--panel); color: var(--ink); border: 1px solid var(--control-line); padding: .5rem .65rem;
 }
 :is(.thesis-planning, .research-proposal) .choices { display: flex; flex-wrap: wrap; gap: .4rem; }
-:is(.thesis-planning, .research-proposal) .framework { max-width: 79rem; }
 :is(.thesis-planning, .research-proposal) .framework-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 1.2rem; }
 :is(.thesis-planning, .research-proposal) .framework figure { margin: 0; padding: clamp(.85rem, 2vw, 1.4rem); min-width: 0; }
 :is(.thesis-planning, .research-proposal) .cycle-figure { background: var(--blue); }
@@ -4937,9 +4936,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 
 /* Thesis Planning timeline and activities */
-.thesis-planning .schedule { max-width: 79rem; }
 .thesis-planning .schedule > .fine { margin: 0 0 1.4rem; }
-.thesis-planning .goal-content { max-width: 62rem; }
 .thesis-planning .goal-section { scroll-margin-block-start: calc(var(--header-height) + .75rem); }
 .thesis-planning .goal-section + .goal-section { margin-block-start: 2rem; }
 .thesis-planning .goal-section h2 { margin: 0 0 .55rem; }
@@ -5016,7 +5013,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .research-proposal .fine { color: var(--muted); font-size: .9rem; }
 .research-proposal .notes-tab { display: flex; align-items: center; }
 .research-proposal :is(section[id], .outline > li, .component-guide h3) { scroll-margin-block-start: calc(var(--header-height) + 1.25rem); }
-.research-proposal #structure { max-width: 79rem; }
 .research-proposal .section-intro { margin: .55rem 0 1.1rem; }
 .research-proposal .proposal-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 3.5vw, 3rem); }
 .research-proposal .outline { margin: 0; padding-inline-start: 1.35rem; }
@@ -5055,12 +5051,11 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .research-proposal .component-guide :is(ul, ol) { padding-inline-start: 1.3rem; }
 .research-proposal .component-guide li + li { margin-top: .5rem; }
 .research-proposal .review {
-  max-width: 77ch;
   margin-block-start: 2rem;
   padding: clamp(1rem, 2.25vw, 1.5rem);
   background: var(--sage);
 }
-.research-proposal .review p { margin: .65rem 0 0; }
+.research-proposal .review p { max-width: 72ch; margin: .65rem 0 0; }
 .research-proposal .gantt-scroll { max-width: 100%; overflow-x: auto; margin-block: 1rem; }
 .research-proposal .gantt { width: 100%; min-width: 25rem; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-size: .875rem; line-height: 1.35; }
 .research-proposal .gantt th:first-child { width: 42%; text-align: left; }
