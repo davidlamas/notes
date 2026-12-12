@@ -74,8 +74,8 @@ function markNavigation(view) {
 function header(title, lead, isHome = false, actions = "", detail = "") {
   return '<header class="hero">' +
     '<h1 class="' + (isHome ? "notes-display-title" : "notes-title") + '">' + title + "</h1>" +
-    (detail ? '<p class="fine">' + detail + "</p>" : "") +
-    (lead ? '<p class="lead">' + lead + "</p>" : "") + actions + "</header>";
+    (detail ? '<p class="notes-subtitle">' + detail + "</p>" : "") +
+    (lead ? '<p class="' + (detail ? "lead" : "notes-subtitle") + '">' + lead + "</p>" : "") + actions + "</header>";
 }
 function timelineCard({id, week, title, timing, stage}) {
   const done = stage?.check.every((_, index) => completed.has(stage.id + ":" + index));
@@ -95,7 +95,7 @@ function overview() {
     <ol class="timeline-weeks" role="list" start="${first}">${timelineWeeks.slice(first - 1, last).map(timelineCard).join("")}</ol>
   </section>`).join("");
   return `<section class="schedule" aria-labelledby="route-title"><h1 class="notes-title" id="route-title">Semester timeline</h1>
-      <p class="fine">30 academic contact hours in ten three-hour blocks.</p>
+      <p class="notes-subtitle">30 academic contact hours in ten three-hour blocks</p>
       <div class="timeline-layout"><div>${phases}</div><div id="timeline-preview">
         <aside class="timeline-detail" id="week-detail" aria-labelledby="week-detail-title" aria-live="polite" tabindex="0"></aside>
       </div></div></section>`;
@@ -244,7 +244,7 @@ function updateConcept(value, moveToDetail = false) {
   }
 }
 function explore() {
-  return header("Explore the research framework", "Select a concept to open its guide for the Individual Research Plan.") +
+  return header("Explore the research framework", "Select a concept to open its guide for the Individual Research Plan") +
     '<section class="framework" aria-label="Problem-based research diagrams"><div class="framework-grid">' +
     diagramFigure("scope") + diagramFigure("cycle") +
     '</div><section id="concept-detail" class="concept-detail" aria-labelledby="concept-title" hidden></section></section>';
@@ -332,7 +332,7 @@ function goal() {
     ["Review and revise", "Share your complete IRP with three peers. One presents it as if it were their own, and two assess it independently against shared criteria. Use their feedback to revise the plan."],
     ["Present and defend", "Present the revised IRP at the final seminar. Explain your scientific and methodological choices and discuss the plan’s limitations with the Scientific Committee."]
   ];
-  return header("Thesis planning", "Develop your Individual Research Plan (IRP) from the first pitch to the Scientific Committee seminar.", true,
+  return header("Thesis planning", "Develop your Individual Research Plan (IRP) from the first pitch to the Scientific Committee seminar", true,
     '<div class="actions">' + navigateLink("goal", "IRP structure", "irp") + navigateLink("goal", "Assessment", "assessment") + "</div>") +
     '<div class="goal-content"><section class="goal-section" aria-labelledby="goal-process-title">' +
     '<h2 id="goal-process-title">How the course works</h2><ol class="goal-process">' +

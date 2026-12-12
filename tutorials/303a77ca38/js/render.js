@@ -21,6 +21,7 @@
     $("view-brief").innerHTML = `
 
       <h1>${heading(sc.headline)}</h1>
+      <p class="notes-subtitle">${esc(sc.subtitle)}</p>
       ${sc.paragraphs.map(p => `<p class="lede">${esc(p)}</p>`).join("")}
       <p class="note">${esc(sc.fictionNote)}</p>
       <div class="facts">${sc.brief.map(b => `<div class="fact"><b>${esc(b.label)}</b>${esc(b.text)}</div>`).join("")}</div>
@@ -44,6 +45,7 @@
     $("view-route").innerHTML = `
 
       <h1>${heading(T.meta.ui.routeHeadline)}</h1>
+      <p class="notes-subtitle">${esc(T.meta.ui.routeSubtitle)}</p>
       <p class="lede">${esc(T.meta.ui.routeLede)}</p>
       <div class="layout"><div>${sprints}</div><aside class="card detail-panel" id="panel" tabindex="0" aria-live="polite" aria-label="Session details"></aside></div>`;
     panel();
@@ -71,7 +73,8 @@
     $("view-resources").innerHTML = `
 
       <h1>Readings and tools</h1>
-      <p class="lede">Standards, articles, tools and the website itself. Links open in a new tab.</p>
+      <p class="notes-subtitle">Standards, articles, tools and the website itself</p>
+      <p class="lede">Links open in a new tab.</p>
       ${groups.map(g => `<section class="rgroup card" aria-label="${esc(g.name)}"><h2>${esc(g.name)}</h2>${g.items.map(r => `<div class="ritem"><div><h3>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}<span class="sr-only"> (opens in a new tab)</span></a>` : esc(r.title)}</h3><p>${esc(r.note)}</p></div><span class="tag">${r.status === "listed" ? "link ready" : r.status === "to-verify" ? "to verify" : "link to come"}</span></div>`).join("")}</section>`).join("")}`;
   }
 
@@ -94,7 +97,7 @@
     el.innerHTML = `
       <p class="crumbs"><button class="link-button" type="button" data-view="route">${esc(T.meta.ui.crumb)}</button> / ${esc(sp.title)}</p>
       <h1 tabindex="-1">${heading(st.title)}</h1>
-      <p class="sub">${esc(App.LANES[st.stream])}, ${st.minutes} min</p>
+      <p class="notes-subtitle">${esc(App.LANES[st.stream])}, ${st.minutes} min</p>
       <p class="lede">${esc(c.intro)}</p>
       ${stepsIn(id).length ? `<p class="note"><b>Project steps in this session:</b> ${stepsIn(id).map(a => `${a.n}. ${esc(a.title)}`).join(", ")}. <button class="text-button" type="button" data-view="brief">See all project steps</button></p>` : ""}
       <div class="timer" data-timer="${st.minutes}" role="group" aria-label="Session timer"></div>

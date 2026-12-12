@@ -179,6 +179,16 @@
   overflow-wrap: anywhere;
 }
 
+.notes-page .notes-subtitle {
+  max-width: 65ch;
+  margin: 0 0 .65rem;
+  color: var(--muted);
+  font-size: clamp(1.08rem, 1.75vw, 1.4rem);
+}
+@media (max-width: 560px) {
+  .notes-page .notes-subtitle { font-size: 1rem; }
+}
+
 :where(.notes-page) h2 {
   margin: 0 0 .5rem;
   color: var(--ink);
@@ -1225,12 +1235,6 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
 :where(.notes-collection) .hero {
   padding-block: var(--page-top) clamp(1.75rem, 4vw, 3.5rem);
 }
-:where(.notes-collection) .standfirst {
-  max-width: 850px;
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(1.08rem, 1.75vw, 1.4rem);
-}
 :where(.notes-collection) .unlisted-group {
   display: grid;
   grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
@@ -1474,7 +1478,6 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   :where(.notes-collection) .unlisted-group { row-gap: 1rem; }
 }
 @media (max-width: 560px) {
-  :where(.notes-collection) .standfirst { font-size: 1rem; }
   :where(.notes-collection) .inquiry-row { align-items: start; }
   :where(.notes-collection) .inquiry-arrow { font-size: 1.1rem; }
   :where(.notes-collection) :is(.profile-links, .profile-links li, .profile-links a) { width: 100%; }
@@ -3453,7 +3456,6 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
   }
 }
 :where(.designerly-inquiry) main { min-height: 80vh; }
-:where(.designerly-inquiry) .standfirst { font-size: 1.15rem; max-width: 760px; }
 :where(.designerly-inquiry) .mode-shell {
   max-width: var(--page-width);
   margin-inline: auto;
@@ -4936,7 +4938,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 
 /* Thesis Planning timeline and activities */
-.thesis-planning .schedule > .fine { margin: 0 0 1.4rem; }
+.notes-page.thesis-planning .schedule > .notes-subtitle { margin-bottom: 1.4rem; }
 .thesis-planning .goal-section { scroll-margin-block-start: calc(var(--header-height) + .75rem); }
 .thesis-planning .goal-section + .goal-section { margin-block-start: 2rem; }
 .thesis-planning .goal-section h2 { margin: 0 0 .55rem; }
@@ -5102,7 +5104,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 
 .analytics-hero { padding-block-end: 1.5rem; }
-.analytics-hero p { margin: .75rem 0 0; color: var(--muted); font-size: 1.06rem; }
 .analytics-section-header > * { min-width: 0; max-width: 100%; }
 .analytics-section-header h2 { margin: 0; }
 .analytics-section-header p { margin: .15rem 0 0; color: var(--muted); }

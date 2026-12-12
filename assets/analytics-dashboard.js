@@ -10,7 +10,7 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
     ["/notes/", "Maps for thinking"],
     ["/notes/hidden.html", "Unlisted pages"],
     ["/notes/designerly-ways-of-knowing/", "Designerly Ways of Knowing"],
-    ["/notes/designerly-ways-of-knowing/reading.html", "Designerly Ways of Knowing · Reading edition"],
+    ["/notes/designerly-ways-of-knowing/reading.html", "Designerly Ways of Knowing: Reading edition"],
     ["/notes/digital-transformation-of-higher-education/", "Digital Transformation of Higher Education"],
     ["/notes/ways-of-knowing-in-hci/", "Ways of Knowing in HCI"],
     ["/notes/proposals/6bf2bd8d7b/", "MOZBEATS"],

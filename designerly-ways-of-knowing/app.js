@@ -304,7 +304,7 @@
     }
     if (entry === 'question') {
       const q=M.questions.get(params.get('question'));
-      if (!q) return `<h2 id="view-heading" tabindex="-1">What do you want to understand?</h2><p class="definition">Begin with a question. Follow its concepts, then inspect what the case can establish.</p>${listIndex(D.questionPaths,q => q.question,q => q.intro,q => ({entry:'question',question:q.id}))}`;
+      if (!q) return `<h2 id="view-heading" tabindex="-1">What do you want to understand?</h2><p class="notes-subtitle">Begin with a question</p><p>Follow its concepts, then inspect what the case can establish.</p>${listIndex(D.questionPaths,q => q.question,q => q.intro,q => ({entry:'question',question:q.id}))}`;
       return `<article class="record"><h2 id="view-heading" tabindex="-1">${esc(headingText(q.question))}</h2><p class="record-meta">Question: ${q.id}</p><p class="definition">${esc(q.intro)}</p><h3>Concepts on this route</h3><div class="chips">${q.conceptRefs.map(conceptLink).join('')}</div><h3>Case connections</h3><ul class="result-list">${q.instanceRefs.map(id => `<li>${caseLink(id)}<p>${esc(M.instances.get(id).primaryLimit)}</p></li>`).join('')}</ul><h3>Follow the argument</h3><ul>${q.stepRefs.map(id => `<li>${link(M.steps.get(id).title,cross('presentation',{step:id,pclaim:null}))}</li>`).join('')}</ul></article>`;
     }
     const config={function:[D.epistemicFunctions,'efunction','Epistemic functions',r => r.status],method:[D.methodFamilies,'method','Method families',r => r.purpose],movement:[D.activities,'movement','Process movements',r => r.purpose],tension:[D.tensions,'tension','Critical tensions',r => `${r.positionA} ${r.positionB}`]};
@@ -322,7 +322,10 @@
   }
   function orientation(compact = false) {
     if (compact) return `<details class="compact-context"><summary>About this case</summary><p>${esc(D.case.deepLinkOrientation)}</p>${D.case.orientation.map(x => `<p>${esc(x.text)}</p>`).join('')}${link('Read the full case orientation',{view:'overview',claim:null})}</details>`;
-    return `<article class="orientation"><h2 id="view-heading" tabindex="-1">What were Democracy Labs?</h2>${D.case.orientation.map(x => `<p>${esc(x.text)}</p>`).join('')}<aside class="qualification"><strong>Reading boundary</strong><p>${esc(D.case.orientationLimit)}</p></aside>${levels()}<h3>Begin with a concrete question</h3><div class="case-questions">${D.case.entryQuestions.map(q => link(q.label,journeyPatch(q.journeyId))).join('')}</div>${evidenceBlock(unique(D.case.orientation.flatMap(x => x.claimRefs)))}</article>`;
+    const [opening,...context]=D.case.orientation;
+    const [subtitle,...sentences]=opening.text.split('. ');
+    const introduction=[sentences.join('. '),...context.map(item => item.text)].filter(Boolean);
+    return `<article class="orientation"><h2 id="view-heading" tabindex="-1">What were Democracy Labs?</h2><p class="notes-subtitle">${esc(headingText(subtitle))}</p>${introduction.map(text => `<p>${esc(text)}</p>`).join('')}<aside class="qualification"><strong>Reading boundary</strong><p>${esc(D.case.orientationLimit)}</p></aside>${levels()}<h3>Begin with a concrete question</h3><div class="case-questions">${D.case.entryQuestions.map(q => link(q.label,journeyPatch(q.journeyId))).join('')}</div>${evidenceBlock(unique(D.case.orientation.flatMap(x => x.claimRefs)))}</article>`;
   }
   const counts = facets => `${D.instances.filter(r => matches(r,facets)).length} case instances and ${D.activities.filter(r => matches(r,facets)).length} research conditions match the applied filters.`;
   function filterPanel(facets) {

@@ -2,9 +2,10 @@
 window.TUT = window.TUT || {};
 TUT.scenario = {
   "eyebrow": "The project",
-  "headline": "Design, run and report a usability study. Then propose fixes.",
+  "headline": "Design, run and report a usability study, then propose fixes",
+  "subtitle": "This is a project about usability and accessibility",
   "paragraphs": [
-    "This is a project about usability and accessibility. In groups of up to five you evaluate a real digital service. You study how well people can use it, and you check how accessible it is.",
+    "In groups of up to five you evaluate a real digital service. You study how well people can use it, and you check how accessible it is.",
     "You finish with a report and a talk. Both must include proposals, with sketches, to fix the problems you found.",
     "If you have not used Loop11 before, a short practice test first is a good idea."
   ],

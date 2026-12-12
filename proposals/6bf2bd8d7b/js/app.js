@@ -62,7 +62,6 @@
   /* start */
   A.restore();
   const m = A.M.meta;
-  $("version-line").textContent = `Working draft, version ${m.version}, ${m.date}`;
-  $("sources-version").textContent = `Version ${m.version}, ${m.date}.`;
+  $("sources-version").textContent = `Working draft, version ${m.version}, ${m.date}`;
   render();
 })();

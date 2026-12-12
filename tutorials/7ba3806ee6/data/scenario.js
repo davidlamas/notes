@@ -2,9 +2,10 @@
 window.TUT = window.TUT || {};
 TUT.scenario = {
   "eyebrow": "The brief",
-  "headline": "The phone keeps ringing. Is the website the reason?",
+  "headline": "The phone keeps ringing: Is the website the reason?",
+  "subtitle": "Metro do Porto's support line gets more and more calls",
   "paragraphs": [
-    "Metro do Porto's support line gets more and more calls. Many are about schedules and connections. At the same time, the network keeps growing and getting more complex.",
+    "Many are about schedules and connections. At the same time, the network keeps growing and getting more complex.",
     "The digital team suspects the website is sending people to the phone. You are an outside UX team, called in for a quick formative evaluation.",
     "In two sprints you find where the website fails real users, show the evidence, rank the problems and suggest fixes. Your audience is the digital team. You have five minutes."
   ],

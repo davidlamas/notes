@@ -13,6 +13,7 @@
     $("view-brief").innerHTML = `
 
       <h1>${heading(sc.headline)}</h1>
+      <p class="notes-subtitle">${esc(sc.subtitle)}</p>
       ${sc.paragraphs.map(p => `<p class="lede">${esc(p)}</p>`).join("")}
       <p class="note">${esc(sc.fictionNote)}</p>
       <div class="facts">${sc.brief.map(b => `<div class="fact"><b>${esc(b.label)}</b>${esc(b.text)}</div>`).join("")}</div>
@@ -43,7 +44,8 @@
     $("view-route").innerHTML = `
 
       <h1>Two sprints, two sub-teams working side by side</h1>
-      <p class="lede">Pick any station to see its aim and the outside resources that go with it. Stations marked "ready" open as a full page with steps, checks and tools. Stations marked "outline" show the aim only.</p>
+      <p class="notes-subtitle">Pick any station to see its aim and the outside resources that go with it</p>
+      <p class="lede">Stations marked "ready" open as a full page with steps, checks and tools. Stations marked "outline" show the aim only.</p>
       <div class="layout"><div>${sprints}</div><aside class="card detail-panel" id="panel" tabindex="0" aria-live="polite" aria-label="Station details"></aside></div>`;
     panel();
   }
@@ -69,7 +71,8 @@
     $("view-resources").innerHTML = `
 
       <h1>Readings and tools</h1>
-      <p class="lede">Standards, articles, tools and the website itself. Links open in a new tab.</p>
+      <p class="notes-subtitle">Standards, articles, tools and the website itself</p>
+      <p class="lede">Links open in a new tab.</p>
       ${groups.map(g => `<section class="rgroup card" aria-label="${esc(g.name)}"><h2>${esc(g.name)}</h2>${g.items.map(r => `<div class="ritem"><div><h3>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}<span class="sr-only"> (opens in a new tab)</span></a>` : esc(r.title)}</h3><p>${esc(r.note)}</p></div><span class="tag">${r.status === "listed" ? "link ready" : r.status === "to-verify" ? "to verify" : "link to come"}</span></div>`).join("")}</section>`).join("")}`;
   }
 
@@ -92,7 +95,7 @@
     el.innerHTML = `
       <p class="crumbs"><button class="link-button" type="button" data-view="route">Route</button> / Sprint ${sp.number}: ${esc(sp.title)}</p>
       <h1 tabindex="-1">${heading(st.title)}</h1>
-      <p class="sub">${esc(App.LANES[st.stream])}, ${st.minutes} min</p>
+      <p class="notes-subtitle">${esc(App.LANES[st.stream])}, ${st.minutes} min</p>
       <p class="lede">${esc(c.intro)}</p>
       <div class="timer" data-timer="${st.minutes}" role="group" aria-label="Station timer"></div>
       <div class="layout"><div class="parts">${parts}
