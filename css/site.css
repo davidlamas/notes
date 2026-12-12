@@ -1194,8 +1194,8 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-:where(.notes-collection) :is(.inquiries, .unlisted-group, .reuse) { position: relative; }
-:where(.notes-collection) :is(.inquiries, .unlisted-group, .reuse)::before {
+:where(.notes-collection) .unlisted-group { position: relative; }
+:where(.notes-collection) .unlisted-group::before {
   content: "";
   position: absolute;
   inset-block-start: 0;
@@ -1222,101 +1222,55 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   color: var(--muted);
   font-size: clamp(1.08rem, 1.75vw, 1.4rem);
 }
-:where(.notes-collection) :is(.relationship, .unlisted-group) {
+:where(.notes-collection) .unlisted-group {
   display: grid;
   grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
   gap: clamp(1.25rem, 4vw, 4rem);
   align-items: start;
   padding-block: clamp(2.4rem, 5vw, 4.5rem);
 }
-:where(.notes-collection) :is(.relationship-copy, .about-copy .about-lead) {
+:where(.notes-collection) .about-copy .about-lead {
   font: 400 clamp(1.05rem, 1.4vw, 1.2rem)/1.6 var(--font-sans);
   text-wrap: pretty;
 }
-:where(.notes-collection) .relationship-copy {
-  max-width: 66ch;
-  margin: 0;
-  color: var(--muted);
-}
-:where(.notes-collection) .inquiries {
-  padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 4vw, 3.5rem);
-}
-:where(.notes-collection) .inquiries .section-heading { margin: 0 0 1.25rem; }
-:where(.notes-collection) .card-grid {
+:where(.notes-collection) .inquiries { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+:where(.notes-collection) .inquiry-list { margin: 0; padding: 0; list-style: none; }
+:where(.notes-collection) .inquiry-list > li { border-top: 1px solid var(--line); }
+:where(.notes-collection) .inquiry-row {
   display: grid;
-  gap: 1rem;
-}
-:where(.notes-collection) .inquiry-card {
-  --card-padding: clamp(1rem, 2vw, 1.75rem);
-  display: grid;
-  border: 1px solid var(--boundary);
-  background: var(--inquiry-wash);
-  color: inherit;
+  grid-template-columns: clamp(5rem, 16vw, 12rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.85rem, 3vw, 2.75rem);
+  padding-block: clamp(1rem, 2vw, 1.5rem);
   text-decoration: none;
-  transition: border-color .2s ease;
 }
-@media screen and (min-width: 1161px) {
-  :where(.notes-collection) .card-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 0;
-  }
-  :where(.notes-collection) .inquiry-card {
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-  }
-}
-@media screen and (860px < width < 1161px) {
-  :where(.notes-collection) .inquiry-card {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-  }
-  :where(.notes-collection) .card-visual { grid-area: 1 / 2 / span 2; }
-}
-:where(.notes-collection) .inquiry-card:hover { border-color: var(--accent); }
-:where(.notes-collection) .inquiry-card:focus-visible { outline-offset: 5px; }
-:where(.notes-collection) .card-visual {
+:where(.notes-collection) .inquiry-row:hover h2 { text-decoration: underline; text-underline-offset: .15em; }
+:where(.notes-collection) .inquiry-row:focus-visible { outline-offset: 3px; }
+:where(.notes-collection) .inquiry-visual {
   display: grid;
   place-items: center;
-  padding-inline: var(--card-padding);
+  aspect-ratio: 1;
+  padding: clamp(.25rem, 1vw, .75rem);
+  background: var(--inquiry-wash, var(--panel));
 }
-:where(.notes-collection) .inquiry-card-hci { --inquiry-wash: var(--sage); }
-:where(.notes-collection) .inquiry-card-higher-ed { --inquiry-wash: var(--peach); }
-:where(.notes-collection) .inquiry-card-designerly { --inquiry-wash: var(--lilac); }
-:where(.notes-collection) .card-visual svg { width: min(100%, 28rem); height: auto; }
-:where(.notes-collection) .card-heading { padding: var(--card-padding) var(--card-padding) .5rem; }
-:where(.notes-collection) .card-title { font-size: clamp(1.45rem, 2.4vw, 2.2rem); }
-:where(.notes-collection) .card-subject {
-  margin: 0;
+:where(.notes-collection) .inquiry-row-hci { --inquiry-wash: var(--sage); }
+:where(.notes-collection) .inquiry-row-higher-ed { --inquiry-wash: var(--peach); }
+:where(.notes-collection) .inquiry-row-designerly { --inquiry-wash: var(--lilac); }
+:where(.notes-collection) .inquiry-visual svg { width: 100%; height: auto; }
+:where(.notes-collection) .inquiry-summary { max-width: 67ch; }
+:where(.notes-collection) .inquiry-summary h2 { text-wrap: wrap; }
+:where(.notes-collection) .inquiry-summary p { margin: 0; color: var(--muted); }
+:where(.notes-collection) .inquiry-summary .inquiry-updated {
+  margin-top: .65rem;
+  font-size: .82rem;
+}
+:where(.notes-collection) .inquiry-arrow {
+  justify-self: end;
   color: var(--accent);
-  font: 700 .75rem/1.4 var(--font-label);
-  text-transform: uppercase;
+  font-size: 1.35rem;
+  transition: transform .2s ease;
 }
-:where(.notes-collection) .card-body {
-  display: flex;
-  flex-direction: column;
-  gap: .8rem;
-  padding: .5rem var(--card-padding) var(--card-padding);
-}
-:where(.notes-collection) .card-description {
-  margin: 0 0 auto;
-  color: var(--muted);
-}
-:where(.notes-collection) .card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .15rem 1rem;
-  color: var(--muted);
-  font-size: .75rem;
-  font-weight: 650;
-}
-:where(.notes-collection) .card-action {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  font-weight: 750;
-}
-:where(.notes-collection) .card-action span { transition: transform .2s ease; }
-:where(.notes-collection) .inquiry-card:hover .card-action span { transform: translateX(5px); }
+:where(.notes-collection) .inquiry-row:hover .inquiry-arrow { transform: translateX(.2rem); }
 :where(.notes-collection) .hci-thread {
   fill: none;
   stroke: rgba(32, 38, 36, .34);
@@ -1449,45 +1403,36 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
 }
 :where(.notes-collection) .profile-links a:hover { border-color: var(--ink); }
 :where(.notes-collection) .reuse {
-  display: grid;
-  grid-template-columns: minmax(280px, .7fr) minmax(0, 1.3fr);
-  gap: clamp(50px, 9vw, 150px);
-  padding-top: clamp(68px, 9vw, 130px);
-  padding-bottom: clamp(76px, 10vw, 150px);
+  padding-block: var(--page-top) clamp(2.5rem, 6vw, 5rem);
 }
+:where(.notes-collection) .reuse h1 { margin-bottom: clamp(1.75rem, 4vw, 3.25rem); }
 :where(.notes-collection) .reuse-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
 }
-:where(.notes-collection) .reuse article {
-  padding: clamp(24px, 3vw, 38px);
-  border: 1px solid var(--line);
-  background: var(--panel);
+:where(.notes-collection) .reuse-citations { max-width: 72ch; }
+:where(.notes-collection) .reuse-notes {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 44ch;
 }
-:where(.notes-collection) .reuse h3 { margin: 0 0 14px; font-size: 1.2rem; }
-:where(.notes-collection) .reuse article p { margin: 0; color: var(--muted); }
-:where(.notes-collection) .reuse article p + p { margin-top: 20px; }
-:where(.notes-collection) .reuse-heading,
-:where(.notes-collection) .reuse-grid,
-:where(.notes-collection) .reuse article {
-  min-width: 0;
-}
+:where(.notes-collection) .reuse p { margin: .55rem 0 0; color: var(--muted); }
+:where(.notes-collection) .reuse-notes details { margin-top: .9rem; }
+:where(.notes-collection) .reuse-notes summary { font-weight: 650; color: var(--accent); }
 :where(.notes-collection) .citation-example {
-  padding-top: 18px;
+  margin-top: 1.35rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--line);
-  overflow-wrap: anywhere;
-  font-family: Georgia, "Times New Roman", serif;
 }
-:where(.notes-collection) .citation-example span {
+:where(.notes-collection) .citation-example p { font-family: Georgia, "Times New Roman", serif; }
+:where(.notes-collection) .citation-url {
   display: block;
-  margin-bottom: 5px;
+  margin-top: .35rem;
+  overflow-wrap: anywhere;
   color: var(--accent);
-  font-family: var(--font-sans);
-  font-size: .68rem;
-  font-weight: 850;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  font: .85rem/1.5 var(--font-sans);
 }
 :where(.notes-collection) .collection-about > form {
   float: inline-end;
@@ -1499,15 +1444,18 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   margin: .5rem 0 0;
   color: var(--muted);
 }
-:where(.notes-collection) .collection-about .licence-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
+:where(.notes-collection) .collection-about .licence-link {
+  display: inline-flex;
+  align-items: center;
   gap: .75rem;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: .25rem;
 }
-:where(.notes-collection) .collection-about .licence-row p {
-  flex: 1 1 14rem;
-  margin: 0;
+:where(.notes-collection) .licence-link img {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 31px;
 }
 :where(.notes-collection) .collection-about .collection-revision {
   margin-top: 1.5rem;
@@ -1516,14 +1464,15 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   font-size: .85rem;
 }
 @media (max-width: 860px) {
-  :where(.notes-collection) :is(.relationship, .unlisted-group, .reuse, .reuse-grid) {
+  :where(.notes-collection) :is(.unlisted-group, .reuse-grid) {
     grid-template-columns: 1fr;
   }
-  :where(.notes-collection) :is(.relationship, .unlisted-group) { row-gap: 1rem; }
+  :where(.notes-collection) .unlisted-group { row-gap: 1rem; }
 }
 @media (max-width: 560px) {
   :where(.notes-collection) .standfirst { font-size: 1rem; }
-  :where(.notes-collection) .reuse { padding-block: 3rem; }
+  :where(.notes-collection) .inquiry-row { align-items: start; }
+  :where(.notes-collection) .inquiry-arrow { font-size: 1.1rem; }
   :where(.notes-collection) :is(.profile-links, .profile-links li, .profile-links a) { width: 100%; }
   :where(.notes-collection) .profile-links a { justify-content: space-between; }
 }
@@ -1536,12 +1485,8 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   }
 }
 @media (forced-colors: active) {
-  :where(.notes-collection) .inquiry-card,
-  :where(.notes-collection) .profile-links a,
-  :where(.notes-collection) .reuse article {
-    border-color: CanvasText;
-  }
-  :where(.notes-collection) .card-visual { border-bottom: 1px solid CanvasText; }
+  :where(.notes-collection) .profile-links a { border-color: CanvasText; }
+  :where(.notes-collection) .inquiry-list > li { border-color: CanvasText; }
 }
 @media print {
   @page notes-collection { margin: 16mm; }
@@ -1552,37 +1497,18 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   }
   :where(.notes-collection) .site-shell { --gutter: 0px; width: 100%; }
   :where(.notes-collection) .hero,
-  :where(.notes-collection) .relationship,
   :where(.notes-collection) .inquiries,
   :where(.notes-collection) .unlisted-group,
   :where(.notes-collection) .reuse {
     padding-block: 12mm;
   }
   :where(.notes-collection) .hero h1 { font-size: 48pt; }
-  :where(.notes-collection) .card-grid { display: block; }
-  :where(.notes-collection) .inquiry-card {
-    min-height: 0;
-    display: grid;
-    grid-template-columns: 36% 64%;
-    grid-template-rows: auto 1fr;
-    margin-bottom: 5mm;
+  :where(.notes-collection) .inquiry-row {
+    grid-template-columns: 35mm minmax(0, 1fr) auto;
     break-inside: avoid;
-    box-shadow: none;
   }
-  :where(.notes-collection) .card-visual { grid-area: 1 / 1 / span 2; padding: 4mm; }
-  :where(.notes-collection) :is(.card-heading, .card-body) { padding: 3mm 5mm; }
-  :where(.notes-collection) .card-meta { font-size: 6.5pt; }
-  :where(.notes-collection) .card-subject { font-size: 6.5pt; }
-  :where(.notes-collection) .card-title { margin: 2mm 0 3mm; font-size: 22pt; }
-  :where(.notes-collection) .card-description { font-size: 9.5pt; }
-  :where(.notes-collection) .card-action {
-    min-height: 0;
-    margin-top: 4mm;
-    padding-top: 0;
-  }
-  :where(.notes-collection) .reuse article { break-inside: avoid; }
-  :where(.notes-collection) .unlisted-group,
-  :where(.notes-collection) .reuse {
+  :where(.notes-collection) .citation-example { break-inside: avoid; }
+  :where(.notes-collection) :is(.unlisted-group, .reuse-grid) {
     grid-template-columns: 1fr;
     gap: 10mm;
   }
