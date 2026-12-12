@@ -54,18 +54,18 @@
   };
 
   const slides = [
-    { kicker: 'An exploratory inquiry', title: 'Copies multiplied. Distance shrank. Search became instant. Now reasoning is being delegated to machines. What could universities be for, and who decides?', text: 'Digital transformation of higher education', note: 'Provisional · abstract-level evidence · no forecasts', color: 'var(--peach)', visual: 'diagram' },
-    { kicker: 'Questions at three levels', title: 'People, institutions and society', text: '', note: 'What follows maps what the evidence can and cannot say.', color: 'var(--sage)', questions: true, visual: '' },
-    { kicker: 'The analytical frame', title: 'Two axes. Three levels. Three functions.', text: 'Continuity and disruption are independent from beneficial and harmful readings. Every judgement asks “for whom?” and can differ at micro, meso and macro levels.', note: 'Functions: education · research · outreach', color: 'var(--lilac)', visual: '<div class="visual-stack"><span>Continuity · disruption · layering · mixed · unclear</span><span>Beneficial or harmful: for whom?</span><span>Micro · meso · macro</span><span>Education · research · outreach</span></div>' },
-    { kicker: 'Provisional finding 01', title: 'Layering appears more often than replacement', text: 'New media and infrastructures have generally accumulated around universities, credentials and academic hierarchies. Existing forms persist while roles and dependencies are rearranged.', note: 'Medium confidence · interpretive synthesis · survivorship caveat', color: 'var(--blue)', visual: '<div class="visual-layers"><span>Campus and degree</span><span>Platforms and networks</span><span>New actors and credentials</span></div>' },
-    { kicker: 'Historical analogy', title: 'Distance higher education is a long precedent', text: 'Post, radio, television, telecommunications and early networks expanded access and created dual-view and open universities without replacing conventional universities.', note: 'Scoping depth only · important regional gaps · analogy, not prediction', color: 'var(--ochre)', visual: '<div class="visual-stack"><span>Post <small>nineteenth century</small></span><span>Broadcast <small>radio and television</small></span><span>Networks <small>telecommunication and online learning</small></span><span>Open universities <small>new forms alongside existing ones</small></span></div>' },
-    { kicker: 'Provisional finding 02', title: 'The clearest disruptions concern control', text: 'The record points to shifts in who governs infrastructure, publishing, evaluation, rankings, credentials, discovery, data and compute, not a simple disappearance of campuses or degrees.', note: 'Much of the evidence is critical or conceptual.', color: 'var(--rose)', visual: '<div class="visual-orbit"><strong>Control</strong><span>Publishing</span><span>Evaluation</span><span>Credentials</span><span>Compute</span><span>Discovery</span></div>' },
-    { kicker: 'A plural system', title: 'Universities share a wider knowledge ecosystem', text: 'Academies, societies, publishers, libraries, repositories, funders, infrastructures and platforms divide and recombine research, certification, preservation and outreach.', note: '“Knowledge ecosystem” is a working label.', color: 'var(--sage)', visual: '<div class="visual-orbit"><strong>University</strong><span>Academies</span><span>Publishers</span><span>Libraries</span><span>Funders</span><span>Platforms</span></div>' },
-    { kicker: 'Rate of change', title: 'Adoption speed is not institutional response', text: 'The available examples compare different quantities: uptake, first policy response and durable restructuring. They cannot be collapsed into one accelerating curve.', note: 'No harmonised long-run series exists; no composite index is produced.', color: 'var(--blue)', visual: '<div class="visual-axis"><span>Tool uptake<br><small>days, months or decades</small></span><span>Institutional change<br><small>policy, practice, structure</small></span></div>' },
-    { kicker: 'Cross-level tensions', title: 'Beneficial or harmful: for whom?', text: 'A gain for an individual may narrow a collective agenda. Wider access may increase workload and weaken care. Open infrastructure may still enable platform capture.', note: 'These are interpretive tensions, not a moral score.', color: 'var(--lilac)', visual: '<div class="visual-tension"><div><b>Individual gain</b><small>speed, access, reach</small></div><span>↔</span><div><b>Collective cost</b><small>dependency, surveillance, workload</small></div></div>' },
-    { kicker: 'Generative AI', title: 'Rapid uptake, weak structural evidence', text: 'The literature is recent and consists largely of expectations, conceptual work and short-term studies. Fragmented policy response is not yet evidence of transformed university form.', note: 'The page avoids unverified adoption percentages.', color: 'var(--peach)', visual: '<div class="visual-stack"><span>Observed <small>rapid public uptake</small></span><span>Expected <small>changes to practice and assessment</small></span><span>Unknown <small>durable institutional effects</small></span></div>' },
-    { kicker: 'Epistemic limits', title: 'Evidence, interpretation and speculation stay apart', text: 'Most runs read abstracts rather than full texts. Coding is AI-assisted and awaits researcher review. Unclear readings, uncertain dates and missing evidence are visible rather than silently resolved.', note: 'No causal estimate of technology on university form appears in the record.', color: 'var(--ochre)', visual: '<div class="visual-stack"><span>Observed or documented</span><span>Interpretation</span><span>Debated or speculative</span><span>Expected or projected</span><span>Unknown</span></div>' },
-    { kicker: 'An open research agenda', title: 'The better question may be who governs knowledge', text: 'Five hypotheses ask whether institutional forms persist while control shifts, and whether functions are repeatedly unbundled and rebundled. Verification and stewardship remain hypotheses, not forecasts.', note: 'Next: verify load-bearing sources, review coding, deepen distance-HE coverage and obtain comparable series.', color: 'var(--sage)', visual: '<div class="visual-stack"><span>Who produces?</span><span>Who finds and evaluates?</span><span>Who certifies?</span><span>Who preserves?</span><span>Who governs?</span></div>' }
+    { title: 'What could universities be for, and who decides?', text: 'From print to digital networks, copying, communication, and search became easier. As machines take on reasoning tasks, this inquiry asks what changes for people, universities, and the institutions around them.', note: 'Provisional findings draw mainly on abstracts. The inquiry offers no forecasts', color: 'var(--peach)', visual: 'diagram' },
+    { title: 'People, institutions and society', text: '', note: 'What follows maps what the evidence can and cannot say.', color: 'var(--sage)', questions: true, visual: '' },
+    { title: 'Two axes, three levels, three functions', text: 'Continuity and disruption are independent from beneficial and harmful readings. Every judgement asks “for whom?” and can differ at micro, meso and macro levels.', note: 'Functions: education, research, outreach', color: 'var(--lilac)', visual: '<div class="visual-stack"><span>Continuity, disruption, layering, mixed, unclear</span><span>Beneficial or harmful: for whom?</span><span>Micro, meso, macro</span><span>Education, research, outreach</span></div>' },
+    { title: 'Layering appears more often than replacement', text: 'New media and infrastructures have generally accumulated around universities, credentials and academic hierarchies. Existing forms persist while roles and dependencies are rearranged.', note: 'Interpretive synthesis with medium confidence and a survivorship caveat', color: 'var(--blue)', visual: '<div class="visual-layers"><span>Campus and degree</span><span>Platforms and networks</span><span>New actors and credentials</span></div>' },
+    { title: 'Distance higher education is a long precedent', text: 'Post, radio, television, telecommunications and early networks expanded access and created dual-view and open universities without replacing conventional universities.', note: 'The analogy draws on scoping evidence with important regional gaps', color: 'var(--ochre)', visual: '<div class="visual-stack"><span>Post <small>nineteenth century</small></span><span>Broadcast <small>radio and television</small></span><span>Networks <small>telecommunication and online learning</small></span><span>Open universities <small>new forms alongside existing ones</small></span></div>' },
+    { title: 'The clearest disruptions concern control', text: 'The record points to shifts in who governs infrastructure, publishing, evaluation, rankings, credentials, discovery, data and compute, not a simple disappearance of campuses or degrees.', note: 'Much of the evidence is critical or conceptual.', color: 'var(--rose)', visual: '<div class="visual-orbit"><strong>Control</strong><span>Publishing</span><span>Evaluation</span><span>Credentials</span><span>Compute</span><span>Discovery</span></div>' },
+    { title: 'Universities share a wider knowledge ecosystem', text: 'Academies, societies, publishers, libraries, repositories, funders, infrastructures and platforms divide and recombine research, certification, preservation and outreach.', note: '“Knowledge ecosystem” is a working label.', color: 'var(--sage)', visual: '<div class="visual-orbit"><strong>University</strong><span>Academies</span><span>Publishers</span><span>Libraries</span><span>Funders</span><span>Platforms</span></div>' },
+    { title: 'Adoption speed is not institutional response', text: 'The available examples compare different quantities: uptake, first policy response and durable restructuring. They cannot be collapsed into one accelerating curve.', note: 'No harmonised long-run series exists; no composite index is produced.', color: 'var(--blue)', visual: '<div class="visual-axis"><span>Tool uptake<br><small>days, months or decades</small></span><span>Institutional change<br><small>policy, practice, structure</small></span></div>' },
+    { title: 'Beneficial or harmful: for whom?', text: 'A gain for an individual may narrow a collective agenda. Wider access may increase workload and weaken care. Open infrastructure may still enable platform capture.', note: 'These are interpretive tensions, not a moral score.', color: 'var(--lilac)', visual: '<div class="visual-tension"><div><b>Individual gain</b><small>speed, access, reach</small></div><span>↔</span><div><b>Collective cost</b><small>dependency, surveillance, workload</small></div></div>' },
+    { title: 'Generative AI: Rapid uptake, weak structural evidence', text: 'The literature is recent and consists largely of expectations, conceptual work and short-term studies. Fragmented policy response is not yet evidence of transformed university form.', note: 'The page avoids unverified adoption percentages.', color: 'var(--peach)', visual: '<div class="visual-stack"><span>Observed <small>rapid public uptake</small></span><span>Expected <small>changes to practice and assessment</small></span><span>Unknown <small>durable institutional effects</small></span></div>' },
+    { title: 'Evidence, interpretation and speculation stay apart', text: 'Most runs read abstracts rather than full texts. Coding is AI-assisted and awaits researcher review. Unclear readings, uncertain dates and missing evidence are visible rather than silently resolved.', note: 'No causal estimate of technology on university form appears in the record.', color: 'var(--ochre)', visual: '<div class="visual-stack"><span>Observed or documented</span><span>Interpretation</span><span>Debated or speculative</span><span>Expected or projected</span><span>Unknown</span></div>' },
+    { title: 'The better question may be who governs knowledge', text: 'Five hypotheses ask whether institutional forms persist while control shifts, and whether functions are repeatedly unbundled and rebundled. Verification and stewardship remain hypotheses, not forecasts.', note: 'Next: verify load-bearing sources, review coding, deepen distance-HE coverage and obtain comparable series.', color: 'var(--sage)', visual: '<div class="visual-stack"><span>Who produces?</span><span>Who finds and evaluates?</span><span>Who certifies?</span><span>Who preserves?</span><span>Who governs?</span></div>' }
   ];
 
   const state = {
@@ -88,7 +88,7 @@
     const attrs = interactive ? 'class="ecosystem-svg is-interactive"' : 'class="ecosystem-svg"';
     const suffix = interactive ? 'explore' : 'presentation';
     const ring = (name, label, lines, x, y, width, height, ringClass, textY) => `<g class="diagram-ring ${ringClass}" data-diagram-ring="${name}" tabindex="0" role="${interactive ? 'button' : 'group'}" aria-label="${esc(label)}: ${esc(lines.join(' '))}"${interactive ? ' aria-pressed="false"' : ''}><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="34"></rect><text x="320" y="${textY}" class="ring-title">${esc(label)}</text><text x="320" y="${textY + 24}" class="ring-copy">${lines.map((line, index) => `<tspan x="320" dy="${index ? 19 : 0}">${esc(line)}</tspan>`).join('')}</text></g>`;
-    return `<svg ${attrs} viewBox="0 0 640 520" role="img" aria-labelledby="ecosystem-title-${suffix} ecosystem-desc-${suffix}"><title id="ecosystem-title-${suffix}">Technology, institutions and the knowledge ecosystem</title><desc id="ecosystem-desc-${suffix}">Three nested rounded rectangles. Technology is in the centre, institutions are in the middle, and the knowledge ecosystem is the outer ring.</desc>${ring('ecosystem', 'Knowledge ecosystem (working name)', ['academies and societies · journals and publishers · indexes', 'libraries and repositories · funders · platforms'], 10, 10, 620, 500, 'ring-ecosystem', 48)}${ring('institutions', 'Institutions', ['universities and other higher-learning institutions', 'degrees · research organisation · governance'], 80, 122, 480, 300, 'ring-institutions', 158)}${ring('technology', 'Technology', ['writing · print · post · broadcast', 'networks · platforms · AI'], 155, 232, 330, 112, 'ring-technology', 270)}</svg>`;
+    return `<svg ${attrs} viewBox="0 0 640 520" role="img" aria-labelledby="ecosystem-title-${suffix} ecosystem-desc-${suffix}"><title id="ecosystem-title-${suffix}">Technology, institutions and the knowledge ecosystem</title><desc id="ecosystem-desc-${suffix}">Three nested rounded rectangles. Technology is in the centre, institutions are in the middle, and the knowledge ecosystem is the outer ring.</desc>${ring('ecosystem', 'Knowledge ecosystem (working name)', ['academies and societies, journals and publishers, indexes', 'libraries and repositories, funders, platforms'], 10, 10, 620, 500, 'ring-ecosystem', 48)}${ring('institutions', 'Institutions', ['universities and other higher-learning institutions', 'degrees, research organisation, governance'], 80, 122, 480, 300, 'ring-institutions', 158)}${ring('technology', 'Technology', ['writing, print, post, broadcast', 'networks, platforms, AI'], 155, 232, 330, 112, 'ring-technology', 270)}</svg>`;
   }
 
   function showToast(message) {
@@ -103,7 +103,7 @@
     const slide = slides[state.slide];
     const questions = slide.questions ? `<div class="slide-questions">${levelQuestions.map(([label, level, text]) => `<article><span>${esc(label)}</span><small>${esc(level)}</small><p>${esc(text)}</p></article>`).join('')}</div>` : '';
     const visual = slide.visual === 'diagram' ? ecosystemSVG(false) : slide.visual;
-    $('#deck').innerHTML = `<article class="slide${state.slide === 0 ? ' headline-slide' : ''}${slide.questions ? ' question-slide' : ''}" aria-labelledby="slide-title"><div class="slide-copy"><p class="slide-kicker">${esc(slide.kicker)}</p><h${state.slide === 0 ? '1' : '2'} id="slide-title">${slide.title}</h${state.slide === 0 ? '1' : '2'}>${slide.text ? `<p class="lede">${esc(slide.text)}</p>` : ''}${questions}<p class="slide-note">${esc(slide.note)}</p></div>${visual ? `<div class="slide-visual" style="--slide:${slide.color}">${visual}</div>` : ''}</article>`;
+    $('#deck').innerHTML = `<article class="slide${state.slide === 0 ? ' headline-slide' : ''}${slide.questions ? ' question-slide' : ''}" aria-labelledby="slide-title"><div class="slide-copy"><h${state.slide === 0 ? '1' : '2'} id="slide-title">${esc(slide.title)}</h${state.slide === 0 ? '1' : '2'}>${slide.text ? `<p class="lede">${esc(slide.text)}</p>` : ''}${questions}<p class="slide-note">${esc(slide.note)}</p></div>${visual ? `<div class="slide-visual" style="--slide:${slide.color}">${visual}</div>` : ''}</article>`;
     $('#slide-count').textContent = `${state.slide + 1} / ${slides.length}`;
     $('#progress-bar').style.width = `${((state.slide + 1) / slides.length) * 100}%`;
     $('#slide-prev').disabled = state.slide === 0;
@@ -213,7 +213,7 @@
 
   function milestoneButton(item) {
     const muted = state.focusIds.size && !state.focusIds.has(item.id);
-    return `<button class="milestone${item.id === state.selectedId ? ' is-selected' : ''}${muted ? ' is-muted' : ''}" type="button" data-milestone="${esc(item.id)}" aria-label="${esc(`${formatDate(item)}: ${item.title}`)}"><span class="date-dot ${dateClass(item)}" aria-hidden="true"></span>${esc(item.title)}<small>${esc(formatDate(item))} · ${esc(vocabMap('cd_reading', item.cd_reading))}</small></button>`;
+    return `<button class="milestone${item.id === state.selectedId ? ' is-selected' : ''}${muted ? ' is-muted' : ''}" type="button" data-milestone="${esc(item.id)}" aria-label="${esc(`${formatDate(item)}: ${item.title}`)}"><span class="date-dot ${dateClass(item)}" aria-hidden="true"></span>${esc(item.title)}<small>${esc(formatDate(item))}, ${esc(vocabMap('cd_reading', item.cd_reading))}</small></button>`;
   }
 
   function renderTimeline() {
@@ -226,7 +226,7 @@
       const items = filtered.filter(item => trackGroup(item.track) === group && periodFor(item) === period);
       return `<div class="period-cell">${items.length ? items.map(milestoneButton).join('') : '<span class="empty-cell">No matching items</span>'}</div>`;
     }).join('')}</div>`).join('');
-    $('#result-count').textContent = `${filtered.length} milestone${filtered.length === 1 ? '' : 's'} shown${state.focusIds.size ? ` · ${state.focusSource} links highlighted` : ''}`;
+    $('#result-count').textContent = `${filtered.length} milestone${filtered.length === 1 ? '' : 's'} shown${state.focusIds.size ? `, ${state.focusSource} links highlighted` : ''}`;
     $$('[data-milestone]').forEach(button => button.addEventListener('click', () => selectMilestone(button.dataset.milestone)));
     if (!filtered.some(item => item.id === state.selectedId)) state.selectedId = filtered[0]?.id || null;
     renderDetail();
@@ -239,7 +239,7 @@
     $$('[data-milestone]').forEach(button => button.classList.toggle('is-selected', button.dataset.milestone === id));
     renderDetail();
     updateURL();
-    if (matchMedia('(max-width:1120px)').matches) $('#detail-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (matchMedia('(max-width:1120px)').matches) $('#detail-panel').scrollIntoView({ block: 'start' });
   }
 
   function renderDetail() {
@@ -250,7 +250,7 @@
     }
     const claims = data.claims.filter(claim => (claim.supporting_milestone_ids || []).includes(item.id));
     const hypotheses = data.hypotheses.filter(h => (h.milestone_ids || []).includes(item.id));
-    $('#detail-panel').innerHTML = `<p class="eyebrow">${esc(formatDate(item))} · ${esc(vocabMap('tracks', item.track))}</p><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><div class="badge-row"><span class="badge">${esc(vocabMap('cd_reading', item.cd_reading))}</span><span class="badge">${esc(vocabMap('change_type', item.change_type))}</span><span class="badge${item.needs_review ? ' warning' : ''}">${item.needs_review ? 'Needs researcher review' : 'No review flag'}</span><span class="badge warning">${esc(vocabMap('verification_status', item.verification_status))}</span></div><dl class="detail-list"><div><dt>Date basis</dt><dd>${esc(vocabMap('date_basis', item.date_basis))}; ${esc(vocabMap('date_certainty', item.date_certainty))}</dd></div><div><dt>What persisted / what changed</dt><dd>${esc(item.note || 'Not recorded.')}</dd></div><div><dt>Lag note</dt><dd>${esc(item.lag_note || 'No comparable lag stated.')}</dd></div><div><dt>For whom?</dt><dd>${esc(item.valence_for_whom || 'Not coded; the source did not state winners and losers.')}</dd></div><div><dt>Evidence</dt><dd>${esc(listLabels('evidence_labels', item.evidence_labels))}${item.evidence_label_raw ? ` · source wording: ${esc(item.evidence_label_raw)}` : ''}</dd></div><div><dt>Coding &amp; review</dt><dd>${esc(item.coding_basis || 'Not recorded')} · ${esc(item.coding_confidence || 'unrated')} confidence · ${esc(item.status)}</dd></div><div><dt>Levels &amp; functions</dt><dd>${esc(listLabels('levels', item.levels))} · ${esc(listLabels('functions', item.functions))}</dd></div><div><dt>Source runs</dt><dd>${esc((item.source_runs || []).join(', ') || 'Not recorded')}</dd></div>${claims.length ? `<div><dt>Linked claims</dt><dd>${claims.map(c => esc(`${c.id}: ${c.title}`)).join('<br>')}</dd></div>` : ''}${hypotheses.length ? `<div><dt>Linked hypotheses</dt><dd>${hypotheses.map(h => esc(`${h.id}: ${h.statement}`)).join('<br>')}</dd></div>` : ''}</dl>`;
+    $('#detail-panel').innerHTML = `<h3>${esc(item.title)}</h3><p class="milestone-meta">${esc(formatDate(item))}, ${esc(vocabMap('tracks', item.track))}</p><p>${esc(item.description)}</p><div class="badge-row"><span class="badge">${esc(vocabMap('cd_reading', item.cd_reading))}</span><span class="badge">${esc(vocabMap('change_type', item.change_type))}</span><span class="badge${item.needs_review ? ' warning' : ''}">${item.needs_review ? 'Needs researcher review' : 'No review flag'}</span><span class="badge warning">${esc(vocabMap('verification_status', item.verification_status))}</span></div><dl class="detail-list"><div><dt>Date basis</dt><dd>${esc(vocabMap('date_basis', item.date_basis))}; ${esc(vocabMap('date_certainty', item.date_certainty))}</dd></div><div><dt>What persisted / what changed</dt><dd>${esc(item.note || 'Not recorded.')}</dd></div><div><dt>Lag note</dt><dd>${esc(item.lag_note || 'No comparable lag stated.')}</dd></div><div><dt>For whom?</dt><dd>${esc(item.valence_for_whom || 'Not coded; the source did not state winners and losers.')}</dd></div><div><dt>Evidence</dt><dd>${esc(listLabels('evidence_labels', item.evidence_labels))}${item.evidence_label_raw ? `. Source wording: ${esc(item.evidence_label_raw)}` : ''}</dd></div><div><dt>Coding &amp; review</dt><dd>${esc(item.coding_basis || 'Not recorded')}, ${esc(item.coding_confidence || 'unrated')} confidence, ${esc(item.status)}</dd></div><div><dt>Levels &amp; functions</dt><dd>${esc(listLabels('levels', item.levels))}, ${esc(listLabels('functions', item.functions))}</dd></div><div><dt>Source runs</dt><dd>${esc((item.source_runs || []).join(', ') || 'Not recorded')}</dd></div>${claims.length ? `<div><dt>Linked claims</dt><dd>${claims.map(c => esc(`${c.id}: ${c.title}`)).join('<br>')}</dd></div>` : ''}${hypotheses.length ? `<div><dt>Linked hypotheses</dt><dd>${hypotheses.map(h => esc(`${h.id}: ${h.statement}`)).join('<br>')}</dd></div>` : ''}</dl>`;
   }
 
   function populateFilters() {
@@ -295,7 +295,7 @@
     resetFilters();
     state.diagramFilter = layer;
     renderTimeline();
-    $('#timeline-section').scrollIntoView({ behavior: 'smooth' });
+    $('#timeline-section').scrollIntoView();
   }
 
   function updateDiagramState() {
@@ -322,7 +322,7 @@
     $$('[data-level-link]').forEach(link => link.addEventListener('click', event => {
       event.preventDefault();
       applyLevelFilter(link.dataset.levelLink);
-      $('#timeline-section').scrollIntoView({ behavior: 'smooth' });
+      $('#timeline-section').scrollIntoView();
     }));
     updateDiagramState();
   }
@@ -337,8 +337,8 @@
 
   function renderFramework() {
     $('#framework-primer').innerHTML = [
-      ['Axis 1 · continuity/disruption', 'Continuity, disruption, layering, mixed and unclear stay distinct. Persistence is not assumed to be good.'],
-      ['Axis 2 · interpretation', 'Beneficial or harmful is always stated for a named group. Contradictory readings may coexist.'],
+      ['Axis 1: Continuity and disruption', 'Continuity, disruption, layering, mixed and unclear stay distinct. Persistence is not assumed to be good.'],
+      ['Axis 2: Interpretation', 'Beneficial or harmful is always stated for a named group. Contradictory readings may coexist.'],
       ['Levels & functions', 'Micro, meso and macro readings cross education, research and outreach; tensions between levels are first-class evidence.']
     ].map(([title, text]) => `<article class="primer-card"><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('');
     const canonical = data.milestones.filter(item => item.canonical);
@@ -346,10 +346,10 @@
     $('#function-level-matrix').classList.add('function-matrix');
     renderMatrix('function-level-matrix', data.vocabularies.functions.map(x => x.id), data.vocabularies.levels.map(x => x.id), (row, col) => canonical.filter(item => item.functions.includes(row) && item.levels.includes(col)).length, 'functions', 'levels', (row, col) => applyMatrixFilter('function', row, 'level', col));
     $('#tension-strip').innerHTML = [
-      ['Interpretive tension', 'Research advantage', 'Individual speed and capability may coexist with a narrower collective research agenda.'],
-      ['Interpretive tension', 'Wider access', 'Expanded access may coexist with more academic workload and weaker institutional care.'],
-      ['Interpretive tension', 'Open knowledge', 'Public access may coexist with private control over discovery, metrics and infrastructure.']
-    ].map(([label, title, text]) => `<article class="tension-card"><span>${esc(label)}</span><strong>${esc(title)}</strong><small>${esc(text)}</small></article>`).join('');
+      ['Research advantage', 'Individual speed and capability may coexist with a narrower collective research agenda.'],
+      ['Wider access', 'Expanded access may coexist with more academic workload and weaker institutional care.'],
+      ['Open knowledge', 'Public access may coexist with private control over discovery, metrics and infrastructure.']
+    ].map(([title, text]) => `<article class="tension-card"><h4>${esc(title)}</h4><p>${esc(text)}</p></article>`).join('');
   }
 
   function renderMatrix(id, rows, cols, count, rowVocab, colVocab, onClick) {
@@ -365,7 +365,7 @@
     $(`#filter-${keyA}`).value = valueA; $(`#filter-${keyB}`).value = valueB;
     renderTimeline();
     updateLevelMatrixState();
-    $('#timeline-section').scrollIntoView({ behavior: 'smooth' });
+    $('#timeline-section').scrollIntoView();
   }
 
   function paperCitation(paper) {
@@ -377,13 +377,13 @@
   function claimSources(claim) {
     const papers = (claim.paper_ids || []).map(id => data.selectedPapers.get(id)).filter(Boolean);
     const primary = data.primarySources.filter(source => source.claim_ids.includes(claim.id));
-    return `<details class="source-trail"><summary>Evidence trail</summary><p><strong>Status:</strong> ${esc(claim.confidence)} confidence · ${esc(claim.stability)}<br><strong>Evidence type:</strong> ${esc(titleCase(claim.pattern))}<br><strong>Caveat:</strong> ${esc(claim.caveats)}<br><strong>Runs:</strong> ${esc(claim.supporting_runs.join(', ') || 'None listed')}<br><strong>Linked milestones:</strong> ${esc(claim.supporting_milestone_ids.join(', ') || 'None listed')}<br><strong>Hypotheses:</strong> ${esc(claim.hypothesis_ids.join(', ') || 'None')}</p>${papers.length || primary.length ? `<ul>${papers.map(paper => `<li>${paperCitation(paper)}</li>`).join('')}${primary.map(source => `<li><a href="${escRaw(source.url)}" target="_blank" rel="noopener">${esc(`${source.organisation} (${source.year}). ${source.title}`)}</a>: ${esc(source.note)}</li>`).join('')}</ul>` : '<p>No claim-specific paper is assigned; inspect the linked runs and milestones.</p>'}</details>`;
+    return `<details class="source-trail"><summary>Evidence trail</summary><p><strong>Status:</strong> ${esc(claim.confidence)} confidence, ${esc(claim.stability)}<br><strong>Evidence type:</strong> ${esc(titleCase(claim.pattern))}<br><strong>Caveat:</strong> ${esc(claim.caveats)}<br><strong>Runs:</strong> ${esc(claim.supporting_runs.join(', ') || 'None listed')}<br><strong>Linked milestones:</strong> ${esc(claim.supporting_milestone_ids.join(', ') || 'None listed')}<br><strong>Hypotheses:</strong> ${esc(claim.hypothesis_ids.join(', ') || 'None')}</p>${papers.length || primary.length ? `<ul>${papers.map(paper => `<li>${paperCitation(paper)}</li>`).join('')}${primary.map(source => `<li><a href="${escRaw(source.url)}" target="_blank" rel="noopener">${esc(`${source.organisation} (${source.year}). ${source.title}`)}</a>: ${esc(source.note)}</li>`).join('')}</ul>` : '<p>No claim-specific paper is assigned; inspect the linked runs and milestones.</p>'}</details>`;
   }
 
   function renderClaims() {
-    $('#claim-grid').innerHTML = data.claims.map(claim => `<article class="claim-card"><div class="claim-meta"><span>${esc(claim.id)} · ${esc(claim.confidence)} confidence</span><span>${esc(titleCase(claim.pattern))}</span></div><h3>${esc(claim.title)}</h3><p>${esc(claim.statement)}</p>${claimSources(claim)}<button class="secondary-button" type="button" data-focus-claim="${esc(claim.id)}">Highlight ${claim.supporting_milestone_ids.length} milestones</button></article>`).join('');
+    $('#claim-grid').innerHTML = data.claims.map(claim => `<article class="claim-card"><h3>${esc(claim.title)}</h3><p class="claim-meta">${esc(claim.id)}: ${esc(claim.confidence)} confidence, ${esc(titleCase(claim.pattern))}</p><p>${esc(claim.statement)}</p>${claimSources(claim)}<button class="secondary-button" type="button" data-focus-claim="${esc(claim.id)}">Highlight ${claim.supporting_milestone_ids.length} milestones</button></article>`).join('');
     $$('[data-focus-claim]').forEach(button => button.addEventListener('click', () => focusEvidence('claim', button.dataset.focusClaim)));
-    $('#hypothesis-list').innerHTML = data.hypotheses.map(h => `<details class="hypothesis"><summary><span class="hypothesis-id">${esc(h.id)}</span><strong>${esc(h.statement)}</strong><small>${esc(titleCase(h.status))}</small></summary><div class="hypothesis-body"><p><strong>What points toward it</strong><br>${esc(h.evidence_pointing_toward)}</p><p><strong>Limits</strong><br>${esc(h.limits)}</p><p><strong>Next test</strong><br>${esc(h.next_test)}</p><button class="secondary-button" type="button" data-focus-hypothesis="${esc(h.id)}">Highlight ${h.milestone_ids.length} linked milestones</button></div></details>`).join('');
+    $('#hypothesis-list').innerHTML = data.hypotheses.map(h => `<details class="hypothesis"><summary><span class="hypothesis-id">${esc(h.id)}</span><strong>${esc(h.statement.replace(/\.$/, ''))}</strong><small>${esc(titleCase(h.status))}</small></summary><div class="hypothesis-body"><p><strong>What points toward it</strong><br>${esc(h.evidence_pointing_toward)}</p><p><strong>Limits</strong><br>${esc(h.limits)}</p><p><strong>Next test</strong><br>${esc(h.next_test)}</p><button class="secondary-button" type="button" data-focus-hypothesis="${esc(h.id)}">Highlight ${h.milestone_ids.length} linked milestones</button></div></details>`).join('');
     $$('[data-focus-hypothesis]').forEach(button => button.addEventListener('click', () => focusEvidence('hypothesis', button.dataset.focusHypothesis)));
     $('#lag-list').innerHTML = data.lags.map(lag => `<div class="lag-item"><strong>${esc(lag.id)}</strong>${esc(lag.statement.replace(/86\.7 percent|100 million|under one-third/gi, 'an unverified reported figure'))}</div>`).join('');
   }
@@ -395,13 +395,13 @@
     const first = [...state.focusIds][0];
     if (first) state.selectedId = first;
     renderTimeline();
-    $('#timeline-section').scrollIntoView({ behavior: 'smooth' });
+    $('#timeline-section').scrollIntoView();
   }
 
   function renderQuality() {
     const canonical = data.milestones.filter(item => item.canonical);
     const high = data.flags.filter(flag => flag.severity === 'high');
-    $('#quality-flags').innerHTML = high.map(flag => `<article class="quality-flag"><strong>${esc(flag.id)} · ${esc(titleCase(flag.category))}</strong><p>${esc(flag.text)}</p></article>`).join('');
+    $('#quality-flags').innerHTML = high.map(flag => `<article class="quality-flag"><strong>${esc(flag.id)}: ${esc(titleCase(flag.category))}</strong><p>${esc(flag.text)}</p></article>`).join('');
     const regionCounts = new Map();
     canonical.forEach(item => item.regions.forEach(region => regionCounts.set(region, (regionCounts.get(region) || 0) + 1)));
     const regions = [...regionCounts].sort((a, b) => b[1] - a[1]);
@@ -418,7 +418,7 @@
     const stated = canonical.filter(item => item.date_certainty === 'stated').length;
     $('#review-coverage').innerHTML = `<div class="coverage-metric"><div><strong>${reviewed}</strong><span>without a review flag</span></div><div><strong>${canonical.length - reviewed}</strong><span>await review</span></div><div><strong>${stated}</strong><span>with stated dates</span></div><div><strong>0</strong><span>verified against papers</span></div></div><p class="quality-note">“Unclear” is a result when the source does not support a continuity/disruption judgement.</p>`;
     $('#gap-count').textContent = `(${data.gaps.length})`;
-    $('#gap-grid').innerHTML = data.gaps.map(gap => `<article class="gap-card"><strong>${esc(gap.id)} · ${esc(titleCase(gap.level))}</strong>${esc(gap.gap)}</article>`).join('');
+    $('#gap-grid').innerHTML = data.gaps.map(gap => `<article class="gap-card"><strong>${esc(gap.id)}: ${esc(titleCase(gap.level))}</strong>${esc(gap.gap)}</article>`).join('');
   }
 
   async function loadBibliography() {
@@ -435,7 +435,7 @@
       data.runs.filter(run => run.id !== 'run-8e-not-run').forEach(run => {
         const cited = state.bibliography.filter(paper => paper.cited_in_runs.includes(run.id)).length;
         const included = Number.isFinite(run.included_abstracts) ? `${run.included_abstracts} papers read` : 'papers read not recorded';
-        $('#bib-run').insertAdjacentHTML('beforeend', `<option value="${esc(run.id)}">${esc(run.id)} · ${esc(included)} · ${cited} papers cited</option>`);
+        $('#bib-run').insertAdjacentHTML('beforeend', `<option value="${esc(run.id)}">${esc(run.id)}: ${esc(included)}, ${cited} papers cited</option>`);
       });
       $('#bib-search').addEventListener('input', renderBibliography);
       $('#bib-run').addEventListener('change', renderBibliography);
@@ -456,8 +456,8 @@
       return true;
     });
     const visible = matches.slice(0, 120);
-    $('#bibliography-status').textContent = `${matches.length} entries match${matches.length > visible.length ? ` · showing the first ${visible.length}; refine the filters` : ''}.`;
-    $('#bibliography').innerHTML = visible.map(paper => `<article class="bib-item">${paperCitation(paper)}<p>${paper.cited_in_runs.join(', ')} · cited in ${paper.n_runs || paper.cited_in_runs.length} run${(paper.n_runs || paper.cited_in_runs.length) === 1 ? '' : 's'}${paper.parse_quality === 'approximate' ? ' · approximate parse' : ''}</p></article>`).join('');
+    $('#bibliography-status').textContent = `${matches.length} entries match${matches.length > visible.length ? `, showing the first ${visible.length}; refine the filters` : ''}.`;
+    $('#bibliography').innerHTML = visible.map(paper => `<article class="bib-item">${paperCitation(paper)}<p>${paper.cited_in_runs.join(', ')}, cited in ${paper.n_runs || paper.cited_in_runs.length} run${(paper.n_runs || paper.cited_in_runs.length) === 1 ? '' : 's'}${paper.parse_quality === 'approximate' ? ', approximate parse' : ''}</p></article>`).join('');
   }
 
   function renderGlossary() {
@@ -491,8 +491,6 @@
     });
     const dialog = $('#methods-dialog');
     $('#methods-open').addEventListener('click', () => dialog.showModal());
-    $$('[data-close]').forEach(button => button.addEventListener('click', () => $(`#${button.dataset.close}`).close()));
-    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     $('#share-state').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(location.href); showToast('View link copied'); }
       catch { showToast('Copy unavailable; use the address bar'); }
