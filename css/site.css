@@ -3684,7 +3684,7 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
   text-decoration: none;
   font-size: .88rem;
 }
-:where(.designerly-inquiry) .browse-index a[aria-current="page"] {
+:where(.designerly-inquiry) .browse-index a:is([aria-current="page"],[aria-current="location"]) {
   color: var(--ink);
   font-weight: 700;
   padding-left: .7rem;
@@ -4239,7 +4239,7 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
     border-block: 1px solid var(--rule);
   }
   :where(.designerly-inquiry) .browse-index a { border: 0; padding: .6rem 0; }
-  :where(.designerly-inquiry) .browse-index a[aria-current="page"] {
+  :where(.designerly-inquiry) .browse-index a:is([aria-current="page"],[aria-current="location"]) {
     border: 0;
     border-bottom: 3px solid var(--accent);
     padding-left: 0;
@@ -4252,12 +4252,6 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
 @media screen and (min-width: 44rem) and (max-width: 900px) {
   html:has(> body.designerly-inquiry .static-reading) { scroll-padding-top: 125px; }
   html:has(> body.designerly-inquiry.mode-presentation) { scroll-padding-top: 105px; }
-}
-@media (min-width: 44rem) and (max-width: 55rem) {
-  .designerly-inquiry:has(> .static-reading) .notes-header > .notes-wordmark {
-    min-block-size: 2.5rem;
-    align-content: center;
-  }
 }
 @media (max-width: 900px) {
   :where(.designerly-inquiry.projection) .step-composition { gap: clamp(24px,3vw,52px); }
@@ -4351,7 +4345,6 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
   :where(.designerly-inquiry) .filter-panel,
   :where(.designerly-inquiry) .applied-filters,
   :where(.designerly-inquiry) .deck-controls,
-  :where(.designerly-inquiry) .static-reading .view-actions,
   :where(.designerly-inquiry) .toast,
   :where(.designerly-inquiry) .notice,
   :where(.designerly-inquiry) .notes-skip,

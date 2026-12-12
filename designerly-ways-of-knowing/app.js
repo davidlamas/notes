@@ -4,17 +4,72 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  async function copyThisView(button, failure) {
-    try { await navigator.clipboard.writeText(location.href); announce('Link copied'); }
-    catch { announce(failure); }
-    button.focus();
+  function trackReadingSection(outline) {
+    const links=$$('a[href^="#"]',outline);
+    const sections=links.map(link => document.getElementById(link.hash.slice(1)));
+    const page=document.documentElement;
+    let active=null, frame=0;
+
+    function update() {
+      frame=0;
+      const top=(parseFloat(getComputedStyle(page).scrollPaddingTop) || 0) + 1;
+      const atEnd=scrollY > 0 && Math.ceil(scrollY + page.clientHeight) >= page.scrollHeight;
+      const index=atEnd ? sections.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= top);
+      const link=links[Math.max(0,index)];
+      if (link === active) return;
+      active?.removeAttribute('aria-current');
+      link.setAttribute('aria-current','location');
+      active=link;
+
+      if (outline.scrollHeight > outline.clientHeight) {
+        const bounds=outline.getBoundingClientRect(), item=link.getBoundingClientRect();
+        if (item.top < bounds.top) outline.scrollTop += item.top - bounds.top;
+        if (item.bottom > bounds.bottom) outline.scrollTop += item.bottom - bounds.bottom;
+      }
+    }
+
+    const schedule=() => { if (!frame) frame=requestAnimationFrame(update); };
+    addEventListener('scroll',schedule,{passive:true});
+    addEventListener('resize',schedule);
+    addEventListener('hashchange',schedule);
+    addEventListener('pageshow',schedule);
+    update();
+  }
+  function enableReadingSources() {
+    const trigger=$('#sources-open'), dialog=$('#sources-dialog'), list=$('#source-list');
+    if (!dialog.showModal) return;
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.setAttribute('aria-controls',dialog.id);
+    trigger.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (!list.hasChildNodes()) {
+        const intro=$('#sources > p').cloneNode(true);
+        intro.classList.add('sources-intro');
+        const records=$$('#sources > article').map(record => {
+          const entry=record.cloneNode(true);
+          entry.removeAttribute('id');
+          entry.classList.add('source-detail');
+          $('.record-meta',entry)?.remove();
+          const link=$('a',entry);
+          if (link) {
+            link.textContent='Open source record ↗';
+            link.setAttribute('aria-label','Open source record (opens a new tab)');
+            link.target='_blank';
+            link.rel='noopener';
+          }
+          return entry;
+        });
+        list.append(intro,...records);
+      }
+      dialog.showModal();
+      dialog.scrollTop=0;
+    });
+    dialog.addEventListener('close', () => trigger.focus({preventScroll:true}));
   }
   if ($('#reading-main')) {
-    const button=$('[data-copy]');
-    if (navigator.clipboard) {
-      button.hidden=false;
-      button.addEventListener('click', () => copyThisView(button,'Could not copy the link.'));
-    }
+    trackReadingSection($('.static-reading .browse-index'));
+    enableReadingSources();
     return;
   }
 
@@ -148,7 +203,6 @@
   const journeyPatch = (id, stop) => { const j=M.journeys.get(id); const s=stop || j.stops?.[0]; return cross('labs',{dlv:1,view:'journey',journey:id,at:s?.id,instance:s?.instanceId,claim:null,depth:'summary'}); };
   const activityLink = id => link(M.activities.get(id)?.label || id,cross('labs',{dlv:1,view:'system',activity:id,depth:'summary',claim:null}));
   const statusBadges = refs => `<ul class="status-list" aria-label="Evidence status">${(refs || []).map(id => `<li class="status">${esc(M.statuses.get(id)?.label || id)}</li>`).join('')}</ul>`;
-  const copyButton = '<button class="notes-button" type="button" data-copy>Copy link</button>';
   const claimKey = () => mode === 'presentation' ? 'pclaim' : mode === 'explore' ? 'eclaim' : 'claim';
   const claimLink = id => link(`${id}: ${M.claims.get(id).text}`,{[claimKey()]:id,...(mode === 'explore' ? {conceptDepth:'evidence'} : mode === 'labs' ? {depth:'evidence'} : {})},'', 'data-focus-evidence');
   function returnLink() {
@@ -172,7 +226,7 @@
     return `<nav class="depth-nav" aria-label="Reading depth">${values.map(d => link(d[0].toUpperCase()+d.slice(1),{[key]:d,[kind === 'explore' ? 'eclaim' : 'claim']:null},'', (params.get(key) || 'summary') === d ? 'aria-current="page"' : '')).join('')}</nav>`;
   }
   const headingText = text => String(text).replace(/(?<!\.)\.$/, '');
-  const viewActions = actions => `<div class="mode-actions view-actions">${actions}</div>`;
+  const viewActions = actions => actions ? `<div class="mode-actions view-actions">${actions}</div>` : '';
   const figureKinds = {
     illustration:'Illustrative example',
     'explanatory-synthesis':'Conceptual synthesis',
@@ -200,7 +254,7 @@
     const [primaryId,...additionalFigures]=step.figureViewRefs;
     const compact=primaryId && denseFigure(M.figures.get(primaryId));
     const noteFigures=compact ? [primaryId,...additionalFigures] : additionalFigures;
-    return `<section class="mode-shell">${viewActions(`${returnLink()}${display === 'projection' ? '<button class="notes-button" type="button" data-projection>Exit projection</button>' : ''}${copyButton}`)}
+    return `<section class="mode-shell">${viewActions(`${returnLink()}${display === 'projection' ? '<button class="notes-button" type="button" data-projection>Exit projection</button>' : ''}`)}
       <article class="step-reader" id="${step.id}">
         <div class="step-composition">
           <div>
@@ -261,7 +315,7 @@
   }
   function explore() {
     const entry=params.get('entry') || 'question';
-    return `<section class="mode-shell">${viewActions(`${returnLink()}${copyButton}`)}<div class="explore-grid">${browseIndex(exploreEntries,entry,{mode:'explore'},'Browse Explore')}<section>${exploreEntry(entry)}</section></div></section>`;
+    return `<section class="mode-shell">${viewActions(returnLink())}<div class="explore-grid">${browseIndex(exploreEntries,entry,{mode:'explore'},'Browse Explore')}<section>${exploreEntry(entry)}</section></div></section>`;
   }
   function levels() {
     return `<div class="levels">${D.levels.map((l,i) => `<article class="level"><span>0${i+1}</span><div><h3>${esc(headingText(l.label))}</h3><p><b>${esc(l.question)}</b></p></div><div><p>${esc(l.material)}</p><p class="muted">${esc(l.limit)}</p></div></article>`).join('')}</div>`;
@@ -333,7 +387,7 @@
     if (view === 'journey') content=journeyView(facets);
     if (view === 'compare') content=comparison();
     const items=[['overview','About this case'],['instances','Instances'],['journey','Journeys'],['system','Research conditions'],['compare','Compare']];
-    return `<section class="mode-shell">${viewActions(`${returnLink()}${copyButton}`)}${view !== 'overview' ? orientation(true) : ''}<div class="labs-grid">${browseIndex(items,view,{mode:'labs',dlv:1,claim:null},'Democracy Labs views')}<section>${view !== 'overview' ? filterPanel(facets) : ''}${content}</section></div></section>`;
+    return `<section class="mode-shell">${viewActions(returnLink())}${view !== 'overview' ? orientation(true) : ''}<div class="labs-grid">${browseIndex(items,view,{mode:'labs',dlv:1,claim:null},'Democracy Labs views')}<section>${view !== 'overview' ? filterPanel(facets) : ''}${content}</section></div></section>`;
   }
   function sourceRecord(s) {
     return `<article class="source-detail" id="source-${s.id}"><h3>${esc(headingText(s.citation))}</h3><dl class="evidence-facts">${[['Role',s.evidentialRole],['Reading coverage',s.readingCoverage],['Version',s.versionNote],['Locator convention',s.locatorConvention],['Independence',s.independenceNote],['Rights',s.rights]].filter(([,v]) => v).map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p><a href="${esc(s.url)}" target="_blank" rel="noopener">Open source record <span class="visually-hidden">(opens a new tab)</span> ↗</a></p><p class="muted">${esc(D.uiCopy.sourceUnavailable)}</p></article>`;
@@ -419,7 +473,7 @@
     params.delete('source'); history.replaceState(history.state,'',url());
     (sourceInvoker?.isConnected ? sourceInvoker : $('#sources-open')).focus({preventScroll:true});
   }
-  document.addEventListener('click',async event => {
+  document.addEventListener('click',event => {
     const a=event.target.closest('a');
     if (a && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0 && !a.target && !a.hasAttribute('download')) {
       if (a.hasAttribute('data-reader-note')) {
@@ -445,7 +499,6 @@
       }
     }
     const button=event.target.closest('button'); if (!button) return;
-    if (button.hasAttribute('data-copy')) await copyThisView(button,D.uiCopy.copyFailure);
     if (button.hasAttribute('data-step-direction')) changeStep(Number(button.dataset.stepDirection),scrollY);
     if (button.hasAttribute('data-projection')) navigate(url({display:params.get('display') === 'projection' ? 'reading' : 'projection'}));
     if (button.id === 'sources-open') { sourceInvoker=button; showSources(); }
