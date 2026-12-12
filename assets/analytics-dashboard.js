@@ -95,22 +95,26 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
   }
 
   function status(source, message, error = false) {
-    const node = $(source + "-status");
-    node.textContent = message;
-    node.dataset.error = error;
+    for (const suffix of ["-status", "-connection-status"]) {
+      const node = $(source + suffix);
+      node.textContent = message;
+      node.dataset.error = error;
+    }
   }
 
   function setControls(source, busy = false) {
     const connected = Boolean(credentials[source]);
+    const hasData = !$(source + "-data").hidden;
     const form = $(source + "-form");
     form.querySelector('button[type="submit"]').disabled = busy;
     $(source + "-key").disabled = busy;
     $(source + "-disconnect").hidden = !connected;
-    $(source + "-refresh").disabled = busy || !connected;
-    if (source === "repo") $("repo-refresh").hidden = !connected;
+    $(source + "-refresh").disabled = busy || !hasData;
+    if (source === "repo") $("repo-refresh").hidden = !hasData;
     if (source === "site") {
-      $("site-period").disabled = busy || !connected;
-      $("site-page").disabled = busy || !connected;
+      $("site-controls").hidden = !hasData;
+      $("site-period").disabled = busy || !hasData;
+      $("site-page").disabled = busy || !hasData;
     }
     updateKeyControls();
   }
@@ -282,7 +286,6 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
 
       credentials.site = key;
       $("site-key").value = "";
-      $("site-connection").open = false;
       refreshOptions(allPages);
       siteData = {
         days,
@@ -467,7 +470,6 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
       if (clones.status === "rejected") throw clones.reason;
       credentials.repo = key;
       $("repo-key").value = "";
-      $("repo-connection").open = false;
       repoData = { views: views.value, clones: clones.value };
       metrics("repo-metrics", [
         ["Repository views", repoData.views.count],
@@ -500,7 +502,6 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
     credentials[source] = "";
     $(source + "-key").value = "";
     $(source + "-data").hidden = true;
-    $(source + "-connection").open = true;
     if (source === "site") {
       siteData = null;
       $("site-page").value = "";
@@ -514,6 +515,12 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
     setControls(source);
     status(source, source === "site" ? "Connect GoatCounter to load site usage." : "Connect GitHub to load repository traffic.");
   }
+
+  const connections = $("connections");
+  const connectionsButton = $("connections-open");
+  connectionsButton.addEventListener("click", () => connections.showModal());
+  connections.addEventListener("close", () => connectionsButton.focus({ preventScroll: true }));
+  connectionsButton.hidden = false;
 
   for (const [source, load] of [["site", loadSite], ["repo", loadRepo]]) {
     $(source + "-form").addEventListener("submit", event => {
