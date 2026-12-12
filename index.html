@@ -25,7 +25,7 @@
   <meta name="twitter:description" content="Evolving academic inquiries, with evidence and limits kept visible.">
   <meta name="twitter:image" content="https://davidlamas.github.io/notes/assets/notes-collection-social.png">
   <title>Maps for thinking · David Lamas</title>
-  <link rel="stylesheet" href="css/site.css?v=21bcc01">
+  <link rel="stylesheet" href="css/site.css?v=beadcb3">
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,7 +33,7 @@
     "name": "Maps for thinking by David Lamas",
     "description": "Evolving academic inquiries developed as open maps for thinking.",
     "url": "https://davidlamas.github.io/notes/",
-    "dateModified": "2026-11-08",
+    "dateModified": "2026-12-12",
     "license": "https://creativecommons.org/licenses/by-nc/4.0/",
     "author": {
       "@type": "Person",
@@ -81,42 +81,34 @@
   <a class="notes-skip" href="#main">Skip to main content</a>
 
   <header class="site-header notes-header collection-header">
+    <div class="collection-brand">
       <a class="notes-wordmark" href="#top" aria-label="David Lamas, Maps for thinking, page top">
         <span>David Lamas <small>Maps for thinking</small></span>
       </a>
-      <nav class="notes-view-switch" aria-label="On this page">
-        <a class="notes-tab" href="#inquiries">Inquiries</a>
-        <a class="notes-tab" href="#about">About</a>
-        <a class="notes-tab" href="#reuse">Reuse and citation</a>
-      </nav>
+      <button class="notes-button" id="about-open" type="button" aria-haspopup="dialog" aria-controls="about">About</button>
+    </div>
+    <nav class="notes-view-switch" aria-label="On this page">
+      <a class="notes-tab" href="#inquiries">Inquiries</a>
+      <a class="notes-tab" href="#reuse">Reuse and citation</a>
+    </nav>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero site-shell" id="top" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="notes-label">Academic notes</p>
-        <h1 id="page-title">Exploratory inquires.</h1>
-        <p class="standfirst">Questions worth following rarely stay still. These maps evolve as evidence, ideas, and encounters change what can be seen. Wander in, follow a thread, and return from time to time.</p>
-      </div>
-      <aside class="inquiry-note" aria-labelledby="inquiry-note-title">
-        <h2 id="inquiry-note-title">Open, evolving work</h2>
-        <p>These are evolving academic inquiries: invitations to inspect, question, use, and extend the ideas presented here, not fixed doctrines or final accounts.</p>
-      </aside>
+      <h1 id="page-title">Exploratory inquiries</h1>
+      <p class="standfirst">Questions worth following rarely stay still. These maps evolve as evidence, ideas, and encounters change what can be seen.</p>
     </section>
 
     <section class="inquiries site-shell" id="inquiries" aria-labelledby="inquiries-title">
-      <div class="section-heading">
-        <div>
-          <p class="notes-label">The collection</p>
-          <h2 id="inquiries-title">Choose an inquiry</h2>
-        </div>
-        <p>Distinct maps, with evidence and limits kept visible.</p>
-      </div>
+      <h2 class="section-heading" id="inquiries-title">Choose an inquiry</h2>
 
       <div class="card-grid">
-        <a class="inquiry-card inquiry-card-hci" href="ways-of-knowing-in-hci/">
-          <span class="card-visual">
-            <span class="visually-hidden">Diagram: six distinct HCI traditions remain separate while addressing shared questions about evidence, explanation, design, values, participation, and power.</span>
+        <a class="inquiry-card inquiry-card-hci" href="ways-of-knowing-in-hci/" aria-labelledby="inquiry-hci-title">
+          <div class="card-heading">
+            <h3 class="card-title" id="inquiry-hci-title">Ways of Knowing in HCI</h3>
+            <p class="card-subject">Epistemologies of HCI</p>
+          </div>
+          <div class="card-visual" role="img" aria-label="Six distinct HCI traditions remain separate while addressing shared questions about evidence, explanation, design, values, participation, and power.">
             <svg viewBox="0 0 640 390" aria-hidden="true" focusable="false">
               <path class="hci-thread thread-1" d="M58 77 C174 34 264 118 367 67 S525 41 580 89"></path>
               <path class="hci-thread thread-2" d="M54 132 C163 86 269 165 370 116 S520 91 586 140"></path>
@@ -138,19 +130,20 @@
                 <text class="hci-small" x="321" y="232">No single governing method</text>
               </g>
             </svg>
-          </span>
-          <span class="card-body">
-            <span class="card-meta"><span>Comparative inquiry</span><time datetime="2026-10-31">Updated 31 October 2026</time></span>
-            <span class="card-subject">Epistemologies of HCI</span>
-            <span class="card-title" role="heading" aria-level="3">Ways of Knowing in HCI</span>
-            <span class="card-description">Explore six epistemic families, their standards of evidence and rigour, the tensions among them, and representative studies across HCI communities.</span>
-            <span class="card-action">Open inquiry <span aria-hidden="true">→</span></span>
-          </span>
+          </div>
+          <div class="card-body">
+            <p class="card-description">Explore six epistemic families, their standards of evidence and rigour, the tensions among them, and representative studies across HCI communities.</p>
+            <div class="card-meta"><span>Comparative inquiry</span><time datetime="2026-10-31">Updated 31 October 2026</time></div>
+            <span class="card-action" aria-hidden="true">Open inquiry <span>→</span></span>
+          </div>
         </a>
 
-        <a class="inquiry-card inquiry-card-higher-ed" href="digital-transformation-of-higher-education/">
-          <span class="card-visual">
-            <span class="visually-hidden">Diagram: technology sits within institutions, and institutions sit within a wider knowledge ecosystem.</span>
+        <a class="inquiry-card inquiry-card-higher-ed" href="digital-transformation-of-higher-education/" aria-labelledby="inquiry-higher-ed-title">
+          <div class="card-heading">
+            <h3 class="card-title" id="inquiry-higher-ed-title">What could universities be for?</h3>
+            <p class="card-subject">Digital Transformation of Higher Education</p>
+          </div>
+          <div class="card-visual" role="img" aria-label="Technology sits within institutions, and institutions sit within a wider knowledge ecosystem.">
             <svg viewBox="0 0 640 390" aria-hidden="true" focusable="false">
               <rect class="ecosystem" x="42" y="34" width="556" height="322" rx="34"></rect>
               <text class="diagram-title" x="320" y="72">Knowledge ecosystem</text>
@@ -161,19 +154,20 @@
               <rect class="technology" x="193" y="204" width="254" height="66" rx="24"></rect>
               <text class="diagram-title" x="320" y="244">Technology</text>
             </svg>
-          </span>
-          <span class="card-body">
-            <span class="card-meta"><span>Exploratory inquiry</span><time datetime="2026-10-31">Updated 31 October 2026</time></span>
-            <span class="card-subject">Digital Transformation of Higher Education</span>
-            <span class="card-title" role="heading" aria-level="3">What could universities be for?</span>
-            <span class="card-description">Trace how technologies, institutions, and the wider knowledge ecosystem have changed together, then examine what the evidence can and cannot support about universities in an age of delegated reasoning.</span>
-            <span class="card-action">Open inquiry <span aria-hidden="true">→</span></span>
-          </span>
+          </div>
+          <div class="card-body">
+            <p class="card-description">Trace how technologies, institutions, and the wider knowledge ecosystem have changed together, then examine what the evidence can and cannot support about universities in an age of delegated reasoning.</p>
+            <div class="card-meta"><span>Exploratory inquiry</span><time datetime="2026-10-31">Updated 31 October 2026</time></div>
+            <span class="card-action" aria-hidden="true">Open inquiry <span>→</span></span>
+          </div>
         </a>
 
-        <a class="inquiry-card inquiry-card-designerly" href="designerly-ways-of-knowing/">
-          <span class="card-visual">
-            <span class="visually-hidden">Diagram: a consequential situation is framed, proposed into, made, encountered, expressed, interpreted, contested, and reframed. Arrows loop and cross, showing that encounters can change both the proposal and the question.</span>
+        <a class="inquiry-card inquiry-card-designerly" href="designerly-ways-of-knowing/" aria-labelledby="inquiry-designerly-title">
+          <div class="card-heading">
+            <h3 class="card-title" id="inquiry-designerly-title">Designerly Ways of Knowing</h3>
+            <p class="card-subject">Generative design research</p>
+          </div>
+          <div class="card-visual" role="img" aria-label="A consequential situation is framed, proposed into, made, encountered, expressed, interpreted, contested, and reframed. Arrows loop and cross, showing that encounters can change both the proposal and the question.">
             <svg viewBox="0 0 640 390" aria-hidden="true" focusable="false">
               <defs>
                 <marker id="arrow-designerly" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
@@ -199,14 +193,12 @@
               <g class="designerly-node interpret"><rect x="47" y="188" width="156" height="58" rx="17"></rect><text x="125" y="213">Interpretation</text><text x="125" y="232">and evidence</text></g>
               <g class="designerly-centre"><rect x="235" y="138" width="177" height="102" rx="25"></rect><text x="324" y="171">Consequences</text><text x="324" y="193">and contestation</text><path d="M274 215 C302 201 348 201 376 215"></path><text class="designerly-small" x="324" y="230">reflect · reframe</text></g>
             </svg>
-          </span>
-          <span class="card-body">
-            <span class="card-meta"><span>Evidence-led inquiry</span><time datetime="2026-11-08">Updated 8 November 2026</time></span>
-            <span class="card-subject">Generative design research</span>
-            <span class="card-title" role="heading" aria-level="3">Designerly Ways of Knowing</span>
-            <span class="card-description">Examine how framing, proposing, making, situated encounters, interpretation, and contestation can generate knowledge while changing the question itself.</span>
-            <span class="card-action">Open inquiry <span aria-hidden="true">→</span></span>
-          </span>
+          </div>
+          <div class="card-body">
+            <p class="card-description">Examine how framing, proposing, making, situated encounters, interpretation, and contestation can generate knowledge while changing the question itself.</p>
+            <div class="card-meta"><span>Evidence-led inquiry</span><time datetime="2026-11-08">Updated 8 November 2026</time></div>
+            <span class="card-action" aria-hidden="true">Open inquiry <span>→</span></span>
+          </div>
         </a>
       </div>
     </section>
@@ -217,22 +209,6 @@
         <h2 id="relationship-title">Different inquiries, independent paths</h2>
       </div>
       <p class="relationship-copy">Each inquiry can be entered and read independently. Connections may emerge, but the collection does not force them into a single theory or method.</p>
-    </section>
-
-    <section class="about site-shell" id="about" aria-labelledby="about-title">
-      <div class="about-heading">
-        <p class="notes-label">Author and curator</p>
-        <h2 id="about-title">About <span class="about-name">David Lamas</span></h2>
-      </div>
-      <div class="about-copy">
-        <p class="about-lead">David Lamas is the author, intellectual owner of the original contributions, and responsible curator of these inquiries. He is Professor of Human-Computer Interaction at Tallinn University, where he leads the HCI group and heads the academic direction of Human-Computer Interaction.</p>
-        <p>His public profiles provide further academic and institutional context. This collection remains a personal academic undertaking rather than an institutional publication.</p>
-        <ul class="profile-links" aria-label="David Lamas profiles and group">
-          <li><a class="external-link" href="https://www.etis.ee/CV/David%20Ribeiro_Lamas/">ETIS CV <span aria-hidden="true">↗</span><span class="visually-hidden">, external site</span></a></li>
-          <li><a class="external-link" href="https://www.tlu.ee/en/node/106045">Tallinn University profile <span aria-hidden="true">↗</span><span class="visually-hidden">, external site</span></a></li>
-          <li><a class="external-link" href="https://hci.tlu.ee/">HCI@TLU research group <span aria-hidden="true">↗</span><span class="visually-hidden">, external site</span></a></li>
-        </ul>
-      </div>
     </section>
 
     <section class="reuse site-shell" id="reuse" aria-labelledby="reuse-title">
@@ -249,37 +225,58 @@
         </article>
         <article>
           <h3>Revision policy</h3>
-          <p>Card dates mark substantive changes to an inquiry. Minor typographic or technical corrections do not automatically reset them. Stable public URLs are preserved where practical, and the collection landing page records its own revision date.</p>
+          <p>Card dates mark substantive changes to an inquiry. Minor typographic or technical corrections do not automatically reset them. Stable public URLs are preserved where practical, and the About panel records the landing page’s revision date.</p>
         </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="site-shell footer-grid">
-      <section class="licence" aria-labelledby="licence-title">
-        <p class="notes-label">Licence</p>
-        <h2 id="licence-title">Original contributions, with clear boundaries.</h2>
-        <div class="licence-row">
-          <a class="cc-badge" rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" aria-label="Creative Commons Attribution-NonCommercial 4.0 International licence">
-            <img src="assets/cc-by-nc-4.0.png" width="88" height="31" alt="">
-          </a>
-          <p property="dcterms:rights">© 2026 David Lamas. Except where otherwise indicated, David Lamas’s original contributions to this site are licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International licence</a>.</p>
-        </div>
-        <p class="scope-note">The licence covers David Lamas’s original writing, synthesis, editorial organisation, conceptual structures, diagrams, and interface content. It does not cover third-party quotations, images, diagrams, logos, trademarks, linked resources, attributed source material, external datasets, material under another licence, implementation code, or third-party dependencies.</p>
-      </section>
+  <dialog class="notes-dialog collection-about" id="about" aria-labelledby="about-title">
+    <div class="collection-about-header">
+      <h2 id="about-title">About David Lamas</h2>
+      <form method="dialog"><button class="notes-button" type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="about-copy">
+      <p class="about-lead">David Lamas is the author, intellectual owner of the original contributions, and responsible curator of these inquiries. He is Professor of Human-Computer Interaction at Tallinn University, where he leads the HCI group and heads the academic direction of Human-Computer Interaction.</p>
+      <p>His public profiles provide further academic and institutional context.</p>
+      <ul class="profile-links" aria-label="David Lamas profiles and group">
+        <li><a class="external-link" href="https://www.etis.ee/CV/David%20Ribeiro_Lamas/">ETIS CV <span aria-hidden="true">↗</span><span class="visually-hidden">, external site</span></a></li>
+        <li><a class="external-link" href="https://www.tlu.ee/en/node/106045">Tallinn University profile <span aria-hidden="true">↗</span><span class="visually-hidden">, external site</span></a></li>
+        <li><a class="external-link" href="https://hci.tlu.ee/">HCI@TLU research group <span aria-hidden="true">↗</span><span class="visually-hidden">, external site</span></a></li>
+      </ul>
+    </div>
 
-      <section class="credits" aria-labelledby="credits-title">
-        <p class="notes-label">Authorship and support</p>
-        <h2 id="credits-title">Responsibility remains with the author.</h2>
-        <p>Conceived, authored, and curated by David Lamas. Research, synthesis, design, and implementation were supported by Zotero, Obsidian, Consensus, OpenAI Codex, Claude Code, Llama, and GitHub.</p>
-        <p class="independence">These are personal academic inquiries by David Lamas. They do not necessarily represent the views of the teams, institutions, collaborators, funders, or partner organisations with which he works.</p>
-      </section>
-    </div>
-    <div class="site-shell footer-bottom">
-      <p>© 2026 David Lamas</p>
-      <p>Landing page updated <time datetime="2026-11-08">8 November 2026</time></p>
-    </div>
-  </footer>
+    <section aria-labelledby="credits-title">
+      <h3 id="credits-title">Authorship and support</h3>
+      <p>Conceived, authored, and curated by David Lamas. Research, synthesis, design, and implementation were supported by Zotero, Obsidian, Consensus, OpenAI Codex, Claude Code, Llama, and GitHub.</p>
+      <p>These are personal academic inquiries by David Lamas. They do not necessarily represent the views of the teams, institutions, collaborators, funders, or partner organisations with which he works.</p>
+    </section>
+
+    <section aria-labelledby="licence-title">
+      <h3 id="licence-title">Licence</h3>
+      <div class="licence-row">
+        <a class="cc-badge" rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" aria-label="Creative Commons Attribution-NonCommercial 4.0 International licence">
+          <img src="assets/cc-by-nc-4.0.png" width="88" height="31" alt="">
+        </a>
+        <p property="dcterms:rights">Except where otherwise indicated, David Lamas’s original contributions to this site are licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International licence</a>.</p>
+      </div>
+      <p>The licence covers David Lamas’s original writing, synthesis, editorial organisation, conceptual structures, diagrams, and interface content. It does not cover third-party quotations, images, diagrams, logos, trademarks, linked resources, attributed source material, external datasets, material under another licence, implementation code, or third-party dependencies.</p>
+    </section>
+
+    <p class="collection-revision">© 2026 David Lamas · Landing page updated <time datetime="2026-12-12">12 December 2026</time></p>
+  </dialog>
+
+  <script>
+    const aboutDialog = document.getElementById('about');
+    const openAbout = () => {
+      if (!aboutDialog.open) aboutDialog.showModal();
+    };
+    const openLinkedAbout = () => {
+      if (location.hash === '#about') openAbout();
+    };
+    document.getElementById('about-open').addEventListener('click', openAbout);
+    window.addEventListener('hashchange', openLinkedAbout);
+    openLinkedAbout();
+  </script>
 </body>
 </html>

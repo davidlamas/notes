@@ -1163,16 +1163,22 @@
   .daraja .notes-feature.intro { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
 
-/* Inquiries landing page */
+/* Notes landing pages */
 .notes-page .collection-header { position: relative; }
+:where(.notes-collection) .collection-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem clamp(.75rem, 2vw, 1.5rem);
+}
 .notes-page .collection-header .notes-view-switch {
   justify-self: center;
   justify-content: center;
 }
 @media (max-width: 43.99rem) {
-  .notes-page .collection-header .notes-view-switch { grid-column: 1 / -1; }
+  .notes-page .collection-header :is(.collection-brand, .notes-view-switch) { grid-column: 1 / -1; }
 }
-.notes-collection :is(#top, #about, #inquiries, #reuse) { scroll-margin-block-start: 1rem; }
+.notes-collection :is(#top, #inquiries, #reuse) { scroll-margin-block-start: 1rem; }
 
 .notes-page.notes-collection { --boundary: #858d88; }
 html:has(> body.notes-collection) { scroll-behavior: smooth; }
@@ -1192,8 +1198,8 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-:where(.notes-collection) :is(.inquiries, .about, .reuse, .footer-bottom) { position: relative; }
-:where(.notes-collection) :is(.inquiries, .about, .reuse, .footer-bottom)::before {
+:where(.notes-collection) :is(.inquiries, .unlisted-group, .reuse) { position: relative; }
+:where(.notes-collection) :is(.inquiries, .unlisted-group, .reuse)::before {
   content: "";
   position: absolute;
   inset-block-start: 0;
@@ -1211,20 +1217,8 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   white-space: nowrap;
   border: 0;
 }
-:where(.notes-collection) .eyebrow {
-  margin: 0;
-  color: var(--accent);
-  font-size: .72rem;
-  font-weight: 850;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-}
 :where(.notes-collection) .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(300px, .45fr);
-  gap: clamp(42px, 8vw, 124px);
-  align-items: end;
-  padding-block: var(--page-top) clamp(2.5rem, 6vw, 5.5rem);
+  padding-block: var(--page-top) clamp(1.75rem, 4vw, 3.5rem);
 }
 :where(.notes-collection) .standfirst {
   max-width: 850px;
@@ -1232,21 +1226,13 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   color: var(--muted);
   font-size: clamp(1.08rem, 1.75vw, 1.4rem);
 }
-:where(.notes-collection) .inquiry-note { padding: 22px 0 8px 26px; border-left: 1px solid var(--line); }
-:where(.notes-collection) .inquiry-note h2 { margin: 0 0 10px; font-size: .95rem; }
-:where(.notes-collection) .inquiry-note p {
-  margin: 0;
-  color: var(--muted);
-  font-size: .94rem;
-}
-:where(.notes-collection) :is(.relationship, .about) {
+:where(.notes-collection) :is(.relationship, .unlisted-group) {
   display: grid;
   grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
   gap: clamp(1.25rem, 4vw, 4rem);
   align-items: start;
   padding-block: clamp(2.4rem, 5vw, 4.5rem);
 }
-:where(.notes-collection) .about-name { white-space: nowrap; }
 :where(.notes-collection) :is(.relationship-copy, .about-copy .about-lead) {
   font: 400 clamp(1.05rem, 1.4vw, 1.2rem)/1.6 var(--font-sans);
   text-wrap: pretty;
@@ -1257,95 +1243,81 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   color: var(--muted);
 }
 :where(.notes-collection) .inquiries {
-  padding-top: clamp(42px, 6vw, 80px);
-  padding-bottom: clamp(74px, 9vw, 140px);
+  padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 4vw, 3.5rem);
 }
-:where(.notes-collection) .section-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
-  align-items: end;
-  margin-bottom: 28px;
-}
-:where(.notes-collection) .section-heading h2 { margin: 0; }
-:where(.notes-collection) .section-heading > p {
-  max-width: 420px;
-  margin: 0;
-  color: var(--muted);
-  font-size: .9rem;
-  text-align: right;
-}
+:where(.notes-collection) .inquiries .section-heading { margin: 0 0 1.25rem; }
 :where(.notes-collection) .card-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 18px;
+  gap: 1rem;
 }
 :where(.notes-collection) .inquiry-card {
+  --card-padding: clamp(1rem, 2vw, 1.75rem);
   display: grid;
-  grid-template-rows: auto 1fr;
-  overflow: hidden;
   border: 1px solid var(--boundary);
   background: var(--inquiry-wash);
   color: inherit;
   text-decoration: none;
   transition: border-color .2s ease;
 }
+@media screen and (min-width: 1161px) {
+  :where(.notes-collection) .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
+  }
+  :where(.notes-collection) .inquiry-card {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+@media screen and (860px < width < 1161px) {
+  :where(.notes-collection) .inquiry-card {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  :where(.notes-collection) .card-visual { grid-area: 1 / 2 / span 2; }
+}
 :where(.notes-collection) .inquiry-card:hover { border-color: var(--accent); }
 :where(.notes-collection) .inquiry-card:focus-visible { outline-offset: 5px; }
 :where(.notes-collection) .card-visual {
-  min-height: 285px;
   display: grid;
   place-items: center;
-  padding: clamp(22px, 3vw, 42px);
-  overflow: hidden;
+  padding-inline: var(--card-padding);
 }
 :where(.notes-collection) .inquiry-card-hci { --inquiry-wash: var(--sage); }
 :where(.notes-collection) .inquiry-card-higher-ed { --inquiry-wash: var(--peach); }
 :where(.notes-collection) .inquiry-card-designerly { --inquiry-wash: var(--lilac); }
-:where(.notes-collection) .card-visual svg { width: 100%; height: auto; }
+:where(.notes-collection) .card-visual svg { width: min(100%, 28rem); height: auto; }
+:where(.notes-collection) .card-heading { padding: var(--card-padding) var(--card-padding) .5rem; }
+:where(.notes-collection) .card-title { font-size: clamp(1.45rem, 2.4vw, 2.2rem); }
+:where(.notes-collection) .card-subject {
+  margin: 0;
+  color: var(--accent);
+  font: 700 .75rem/1.4 var(--font-label);
+  text-transform: uppercase;
+}
 :where(.notes-collection) .card-body {
   display: flex;
   flex-direction: column;
-  padding: clamp(28px, 3vw, 42px);
+  gap: .8rem;
+  padding: .5rem var(--card-padding) var(--card-padding);
+}
+:where(.notes-collection) .card-description {
+  margin: 0 0 auto;
+  color: var(--muted);
 }
 :where(.notes-collection) .card-meta {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
   color: var(--muted);
-  font-size: .72rem;
-  font-weight: 700;
-}
-:where(.notes-collection) .card-meta time { white-space: nowrap; }
-:where(.notes-collection) .card-subject {
-  margin-top: 25px;
-  color: var(--accent);
-  font-size: .73rem;
-  font-weight: 850;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-:where(.notes-collection) .card-title {
-  margin: 12px 0 20px;
-  font-size: clamp(1.7rem, 3vw, 2.8rem);
-  font-weight: 830;
-  letter-spacing: -.055em;
-  line-height: .96;
-}
-:where(.notes-collection) .card-description {
-  max-width: 620px;
-  color: var(--muted);
-  font-size: .98rem;
+  font-size: .75rem;
+  font-weight: 650;
 }
 :where(.notes-collection) .card-action {
-  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin-top: auto;
-  padding-top: 28px;
-  font-weight: 820;
+  gap: .5rem;
+  font-weight: 750;
 }
 :where(.notes-collection) .card-action span { transition: transform .2s ease; }
 :where(.notes-collection) .inquiry-card:hover .card-action span { transform: translateX(5px); }
@@ -1448,12 +1420,6 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   font-size: 12px;
   font-weight: 720;
 }
-:where(.notes-collection) .site-footer h2 {
-  margin: 12px 0 0;
-  font-size: clamp(2.2rem, 4.2vw, 4.8rem);
-  line-height: .96;
-  letter-spacing: -.055em;
-}
 :where(.notes-collection) .about-copy { max-width: 66ch; }
 :where(.notes-collection) .about-copy p { margin: 0 0 18px; color: var(--muted); }
 :where(.notes-collection) .about-copy .about-lead { color: var(--ink); }
@@ -1467,8 +1433,12 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
 }
 :where(.notes-collection) .profile-links-stacked {
   display: grid;
-  justify-items: start;
-  margin-block-start: 0;
+  width: min(100%, 22rem);
+  margin: 0;
+}
+:where(.notes-collection) .profile-links-stacked a {
+  width: 100%;
+  justify-content: space-between;
 }
 :where(.notes-collection) .profile-links a {
   min-height: 46px;
@@ -1523,123 +1493,44 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-:where(.notes-collection) .site-footer { border-top: 1px solid #bfc2bb; background: #e9e6df; }
-:where(.notes-collection) .footer-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
-  gap: clamp(50px, 9vw, 150px);
-  padding-top: clamp(60px, 8vw, 110px);
-  padding-bottom: clamp(50px, 7vw, 90px);
-}
-:where(.notes-collection) .site-footer h2 { max-width: 650px; font-size: clamp(2rem, 3.4vw, 3.8rem); }
-:where(.notes-collection) .site-footer p { color: #4c5752; }
-:where(.notes-collection) .licence-row {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 20px;
-  align-items: start;
-  margin-top: 30px;
-}
-:where(.notes-collection) .licence-row p { margin: 0; }
-:where(.notes-collection) .cc-badge {
-  min-width: 88px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-:where(.notes-collection) .cc-badge img {
-  width: 88px;
-  height: 31px;
-  object-fit: contain;
-}
-:where(.notes-collection) .scope-note {
-  max-width: 920px;
-  margin: 22px 0 0;
-  font-size: .84rem;
-}
-:where(.notes-collection) .credits > p:not(.eyebrow) { margin: 30px 0 0; }
-:where(.notes-collection) .credits .independence {
-  padding-top: 20px;
-  border-top: 1px solid #c7c8c1;
-  font-size: .9rem;
-}
-:where(.notes-collection) .footer-bottom {
-  min-height: 74px;
+:where(.notes-collection) .collection-about-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  font-size: .78rem;
+  align-items: start;
+  gap: 1rem;
 }
-:where(.notes-collection) .footer-bottom p { margin: 0; }
-@media (max-width: 1160px) {
-  :where(.notes-collection) .hero { grid-template-columns: 1fr; }
-  :where(.notes-collection) .inquiry-note {
-    max-width: 760px;
-    padding: 22px 0 0;
-    border-top: 1px solid var(--line);
-    border-left: 0;
-  }
-  :where(.notes-collection) .card-grid { grid-template-columns: 1fr; }
-  :where(.notes-collection) .inquiry-card {
-    min-height: 0;
-    grid-template-columns: minmax(320px, .75fr) minmax(0, 1.25fr);
-    grid-template-rows: 1fr;
-  }
-  :where(.notes-collection) .card-visual { min-height: 100%; }
-  :where(.notes-collection) .card-title { font-size: clamp(2.2rem, 5vw, 4rem); }
+:where(.notes-collection) .collection-about section { margin-top: 1.5rem; }
+:where(.notes-collection) .collection-about :is(section p, .collection-revision) {
+  margin: .5rem 0 0;
+  color: var(--muted);
+}
+:where(.notes-collection) .collection-about .licence-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: .75rem;
+}
+:where(.notes-collection) .collection-about .licence-row p {
+  flex: 1 1 14rem;
+  margin: 0;
+}
+:where(.notes-collection) .collection-about .collection-revision {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: .85rem;
 }
 @media (max-width: 860px) {
-
-  :where(.notes-collection) .relationship,
-  :where(.notes-collection) .about,
-  :where(.notes-collection) .reuse {
+  :where(.notes-collection) :is(.relationship, .unlisted-group, .reuse, .reuse-grid) {
     grid-template-columns: 1fr;
   }
-  :where(.notes-collection) :is(.relationship, .about) { row-gap: 1rem; }
-  :where(.notes-collection) .inquiry-card {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(250px, auto) minmax(0, 1fr);
-  }
-  :where(.notes-collection) .card-visual { min-height: 250px; }
-  :where(.notes-collection) .reuse-grid,
-  :where(.notes-collection) .footer-grid {
-    grid-template-columns: 1fr;
-  }
-  :where(.notes-collection) .footer-grid { gap: 68px; }
+  :where(.notes-collection) :is(.relationship, .unlisted-group) { row-gap: 1rem; }
 }
 @media (max-width: 560px) {
   :where(.notes-collection) .standfirst { font-size: 1rem; }
-  :where(.notes-collection) .section-heading { align-items: start; flex-direction: column; }
-  :where(.notes-collection) .section-heading > p { text-align: left; }
-  :where(.notes-collection) .inquiries { padding-top: 50px; }
-  :where(.notes-collection) .card-visual { min-height: 224px; padding: 16px; }
-  :where(.notes-collection) .card-body { padding: 25px 22px 28px; }
-  :where(.notes-collection) .card-meta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 3px;
-  }
-  :where(.notes-collection) .card-subject { margin-top: 20px; }
-  :where(.notes-collection) .card-title { font-size: clamp(1.75rem, 8vw, 2.55rem); }
-  :where(.notes-collection) .card-description { font-size: .94rem; }
-  :where(.notes-collection) .reuse {
-    padding-block: 76px;
-  }
-  :where(.notes-collection) .profile-links,
-  :where(.notes-collection) .profile-links li,
-  :where(.notes-collection) .profile-links a {
-    width: 100%;
-  }
+  :where(.notes-collection) .reuse { padding-block: 3rem; }
+  :where(.notes-collection) :is(.profile-links, .profile-links li, .profile-links a) { width: 100%; }
   :where(.notes-collection) .profile-links a { justify-content: space-between; }
-  :where(.notes-collection) .reuse-grid { grid-template-columns: 1fr; }
-  :where(.notes-collection) .licence-row { grid-template-columns: 1fr; }
-  :where(.notes-collection) .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 18px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   :where(.notes-collection) *,
@@ -1668,7 +1559,7 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   :where(.notes-collection) .hero,
   :where(.notes-collection) .relationship,
   :where(.notes-collection) .inquiries,
-  :where(.notes-collection) .about,
+  :where(.notes-collection) .unlisted-group,
   :where(.notes-collection) .reuse {
     padding-block: 12mm;
   }
@@ -1678,15 +1569,15 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
     min-height: 0;
     display: grid;
     grid-template-columns: 36% 64%;
-    grid-template-rows: auto;
+    grid-template-rows: auto 1fr;
     margin-bottom: 5mm;
     break-inside: avoid;
     box-shadow: none;
   }
-  :where(.notes-collection) .card-visual { min-height: 44mm; padding: 4mm; }
-  :where(.notes-collection) .card-body { padding: 5mm; }
+  :where(.notes-collection) .card-visual { grid-area: 1 / 1 / span 2; padding: 4mm; }
+  :where(.notes-collection) :is(.card-heading, .card-body) { padding: 3mm 5mm; }
   :where(.notes-collection) .card-meta { font-size: 6.5pt; }
-  :where(.notes-collection) .card-subject { margin-top: 3mm; font-size: 6.5pt; }
+  :where(.notes-collection) .card-subject { font-size: 6.5pt; }
   :where(.notes-collection) .card-title { margin: 2mm 0 3mm; font-size: 22pt; }
   :where(.notes-collection) .card-description { font-size: 9.5pt; }
   :where(.notes-collection) .card-action {
@@ -1695,13 +1586,11 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
     padding-top: 0;
   }
   :where(.notes-collection) .reuse article { break-inside: avoid; }
-  :where(.notes-collection) .about,
-  :where(.notes-collection) .reuse,
-  :where(.notes-collection) .footer-grid {
+  :where(.notes-collection) .unlisted-group,
+  :where(.notes-collection) .reuse {
     grid-template-columns: 1fr;
     gap: 10mm;
   }
-  :where(.notes-collection) .site-footer { background: white; }
   :where(.notes-collection) a { text-decoration: underline; text-underline-offset: 2px; }
 }
 
