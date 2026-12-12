@@ -1165,18 +1165,14 @@
 
 /* Notes landing pages */
 .notes-page .collection-header { position: relative; }
-:where(.notes-collection) .collection-brand {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .25rem clamp(.75rem, 2vw, 1.5rem);
-}
+:where(.notes-collection) .collection-brand { display: flex; }
 .notes-page .collection-header .notes-view-switch {
   justify-self: center;
   justify-content: center;
 }
 @media (max-width: 43.99rem) {
-  .notes-page .collection-header :is(.collection-brand, .notes-view-switch) { grid-column: 1 / -1; }
+  .notes-page .collection-header .notes-view-switch { grid-column: 1 / -1; }
+  .notes-page .collection-header .notes-header-action { grid-area: 1 / 2; }
 }
 .notes-collection :is(#top, #inquiries, #reuse) { scroll-margin-block-start: 1rem; }
 
@@ -1493,11 +1489,10 @@ html:has(> body.notes-collection) { scroll-behavior: smooth; }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-:where(.notes-collection) .collection-about-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 1rem;
+:where(.notes-collection) .collection-about > form {
+  float: inline-end;
+  margin-inline-start: .85rem;
+  margin-block-end: .3rem;
 }
 :where(.notes-collection) .collection-about section { margin-top: 1.5rem; }
 :where(.notes-collection) .collection-about :is(section p, .collection-revision) {
