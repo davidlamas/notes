@@ -82,24 +82,24 @@
 
   <header class="site-header notes-header collection-header">
     <div class="collection-brand">
-      <a class="notes-wordmark" href="#top" aria-label="David Lamas, Maps for thinking, page top">
+      <a class="notes-wordmark" href="./" aria-label="David Lamas, Maps for thinking, homepage">
         <span>David Lamas <small>Maps for thinking</small></span>
       </a>
     </div>
-    <nav class="notes-view-switch" aria-label="On this page">
-      <a class="notes-tab" href="#inquiries">Inquiries</a>
-      <a class="notes-tab" href="#reuse">Reuse and citation</a>
+    <nav class="notes-view-switch" id="home-views" aria-label="Choose a view" hidden>
+      <button class="notes-tab" type="button" data-view="inquiries" aria-controls="top inquiries relationship" aria-pressed="true">Inquiries</button>
+      <button class="notes-tab" type="button" data-view="reuse" aria-controls="reuse" aria-pressed="false">Reuse and citation</button>
     </nav>
     <button class="notes-button notes-header-action" id="about-open" type="button" aria-haspopup="dialog" aria-controls="about">About</button>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero site-shell" id="top" aria-labelledby="page-title">
+    <section class="hero site-shell" id="top" data-home-view="inquiries" aria-labelledby="page-title">
       <h1 id="page-title">Exploratory inquiries</h1>
       <p class="standfirst">Questions worth following rarely stay still. These maps evolve as evidence, ideas, and encounters change what can be seen.</p>
     </section>
 
-    <section class="inquiries site-shell" id="inquiries" aria-labelledby="inquiries-title">
+    <section class="inquiries site-shell" id="inquiries" data-home-view="inquiries" aria-labelledby="inquiries-title">
       <h2 class="section-heading" id="inquiries-title">Choose an inquiry</h2>
 
       <div class="card-grid">
@@ -203,26 +203,26 @@
       </div>
     </section>
 
-    <section class="relationship site-shell" aria-labelledby="relationship-title">
+    <section class="relationship site-shell" id="relationship" data-home-view="inquiries" aria-labelledby="relationship-title">
       <div>
         <h2 id="relationship-title">Different inquiries, independent paths</h2>
       </div>
       <p class="relationship-copy">Each inquiry can be entered and read independently. Connections may emerge, but the collection does not force them into a single theory or method.</p>
     </section>
 
-    <section class="reuse site-shell" id="reuse" aria-labelledby="reuse-title">
+    <section class="reuse site-shell" id="reuse" data-home-view="reuse" aria-labelledby="reuse-title">
       <div class="reuse-heading">
-        <h2 id="reuse-title">Use the work with its context attached</h2>
+        <h1 id="reuse-title">Use the work with its context attached</h1>
       </div>
       <div class="reuse-grid">
         <article>
-          <h3>Citing an inquiry</h3>
+          <h2>Citing an inquiry</h2>
           <p>Certain explorations allow you to freeze the current view by copying its view-specific URL. When referring to the inquiry as a whole, cite its stable public URL. When referring to a particular view, cite the view title and the copied URL. In either case, include David Lamas, the displayed update date, and your access date where appropriate.</p>
           <p class="citation-example"><span>Full inquiry</span>Lamas, David. “Designerly Ways of Knowing.” Updated 8 November 2026. https://davidlamas.github.io/notes/designerly-ways-of-knowing/ (accessed [date]).</p>
           <p class="citation-example"><span>Specific frozen view</span>Lamas, David. “What can we learn by trying to change a situation?” In “Designerly Ways of Knowing.” Updated 8 November 2026. https://davidlamas.github.io/notes/designerly-ways-of-knowing/?v=1&amp;mode=presentation&amp;step=S01&amp;display=reading (accessed [date]).</p>
         </article>
         <article>
-          <h3>Revision policy</h3>
+          <h2>Revision policy</h2>
           <p>Card dates mark substantive changes to an inquiry. Minor typographic or technical corrections do not automatically reset them. Stable public URLs are preserved where practical, and the About panel records the landing page’s revision date.</p>
         </article>
       </div>
@@ -262,6 +262,43 @@
   </dialog>
 
   <script>
+    const homeViews = document.getElementById('home-views');
+    const viewButtons = [...homeViews.querySelectorAll('button[data-view]')];
+    const viewPanels = document.querySelectorAll('[data-home-view]');
+
+    function showHomeView(view) {
+      for (const panel of viewPanels) panel.hidden = panel.dataset.homeView !== view;
+      for (const button of viewButtons) button.setAttribute('aria-pressed', button.dataset.view === view);
+    }
+
+    function restoreHomeView() {
+      const url = new URL(location.href);
+      if (['#reuse', '#inquiries', '#top'].includes(url.hash)) {
+        if (url.hash === '#reuse') url.searchParams.set('view', 'reuse');
+        else url.searchParams.delete('view');
+        url.hash = '';
+        history.replaceState(null, '', url);
+      }
+      showHomeView(url.searchParams.get('view') === 'reuse' ? 'reuse' : 'inquiries');
+    }
+
+    for (const button of viewButtons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const view = button.dataset.view;
+        const url = new URL(location.href);
+        if (view === 'reuse') url.searchParams.set('view', view);
+        else url.searchParams.delete('view');
+        url.hash = '';
+        history.pushState(null, '', url);
+        showHomeView(view);
+        if (window.scrollY) window.scrollTo({top: 0, behavior: 'instant'});
+      });
+    }
+    window.addEventListener('popstate', restoreHomeView);
+    restoreHomeView();
+    homeViews.hidden = false;
+
     const aboutDialog = document.getElementById('about');
     const openAbout = () => {
       if (!aboutDialog.open) aboutDialog.showModal();
