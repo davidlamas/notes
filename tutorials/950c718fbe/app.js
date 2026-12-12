@@ -103,10 +103,10 @@ const concepts = {
     ],
     examplesHeading: "Examples of research goals",
     examples: [
-      ["Compare two designs · Error recovery in public-service forms", "Determine whether adding actionable correction guidance to a generic validation message improves successful recovery for first-time users of public-service forms.", "The question asks whether more first-time users correct the error and continue without help when the message includes correction guidance. Compare otherwise equivalent messages on the same form tasks. If you can observe only whether users notice the message, you can answer a question about noticeability. Achieving the stated goal requires observing recovery."],
-      ["Test transfer across settings · Service triage", "Determine how often a triage model trained in one organisation misses urgent requests when used in two other organisations, and assess how differences in urgency labels affect that comparison.", "Two questions are needed. How often does the model miss urgent cases in each organisation at the same decision threshold? How does that comparison change when the same urgency criteria are applied to a sample of cases in each setting? The first shows performance under local definitions. The second tests how much the comparison depends on those definitions."],
-      ["Develop and evaluate a design · Doctoral supervision handovers", "Develop and evaluate a shared handover view that helps doctoral supervisors identify unresolved decisions and who should act next after a progress review.", "Ask what information supervisors need to reconstruct an unresolved decision. Then ask how accurately they identify the next action and its owner using the prototype in realistic handover scenarios. The first answer informs the design. The second tests whether it addresses the problem. Sustained use would require evidence from actual handovers over time."],
-      ["Establish a formal result · Waiting times in a shared uplink", "Establish an upper bound on the waiting time of interactive packets in a shared uplink queue with priority scheduling, under a stated model of arrivals and service.", "Ask how the bound depends on the maximum burst size and the minimum service available to interactive traffic. A proof establishes the guarantee under explicit assumptions. A counterexample can show where a stronger guarantee would fail. If the proof covers only a restricted class of arrival patterns, make that restriction explicit in the goal."]
+      ["Compare two designs: Error recovery in public-service forms", "Determine whether adding actionable correction guidance to a generic validation message improves successful recovery for first-time users of public-service forms.", "The question asks whether more first-time users correct the error and continue without help when the message includes correction guidance. Compare otherwise equivalent messages on the same form tasks. If you can observe only whether users notice the message, you can answer a question about noticeability. Achieving the stated goal requires observing recovery."],
+      ["Test transfer across settings: Service triage", "Determine how often a triage model trained in one organisation misses urgent requests when used in two other organisations, and assess how differences in urgency labels affect that comparison.", "Two questions are needed. How often does the model miss urgent cases in each organisation at the same decision threshold? How does that comparison change when the same urgency criteria are applied to a sample of cases in each setting? The first shows performance under local definitions. The second tests how much the comparison depends on those definitions."],
+      ["Develop and evaluate a design: Doctoral supervision handovers", "Develop and evaluate a shared handover view that helps doctoral supervisors identify unresolved decisions and who should act next after a progress review.", "Ask what information supervisors need to reconstruct an unresolved decision. Then ask how accurately they identify the next action and its owner using the prototype in realistic handover scenarios. The first answer informs the design. The second tests whether it addresses the problem. Sustained use would require evidence from actual handovers over time."],
+      ["Establish a formal result: Waiting times in a shared uplink", "Establish an upper bound on the waiting time of interactive packets in a shared uplink queue with priority scheduling, under a stated model of arrivals and service.", "Ask how the bound depends on the maximum burst size and the minimum service available to interactive traffic. A proof establishes the guarantee under explicit assumptions. A counterexample can show where a stronger guarantee would fail. If the proof covers only a restricted class of arrival patterns, make that restriction explicit in the goal."]
     ],
     references: ["ellis", "baptista"],
     prompt: "Write your goal in one sentence. For each research question, say what its answer would establish. If every question were answered well, would you have achieved the goal you stated?"
@@ -389,7 +389,7 @@ function readingLink(reading) {
   return '<a href="' + reading[6] + '">' + reading[2] + '</a>';
 }
 function inlineReadings(ids) {
-  return readings.filter(reading => ids.includes(reading[0])).map(readingLink).join(' · ');
+  return readings.filter(reading => ids.includes(reading[0])).map(readingLink).join(', ');
 }
 function diagramNode(diagram, node) {
   const [id, label, x, y] = node;
@@ -551,7 +551,7 @@ sourcesDialog.addEventListener("click", event => {
   filter = button.dataset.filter;
   updateBibliography();
 });
-sourcesDialog.addEventListener("close", () => sourcesButton.focus());
+sourcesDialog.addEventListener("close", () => sourcesButton.focus({preventScroll: true}));
 
 document.querySelector("#skip-to-content").addEventListener("click", event => {
   event.preventDefault();

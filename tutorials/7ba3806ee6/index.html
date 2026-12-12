@@ -8,21 +8,21 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:,">
   <title>Metro do Porto: formative evaluation sprints</title>
-  <link rel="stylesheet" href="../../css/site.css?v=21bcc01">
+  <link rel="stylesheet" href="../../css/site.css?v=7d20d52">
   <script defer src="../../assets/notes-analytics.js"></script>
   <script defer data-goatcounter="https://davidlamas.goatcounter.com/count"
           src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="notes-page notes-canvas evaluation-tutorial">
   <a class="notes-skip" href="#main">Skip to content</a>
-  <header class="site-header notes-header">
-    <a class="notes-wordmark" href="#main"><span>Evaluation sprints <small id="short-title">Loop11 · AccessMonitor · Metro do Porto</small></span></a>
+  <header class="site-header notes-header notes-view-header">
+    <a class="notes-wordmark" href="#main"><span>Evaluation sprints <small id="short-title">Metro do Porto</small></span></a>
     <nav class="notes-view-switch" aria-label="Choose a view">
       <button class="notes-tab mode-button is-active" type="button" data-view="brief" aria-pressed="true">Brief</button>
       <button class="notes-tab mode-button" type="button" data-view="route" aria-pressed="false">Route</button>
       <button class="notes-tab mode-button" type="button" data-view="resources" aria-pressed="false">Resources</button>
     </nav>
-    <button class="notes-button notes-header-action" id="about-open" type="button" aria-haspopup="dialog">About this page</button>
+    <button class="notes-button notes-header-action" id="about-open" type="button" aria-haspopup="dialog" aria-controls="about-dialog">About</button>
   </header>
 
   <main class="notes-container" id="main" tabindex="-1">
@@ -33,23 +33,14 @@
     <section id="view-resources" hidden aria-label="Outside resources"></section>
   </main>
 
-  <dialog id="about-dialog" aria-labelledby="about-title">
-    <div class="dialog-body">
-      <p class="notes-label">About this page</p>
-      <h2 id="about-title">What this is, and what it is not</h2>
-      <ul>
-        <li>A working script and a place to explore, for a hands-on session on formative evaluation. It is not a replacement for the theory you learn elsewhere.</li>
-        <li>The scenario is invented. The Metro do Porto website is real and public.</li>
-        <li>Notes for teachers and answers are visible to students. That is on purpose.</li>
-        <li>The page is not linked from anywhere and is marked <code>noindex</code>, but the host is public. It holds no personal data, no accounts and no Loop11 data.</li>
-        <li>Your choices are not saved. A link keeps the view you are on.</li>
-      </ul>
-      <p class="sub" id="about-version"></p>
-      <button class="secondary-button" type="button" id="about-close">Close</button>
-    </div>
+  <dialog class="notes-dialog" id="about-dialog" aria-label="About">
+    <form class="notes-dialog-close" method="dialog"><button class="notes-button" type="submit" autofocus>Close</button></form>
+    <p>A hands-on exercise in formative usability and accessibility evaluation. The scenario is fictional and the Metro do Porto website is real.</p>
+    <p>Teacher notes and answers are visible to students. A link preserves the view. Widget entries reset when you reload.</p>
+    <p class="sub" id="about-version"></p>
   </dialog>
 
-  <script src="data/meta.js"></script>
+  <script src="data/meta.js?v=4b32dc5"></script>
   <script src="data/scenario.js"></script>
   <script src="data/sprints.js"></script>
   <script src="data/resources.js"></script>
@@ -57,8 +48,8 @@
   <script src="data/content-s1.js"></script>
   <script src="data/content-s2.js"></script>
   <script src="js/state.js"></script>
-  <script src="js/render.js"></script>
+  <script src="js/render.js?v=f7001d1"></script>
   <script src="js/widgets.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=574fea7"></script>
 </body>
 </html>

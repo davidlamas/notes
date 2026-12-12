@@ -16,7 +16,7 @@
       const cells = counts.map(count => `<td data-density="${Math.min(count, 4)}">${count || "<span aria-hidden=\"true\">–</span><span class=\"sr-only\">0</span>"}</td>`).join("");
       return `<tr class="wp-${id}"><th scope="row">${id}</th>${cells}</tr>`;
     }).join("");
-    return `<table class="schedule-summary"><caption>2026 baseline · Deliverables and milestones per quarter</caption><thead><tr><th scope="col">WP</th>${QUARTERS.map(q => `<th scope="col">Q${q}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+    return `<table class="schedule-summary"><caption>2026 baseline, Deliverables and milestones per quarter</caption><thead><tr><th scope="col">WP</th>${QUARTERS.map(q => `<th scope="col">Q${q}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   /* The due-date grid uses a new lane only when two records share a month. */
@@ -28,17 +28,17 @@
       const markers = items.map(n => {
         const lane = ++counts[n.month - 1] + 1;
         const weakness = A.wc[n.id] > 0;
-        const label = esc(`${n.id} · ${n.title} · ${n.type} · Month ${n.month}${weakness ? " · Linked to reviewer weaknesses" : ""}`);
+        const label = esc(`${n.id}, ${n.title}, ${n.type}, Month ${n.month}${weakness ? ", Linked to reviewer weaknesses" : ""}`);
         return `<button type="button" class="nd gantt-due ${n.type}${weakness ? " has-weakness" : ""}" data-id="${n.id}" style="grid-column:${n.month};grid-row:${lane}" title="${label}" aria-label="${label}"></button>`;
       }).join("");
       const [, first, last] = w.duration?.match(/^M(\d+)\s*[–-]\s*M(\d+)$/) || [];
       const hasSpan = Number(first) >= 1 && Number(last) <= MONTHS && Number(first) <= Number(last);
       const span = hasSpan ? `<span class="gantt-span" aria-hidden="true" style="grid-column:${first}/${Number(last) + 1}"></span>` : "";
-      return `<div class="gantt-row wp-${w.id}"><div class="gantt-label"><button type="button" class="nd gantt-package" data-id="${w.id}" aria-label="${esc(`${w.id} · ${w.title}${hasSpan ? ` · Months ${first} to ${last}` : ""}`)}">${w.id}</button></div><div class="gantt-track" style="--lanes:${Math.max(1, ...counts)}">${span}${markers}</div></div>`;
+      return `<div class="gantt-row wp-${w.id}"><div class="gantt-label"><button type="button" class="nd gantt-package" data-id="${w.id}" aria-label="${esc(`${w.id}, ${w.title}${hasSpan ? `, Months ${first} to ${last}` : ""}`)}">${w.id}</button></div><div class="gantt-track" style="--lanes:${Math.max(1, ...counts)}">${span}${markers}</div></div>`;
     }).join("");
     const quarters = QUARTERS.map(q => `<span>Q${q}</span>`).join("");
-    const meetings = assemblies.map(([month, city], i) => `<span style="grid-column:${month}" title="Month ${month} · ${city}">GA${i + 1}</span>`).join("");
-    return `<div class="notes-scroll gantt-scroll" role="region" aria-label="2026 schedule, months 1 to 36" tabindex="0"><div class="gantt"><div class="gantt-row gantt-axis" aria-hidden="true"><div class="gantt-label">WP</div><div class="gantt-quarters">${quarters}</div></div><div class="gantt-row gantt-axis" aria-hidden="true"><div class="gantt-label">GA</div><div class="gantt-meetings">${meetings}</div></div>${rows}</div></div><div class="gantt-legend"><span><b aria-hidden="true">━</b> Work-package duration</span><span><b aria-hidden="true">■</b> Deliverable</span><span><b aria-hidden="true">◆</b> Milestone</span><span><b class="gantt-weakness-key" aria-hidden="true">■</b> Linked to reviewer weaknesses</span></div><p class="sub gantt-assemblies">General assemblies · ${assemblies.map(([month, city], i) => `GA${i + 1} M${month} ${city}`).join(" · ")}</p>`;
+    const meetings = assemblies.map(([month, city], i) => `<span style="grid-column:${month}" title="Month ${month}, ${city}">GA${i + 1}</span>`).join("");
+    return `<div class="notes-scroll gantt-scroll" role="region" aria-label="2026 schedule, months 1 to 36" tabindex="0"><div class="gantt"><div class="gantt-row gantt-axis" aria-hidden="true"><div class="gantt-label">WP</div><div class="gantt-quarters">${quarters}</div></div><div class="gantt-row gantt-axis" aria-hidden="true"><div class="gantt-label">GA</div><div class="gantt-meetings">${meetings}</div></div>${rows}</div></div><div class="gantt-legend"><span><b aria-hidden="true">━</b> Work-package duration</span><span><b aria-hidden="true">■</b> Deliverable</span><span><b aria-hidden="true">◆</b> Milestone</span><span><b class="gantt-weakness-key" aria-hidden="true">■</b> Linked to reviewer weaknesses</span></div><p class="sub gantt-assemblies">General assemblies, ${assemblies.map(([month, city], i) => `GA${i + 1} M${month} ${city}`).join(", ")}</p>`;
   };
 
   document.getElementById("ov-schedule").innerHTML = scheduleSummary();
@@ -75,6 +75,6 @@
       `<h2 class="overview-band">Across all three streams</h2><div class="ov-shared">${SHARED.map(block).join("")}</div>`;
     const timeline = document.getElementById("ov-timeline");
     timeline.hidden = !on("time");
-    timeline.innerHTML = on("time") ? `<h2 class="overview-band">2026 schedule · 36 months</h2>${A.timeline()}` : "";
+    timeline.innerHTML = on("time") ? `<h2 class="overview-band">2026 schedule: 36 months</h2>${A.timeline()}` : "";
   };
 })();

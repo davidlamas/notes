@@ -8,21 +8,21 @@
   <title>Research Proposal</title>
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="../../assets/site-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../css/site.css?v=21bcc01">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="../../css/site.css?v=7d20d52">
+  <script defer src="app.js?v=0c69ab0"></script>
   <script defer src="../../assets/notes-analytics.js"></script>
   <script defer data-goatcounter="https://davidlamas.goatcounter.com/count"
           src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="notes-page notes-canvas research-proposal">
   <a class="notes-skip" id="skip-to-content" href="#main">Skip to content</a>
-  <header class="notes-header">
+  <header class="notes-header notes-view-header">
     <a class="notes-wordmark" href="#structure">Research Proposal<small>Some guidelines</small></a>
     <nav class="notes-view-switch" aria-label="Choose a view">
       <a class="notes-tab" href="#structure" aria-current="page">Structure</a>
       <a class="notes-tab" href="#explore">Explore</a>
     </nav>
-    <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog" hidden>Sources</button>
+    <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog" aria-controls="sources-dialog" hidden>Sources</button>
   </header>
   <main class="notes-container" id="main" tabindex="-1">
     <section id="structure" aria-labelledby="structure-title">
@@ -110,7 +110,7 @@
               <p>Give the pilot its own feasibility question. Before running it, decide what would justify proceeding or revising the procedure. Recruitment, completion and whether the instruments capture usable data can all be tested. The approach below adapts feasibility checks from pilot-study guidance in health research (<a href="https://doi.org/10.1097/MLR.0000000000001664">Teresi et al., 2022</a>).</p>
               <div class="gantt-scroll" role="region" aria-label="Work plan Gantt chart" tabindex="0">
                 <table class="gantt">
-                  <caption>Example · 12-month study. Shaded cells show planned activity.</caption>
+                  <caption>Example: 12-month study. Shaded cells show planned activity.</caption>
                   <thead>
                     <tr><th scope="col">Activity</th><th scope="col"><abbr title="Months 1 to 2">1–2</abbr></th><th scope="col"><abbr title="Months 3 to 4">3–4</abbr></th><th scope="col"><abbr title="Months 5 to 6">5–6</abbr></th><th scope="col"><abbr title="Months 7 to 8">7–8</abbr></th><th scope="col"><abbr title="Months 9 to 10">9–10</abbr></th><th scope="col"><abbr title="Months 11 to 12">11–12</abbr></th></tr>
                   </thead>
@@ -148,7 +148,7 @@
               <h3 id="guide-references-title" tabindex="-1">Connecting claims to sources</h3>
               <p>Keep a record of what each source supports. A concept matrix helps you see where studies address the same question and where their populations, measures or settings differ. As you draft, record the finding you intend to cite, the page or table where it appears, and any limits you need to preserve when paraphrasing it (<a href="https://doi.org/10.2307/4132319">Webster &amp; Watson, 2002</a>).</p>
               <p>Place the citation beside the claim it supports. A study that tracked whether users noticed a warning supports a claim about noticeability. A claim about successful correction needs a study that measured recovery. A methods citation explains the rationale for your design. The results you plan to collect will support claims about how the design performs.</p>
-              <h4>APA 7 example · One article in the text and reference list</h4>
+              <h4>APA 7 example: One article in the text and reference list</h4>
               <p><strong>Narrative paraphrase.</strong> Ellis and Levy (2008) explain how a clearly defined problem guides decisions about the research goal, questions and methods.</p>
               <p><strong>Parenthetical paraphrase.</strong> The research problem should guide the choice of questions and methods (Ellis &amp; Levy, 2008).</p>
               <p><strong>Short direct quotation.</strong> Ellis and Levy (2008) describe a well-articulated, research-worthy problem statement as “the centerpiece for any viable research” (p. 17).</p>
@@ -178,11 +178,8 @@
     </section>
     <noscript><p>Enable JavaScript to use Explore and search the Sources.</p></noscript>
   </main>
-  <dialog class="notes-dialog sources-dialog" id="sources-dialog" aria-labelledby="sources-title">
-    <header class="sources-heading">
-      <h2 id="sources-title">Sources</h2>
-      <form method="dialog"><button class="notes-button" type="submit" autofocus>Close</button></form>
-    </header>
+  <dialog class="notes-dialog sources-dialog" id="sources-dialog" aria-label="Sources">
+    <form class="notes-dialog-close" method="dialog"><button class="notes-button" type="submit" autofocus>Close</button></form>
     <div class="sources-content">
       <p>Find readings on framing a problem, choosing methods and establishing a contribution.</p>
       <label for="reading-search">Search readings</label>

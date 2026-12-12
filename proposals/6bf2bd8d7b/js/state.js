@@ -93,19 +93,19 @@
   A.renderPanel = function (p) {
     const n = N[A.state.sel], esc = A.esc;
     if (!n) {
-      p.innerHTML = `<p class="notes-label">Details</p><h2>Select anything</h2><p class="hint">Pick a work package, task, reviewer comment or document. What it connects to is highlighted and listed here.</p><p class="hint"><span class="dot">3</span> A number in a brown-orange square shows how many reviewer weaknesses from 2026 are tied to the item.</p>`;
+      p.innerHTML = `<h2>Select an item</h2><p class="hint">Pick a work package, task, reviewer comment or document. What it connects to is highlighted and listed here.</p><p class="hint"><span class="dot">3</span> A number in a brown-orange square shows how many reviewer weaknesses from 2026 are tied to the item.</p>`;
       return;
     }
     const f = (l, v) => v ? `<div class="f"><b>${l}</b>${esc(v)}</div>` : "";
-    let h = `<p class="notes-label">${TS[n.type] || n.type}</p><div>${A.dtag(n)}${n.type === "esr" ? `<span class="tag ${n.kind === "Weakness" ? "high" : "keep"}">${n.kind}</span>` : ""}${A.ptag(n)}</div><h2>${n.id} · ${esc(n.title)}</h2>`;
+    let h = `<h2>${n.id}: ${esc(n.title)}</h2><p class="sub">${TS[n.type] || n.type}</p><div>${A.dtag(n)}${n.type === "esr" ? `<span class="tag ${n.kind === "Weakness" ? "high" : "keep"}">${n.kind}</span>` : ""}${A.ptag(n)}</div>`;
     if (n.type === "esr") {
       h += f("Evaluator observation", n.observation) + f("What the 2026 proposal said", n.proposal_ref) + f("Diagnosis", n.diagnosis) + f("Evidence now available", n.baseline);
-      h += `<div class="f"><b>Required 2027 response</b><div class="resp">${esc(n.response)}</div></div>` + f("Owner and validation needed", n.owner) + f("Proof or indicator", n.indicator) + f("Root causes", (n.root_causes || []).map(r => r + " " + M.meta.rc[r]).join(" · "));
+      h += `<div class="f"><b>Required 2027 response</b><div class="resp">${esc(n.response)}</div></div>` + f("Owner and validation needed", n.owner) + f("Proof or indicator", n.indicator) + f("Root causes", (n.root_causes || []).map(r => r + " " + M.meta.rc[r]).join(", "));
     } else {
       h += f("Detail", n.detail) + f("Why it is needed", n.use) + f("Location", n.location);
-      if (n.type === "wp") h += f("Proposed 2027 summary", n.blurb) + f("Lead", `2026: ${n.lead2026} · 2027 proposed: ${n.lead2027}`) + f("Duration", n.duration);
+      if (n.type === "wp") h += f("Proposed 2027 summary", n.blurb) + f("Lead", `2026: ${n.lead2026}, 2027 proposed: ${n.lead2027}`) + f("Duration", n.duration);
       if (n.type === "partner") h += f("2026 role", n.role2026) + f("2027 role", n.role2027);
-      if (n.type === "deliverable" || n.type === "milestone") h += f("Due", `Month ${n.month} · lead ${n.lead}`);
+      if (n.type === "deliverable" || n.type === "milestone") h += f("Due", `Month ${n.month}, lead ${n.lead}`);
       if (n.type === "evidence") h += f("From", n.owner) + f("Held in baseline folder", n.held) + f("Priority", n.priority);
       if (n.type === "partb") h += f("Drafting", n.draft);
       h += f("Note", n.note);

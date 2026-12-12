@@ -8,35 +8,35 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:,">
   <title>MOZBEATS 2027: proposal canvas</title>
-  <link rel="stylesheet" href="../../css/site.css?v=21bcc01">
+  <link rel="stylesheet" href="../../css/site.css?v=7d20d52">
   <script defer src="../../assets/notes-analytics.js"></script>
   <script defer data-goatcounter="https://davidlamas.goatcounter.com/count"
           src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="notes-page notes-canvas mozbeats">
   <a class="notes-skip" href="#main">Skip to content</a>
-  <header class="notes-header">
+  <header class="notes-header notes-view-header">
     <a class="notes-wordmark" href="#main">MOZBEATS <small>2027 proposal canvas</small></a>
     <nav class="notes-view-switch" aria-label="Choose a view">
       <button class="notes-tab mode-button" type="button" data-mode="overview" aria-pressed="true">Overview</button>
       <button class="notes-tab mode-button" type="button" data-mode="explore" aria-pressed="false">Explore</button>
     </nav>
-    <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog">Sources</button>
+    <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog" aria-controls="sources-dialog">Sources</button>
   </header>
 
   <main id="main" tabindex="-1">
     <section id="overview" class="notes-container" aria-label="Project overview">
       <div class="notes-feature">
         <div class="overview-heading">
-          <p class="notes-label">Erasmus+ CBHE · 2027 resubmission</p>
           <h1 class="notes-display-title">MOZBEATS</h1>
+          <p class="sub">Erasmus+ CBHE, 2027 resubmission</p>
           <p class="lede">Five work packages from the 2026 proposal, with reviewer feedback and decisions for the resubmission.</p>
         </div>
         <div class="notes-scroll" id="ov-schedule"></div>
       </div>
       <div class="overview-controls">
         <div class="layer-bar" id="ov-layers"></div>
-        <div class="overview-share"><button class="notes-button" type="button" data-share="overview">Copy this view</button><span class="sr-only" role="status" id="share-status-ov"></span></div>
+
       </div>
       <section id="ov-map" aria-label="Work packages and layers"></section>
       <aside class="detail-panel overview-detail" id="panel-overview" tabindex="-1" hidden aria-label="Selected item details"></aside>
@@ -46,10 +46,10 @@
     <section id="explore" class="notes-container" hidden aria-label="Explore the proposal">
       <div class="explore-intro">
         <div>
-          <p class="notes-label" id="version-line">Working draft</p>
-          <h1 class="notes-title" id="explore-title">What reviewers said, what we decided, and what we still have to secure.</h1>
+          <h1 class="notes-title" id="explore-title">What reviewers said, what we decided, and what we still have to secure</h1>
+          <p class="sub" id="version-line"></p>
         </div>
-        <div class="explore-actions"><button class="notes-button" type="button" data-share="explore">Copy this view</button><span class="sr-only" role="status" id="share-status-ex"></span></div>
+
       </div>
       <div class="toolbar">
         <div class="chips lens-tabs" id="lens-tabs" role="group" aria-label="Lens"></div>
@@ -62,10 +62,9 @@
     </section>
   </main>
 
-  <dialog class="notes-dialog" id="sources-dialog" aria-labelledby="sources-title">
+  <dialog class="notes-dialog" id="sources-dialog" aria-label="Sources">
+    <form class="notes-dialog-close" method="dialog"><button class="notes-button" type="submit" autofocus>Close</button></form>
     <div class="dialog-body">
-      <p class="notes-label">Sources</p>
-      <h2 id="sources-title">Where each item comes from</h2>
       <p>Every item shows its origin in the detail panel. There are four kinds.</p>
       <ul>
         <li><b>Sealed 2026 proposal.</b> Work packages, tasks, deliverables, milestones, objectives, Part B sections and the 2026 budget, read from the submitted proposal (SEP-211281191) and its workbooks.</li>
@@ -82,7 +81,6 @@
         <li>The 2026 proposal has inconsistencies we have kept as they are: work-package tables add to 159 person-months against 156 elsewhere, and milestone numbering skips MS3 and repeats MS6 and MS12.</li>
       </ul>
       <p class="sub" id="sources-version"></p>
-      <button class="notes-button" type="button" id="sources-close">Close</button>
     </div>
   </dialog>
 
@@ -93,9 +91,9 @@
   <script src="data/evidence.js"></script>
   <script src="data/partb.js"></script>
   <script src="data/links.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/overview.js"></script>
-  <script src="js/explore.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/state.js?v=df11442"></script>
+  <script src="js/overview.js?v=7481788"></script>
+  <script src="js/explore.js?v=bc8c7a6"></script>
+  <script src="js/app.js?v=e320b23"></script>
 </body>
 </html>

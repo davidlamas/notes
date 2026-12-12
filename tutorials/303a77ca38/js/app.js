@@ -23,14 +23,13 @@
     const d = e.target.closest("[data-done]");
     if (d) { App.mem.done[d.dataset.done] = d.checked; App.checkCount(S.sel); }
   });
-  const dlg = $("about-dialog");
-  $("about-open").addEventListener("click", () => dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", ""));
-  $("about-close").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  const dlg = $("about-dialog"), opener = $("about-open");
+  opener.addEventListener("click", () => dlg.showModal());
+  dlg.addEventListener("close", () => opener.focus({preventScroll: true}));
 
   App.restore();
   const m = App.T.meta;
-  $("short-title").textContent = m.short;
+  $("short-title").textContent = m.short.replaceAll(" · ", ", ");
   $("about-version").textContent = `Version ${m.version}, ${m.date}.`;
   render();
 })();

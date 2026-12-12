@@ -305,12 +305,12 @@
   gap: 1rem;
   margin-bottom: 1.15rem;
 }
-:where(.mozbeats) .explore-actions { flex-shrink: 0; }
 :where(.mozbeats) .dialog-body li { margin-bottom: .4rem; }
 :where(.mozbeats) .dialog-body .notes-button, :where(.mozbeats) .detail-panel > .notes-button {
   margin-top: .85rem;
 }
 :where(.mozbeats) .detail-panel { padding-inline-end: .25rem; }
+:where(.mozbeats) .notes-scroll { position: relative; }
 
 /* Selection, linked items and evidence */
 :where(.mozbeats) .nd { text-align: left; }
@@ -341,9 +341,8 @@
   border-color: #aebfd8;
 }
 :where(.mozbeats) .tag.crit {
-  background: var(--ink);
-  color: #fff;
-  border-color: var(--ink);
+  background: var(--rose);
+  color: var(--ink);
 }
 :where(.mozbeats) .tag.high {
   background: var(--peach);
@@ -500,7 +499,6 @@
   min-width: 0;
   gap: .15rem;
 }
-:where(.mozbeats) .overview-share { flex-shrink: 0; }
 :where(.mozbeats) .layer-set {
   min-inline-size: 0;
   border: 0;
@@ -933,23 +931,23 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--ink);
-  color: var(--panel);
+  background: var(--sage);
+  color: var(--ink);
   padding: .5rem .85rem;
   margin: 0 0 .85rem;
   font-size: .82rem;
 }
 :where(.mozbeats) .trace b { margin-right: 6px; }
 :where(.mozbeats) .trace button {
-  border: 0;
+  border: 1px solid var(--control-line);
   padding: 2px 10px;
   margin: 2px 3px 2px 0;
-  background: #46504d;
-  color: #fff;
+  background: var(--panel);
+  color: var(--ink);
   font-size: .72rem;
 }
-:where(.mozbeats) .trace button.w { background: var(--focus); }
-:where(.mozbeats) .trace button.s { background: var(--slate); }
+:where(.mozbeats) .trace button.w { background: var(--peach); }
+:where(.mozbeats) .trace button.s { background: var(--blue); }
 :where(.mozbeats) .trace button.x { background: var(--paper); color: var(--ink); }
 :where(.mozbeats) .plan-stage .trace { position: static; }
 
@@ -1026,7 +1024,6 @@
 :where(.daraja) :is(.detail, .card) h3 { margin: .85rem 0 .4rem; }
 :where(.daraja) .detail p { margin: .65rem 0; }
 :where(.daraja) .stage { padding-top: .2rem; border-top: 0; }
-:where(.daraja) .daraja-footer { padding-block-start: 1rem; color: var(--muted); font-size: .875rem; }
 
 :where(.daraja) :is(.grid, .stack, .rule-grid, .budget-totals, .timeline) {
   display: grid;
@@ -1175,14 +1172,17 @@
 /* Notes landing pages */
 .notes-page .collection-header { position: relative; }
 :where(.notes-collection, .notes-analytics) .collection-brand { display: flex; }
-.notes-page .collection-header .notes-view-switch {
+.notes-page :is(.collection-header, .notes-view-header) .notes-view-switch {
   justify-self: center;
   justify-content: center;
 }
 @media (max-width: 43.99rem) {
-  .notes-page .collection-header .notes-view-switch { grid-column: 1 / -1; }
-  .notes-page .collection-header .notes-header-action { grid-area: 1 / 2; }
+  .notes-page :is(.collection-header, .notes-view-header) .notes-view-switch { grid-column: 1 / -1; }
+  .notes-page :is(.collection-header, .notes-view-header) .notes-header-action { grid-area: 1 / 2; }
+  .notes-page .notes-view-header { column-gap: .75rem; }
+  .notes-page .notes-view-header > .notes-wordmark { grid-area: 1 / 1; min-width: 0; }
 }
+.notes-page :is(.lens-tabs, [aria-label="Explore views"]) .notes-tab[aria-pressed="true"] { border-bottom-color: var(--accent); }
 .notes-collection :is(#top, #inquiries, #reuse) { scroll-margin-block-start: 1rem; }
 
 .notes-page.notes-collection { --boundary: #858d88; }
@@ -4629,7 +4629,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   margin: 2px 0;
 }
 :where(.evaluation-tutorial) .station .m { font-size: .76rem; color: #3d4743; }
-:where(.evaluation-tutorial) .station[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+:where(.evaluation-tutorial) .station[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
 :where(.evaluation-tutorial) .detail-panel {
   position: sticky;
   top: 96px;
@@ -4662,21 +4662,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   color: var(--muted);
   font-size: .86rem;
 }
-:where(.evaluation-tutorial) dialog {
-  border: 1px solid var(--line);
-  padding: 0;
-  max-width: 640px;
-  width: calc(100% - 32px);
-  background: var(--panel);
-  color: var(--ink);
-}
-:where(.evaluation-tutorial) dialog::backdrop { background: rgba(32,38,36,.4); }
-:where(.evaluation-tutorial) .dialog-body {
-  padding: 28px;
-  max-height: 80vh;
-  overflow: auto;
-}
-:where(.evaluation-tutorial) .dialog-body li { margin-bottom: 6px; }
 @media(max-width:1000px) {
   :where(.evaluation-tutorial) .layout { grid-template-columns: 1fr; }
   :where(.evaluation-tutorial) .detail-panel { position: static; max-height: none; }
@@ -4813,9 +4798,9 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   padding: 8px 14px;
 }
 :where(.evaluation-tutorial) .choice[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  background: var(--sage);
+  color: var(--ink);
+  border-color: var(--accent);
 }
 :where(.evaluation-tutorial) .fb {
   margin: 8px 0 0;
@@ -4882,14 +4867,21 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 :is(.thesis-planning, .research-proposal) .scope-figure { background: var(--peach); }
 :is(.thesis-planning, .research-proposal) .framework figure h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
 :is(.thesis-planning, .research-proposal) .framework figure .fine { margin: 0 0 .75rem; }
-:is(.thesis-planning, .research-proposal) .cycle-track { position: relative; aspect-ratio: 560 / 400; min-height: 340px; }
+:is(.thesis-planning, .research-proposal) .cycle-track {
+  position: relative;
+  width: 100%;
+  max-width: 37rem;
+  margin-inline: auto;
+  aspect-ratio: 560 / 400;
+  min-height: 340px;
+}
 :is(.thesis-planning, .research-proposal) .cycle-track > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 :is(.thesis-planning, .research-proposal) .cycle-track .diagram-node {
   position: absolute; transform: translate(-50%, -50%); justify-content: center;
   width: max-content; max-width: 29%; min-height: 2.5rem; padding: .34rem .45rem; text-align: center; line-height: 1.2;
 }
 :is(.thesis-planning, .research-proposal) .diagram-node { scroll-margin-block-start: calc(var(--header-height) + .75rem); }
-:is(.thesis-planning, .research-proposal) .diagram-node[aria-expanded="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+:is(.thesis-planning, .research-proposal) .diagram-node[aria-expanded="true"] { background: var(--sage); color: var(--ink); border-color: var(--accent); }
 :is(.thesis-planning, .research-proposal) .foundation-node { display: flex; justify-content: center; margin-top: .45rem; background: var(--sage); }
 :is(.thesis-planning, .research-proposal) .scope-steps {
   display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: .75rem;
@@ -4929,16 +4921,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 :is(.thesis-planning, .research-proposal) :is(.literature-review-types, .concept-examples) { max-width: 80ch; padding-inline-start: 1.5rem; }
 :is(.thesis-planning, .research-proposal) :is(.literature-review-types, .concept-examples) li + li { margin-block-start: 1.2rem; }
 :is(.thesis-planning, .research-proposal) :is(.literature-review-types, .concept-examples) h4 { font-size: 1rem; margin: 0; }
-:is(.thesis-planning, .research-proposal) .sources-dialog {
-  padding: 0; overscroll-behavior: contain;
-}
-:is(.thesis-planning, .research-proposal) .sources-heading {
-  position: sticky; inset-block-start: 0; z-index: 1;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1rem clamp(1rem, 3vw, 1.75rem); border-bottom: 1px solid var(--line); background: var(--panel);
-}
-:is(.thesis-planning, .research-proposal) .sources-heading h2 { margin: 0; }
-:is(.thesis-planning, .research-proposal) .sources-content { padding: .5rem clamp(1rem, 3vw, 1.75rem) 1.5rem; }
+:is(.thesis-planning, .research-proposal) .sources-dialog { overscroll-behavior: contain; }
 :is(.thesis-planning, .research-proposal) .sources-content label { font-weight: 650; }
 :is(.thesis-planning, .research-proposal) .reading-search { max-width: 34rem; margin: .3rem 0 .65rem; display: block; }
 :is(.thesis-planning, .research-proposal) .reference-list { max-width: 82ch; list-style: none; padding: 0; }
@@ -4982,7 +4965,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   scroll-margin-block-start: calc(var(--header-height) + .75rem);
 }
 .thesis-planning .timeline-card:has(.timeline-week-link:hover) { border-color: var(--ink); }
-.thesis-planning .timeline-card:has([aria-current="true"]) { border-color: var(--ink); box-shadow: inset 3px 0 var(--ink); }
+.thesis-planning .timeline-card:has([aria-current="true"]) { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
 .thesis-planning .timeline-card.independent-week { background: var(--lilac); }
 .thesis-planning .timeline-task { margin: 0; padding: 0 .75rem .65rem; max-width: 66ch; font-size: .95rem; }
 .thesis-planning #timeline-preview { position: sticky; top: calc(var(--header-height) + 1rem); align-self: start; min-width: 0; }
@@ -5013,11 +4996,10 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .thesis-planning .checks legend { font-weight: 740; padding: 0; margin-bottom: .35rem; }
 .thesis-planning .checks label { display: flex; align-items: flex-start; gap: .65rem; padding: .4rem 0; }
 .thesis-planning .checks input { inline-size: 1.05rem; block-size: 1.05rem; margin-top: .25rem; flex-shrink: 0; accent-color: var(--accent); }
-.thesis-planning .activity-nav a { display: block; margin-block: .45rem; }
-.thesis-planning .activity-nav a[aria-current="page"] { font-weight: 750; color: var(--ink); }
+.thesis-planning .activity-nav a { display: block; margin-block: .45rem; padding-inline-start: .55rem; border-inline-start: 3px solid transparent; }
+.thesis-planning .activity-nav a[aria-current="page"] { border-color: var(--accent); font-weight: 750; color: var(--ink); }
 @media (max-width: 52rem) {
-  .thesis-planning .framework-grid { grid-template-columns: 1fr; }
-  .thesis-planning .cycle-track { max-width: 36rem; margin-inline: auto; }
+  .thesis-planning .framework-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 46rem) {
   .thesis-planning .timeline-layout { display: block; }
@@ -5085,7 +5067,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .research-proposal .gantt caption { text-align: left; padding-block-end: .4rem; }
 .research-proposal .gantt th { font-weight: 650; padding: .35rem .15rem; }
 .research-proposal .gantt td { background: rgb(255 255 255 / .85); }
-.research-proposal .gantt td.planned { background: var(--accent); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.research-proposal .gantt td.planned { background: var(--sage); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 @media (min-width: 56rem) {
   .research-proposal .proposal-layout.enhanced { grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr); }
   .research-proposal .guide-dock { position: sticky; top: calc(var(--header-height) + 1.15rem); }
@@ -5093,16 +5075,14 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 .research-proposal .framework figure { display: flex; flex-direction: column; }
 .research-proposal .framework figure figcaption { margin-top: auto; padding-top: .9rem; }
-.research-proposal .cycle-track { width: 100%; max-width: 37rem; margin-inline: auto; }
 .research-proposal .concept-detail h3 { margin: .95rem 0 .35rem; }
 .research-proposal .concept-detail > ul { margin-block: .25rem .75rem; }
 @media (max-width: 55rem) {
   .research-proposal .framework-grid { grid-template-columns: minmax(0, 1fr); }
-  .research-proposal .cycle-track { max-width: 36rem; }
 }
 @media (max-width: 30rem) {
-  .research-proposal .cycle-track { min-height: 295px; }
-  .research-proposal .cycle-track .diagram-node { padding-inline: .2rem; font-size: .875rem; overflow-wrap: anywhere; max-width: 31%; }
+  :is(.thesis-planning, .research-proposal) .cycle-track { min-height: 295px; }
+  :is(.thesis-planning, .research-proposal) .cycle-track .diagram-node { padding-inline: .2rem; font-size: .875rem; overflow-wrap: anywhere; max-width: 31%; }
 }
 @media print {
   .research-proposal .outline > li, .research-proposal .review { break-inside: avoid; }

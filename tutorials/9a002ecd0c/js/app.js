@@ -71,10 +71,10 @@ function markNavigation(view) {
     else link.removeAttribute("aria-current");
   });
 }
-function header(title, eyebrow, lead, isHome = false, actions = "") {
+function header(title, lead, isHome = false, actions = "", detail = "") {
   return '<header class="hero">' +
-    (eyebrow ? '<p class="notes-label">' + eyebrow + "</p>" : "") +
     '<h1 class="' + (isHome ? "notes-display-title" : "notes-title") + '">' + title + "</h1>" +
+    (detail ? '<p class="fine">' + detail + "</p>" : "") +
     (lead ? '<p class="lead">' + lead + "</p>" : "") + actions + "</header>";
 }
 function timelineCard({id, week, title, timing, stage}) {
@@ -84,14 +84,14 @@ function timelineCard({id, week, title, timing, stage}) {
     <div class="timeline-card${stage ? "" : " independent-week"}">
       <a class="timeline-week-link" href="${routeUrl("timeline", id)}" data-timeline-week="${id}" aria-controls="week-detail">
         <span class="sr-only">${week}. </span><strong>${title}</strong>
-        <span class="fine">${timing}${done ? " · Checklist complete" : ""}</span>
+        <span class="fine">${timing}${done ? ", Checklist complete" : ""}</span>
       </a>
       ${stage ? "" : `<p class="timeline-task">${independentWork[week][1]}</p>`}
     </div></li>`;
 }
 function overview() {
   const phases = semesterPhases.map(({title, first, last}) => `<section class="timeline-phase" aria-labelledby="phase-${first}">
-    <p class="notes-label">Weeks ${first}–${last}</p><h2 id="phase-${first}">${title}</h2>
+    <h2 id="phase-${first}">${title}</h2><p class="fine">Weeks ${first}–${last}</p>
     <ol class="timeline-weeks" role="list" start="${first}">${timelineWeeks.slice(first - 1, last).map(timelineCard).join("")}</ol>
   </section>`).join("");
   return `<section class="schedule" aria-labelledby="route-title"><h1 class="notes-title" id="route-title">Semester timeline</h1>
@@ -111,15 +111,15 @@ function updateTimelineDetails(selection, showPreview = false) {
     else link.removeAttribute("aria-current");
   });
   if (stage) {
-    detail.innerHTML = `<p class="notes-label">${week} · ${timing}</p><h2 id="week-detail-title">${title}</h2>
+    detail.innerHTML = `<h2 id="week-detail-title">${title}</h2><p class="fine">${week}, ${timing}</p>
       <p>${stage.lead}</p><p>${navigateLink("activity", "Open the full session", stage.id, "notes-button")}</p>
       <div class="timeline-session-plan">${sessionPlan(stage, "h3")}</div>
       <h3>What you should have</h3><p>${stage.output}</p>
       <h3>Read for this stage</h3>${readingLinks(stage.reading)}`;
   } else {
     const next = timelineWeeks.slice(timelineWeeks.indexOf(selected) + 1).find(entry => entry.stage);
-    detail.innerHTML = `<p class="notes-label">After ${week}</p><h2 id="week-detail-title">Next session</h2>
-      <p>${navigateLink("activity", next.week + " · " + next.title, next.stage.id)}</p>`;
+    detail.innerHTML = `<h2 id="week-detail-title">Next session after ${week}</h2>
+      <p>${navigateLink("activity", next.week + ", " + next.title, next.stage.id)}</p>`;
   }
   detail.scrollTop = 0;
   if (showPreview && compactTimeline.matches) {
@@ -144,7 +144,7 @@ function readingLink(reading) {
   return '<a href="' + reading[6] + '">' + reading[2] + '</a>';
 }
 function inlineReadings(ids) {
-  return readings.filter(reading => ids.includes(reading[0])).map(readingLink).join(' · ');
+  return readings.filter(reading => ids.includes(reading[0])).map(readingLink).join(', ');
 }
 function diagramNode(diagram, node) {
   const [id, label, x, y] = node;
@@ -244,7 +244,7 @@ function updateConcept(value, moveToDetail = false) {
   }
 }
 function explore() {
-  return header("Explore the research framework", "", "Select a concept to open its guide for the Individual Research Plan.") +
+  return header("Explore the research framework", "Select a concept to open its guide for the Individual Research Plan.") +
     '<section class="framework" aria-label="Problem-based research diagrams"><div class="framework-grid">' +
     diagramFigure("scope") + diagramFigure("cycle") +
     '</div><section id="concept-detail" class="concept-detail" aria-labelledby="concept-title" hidden></section></section>';
@@ -266,11 +266,11 @@ function activity(stage) {
     (stage.diagram ? '<p>' + navigateLink("explore", stage.diagram === "cycle" ? "Explore the problem-based research cycle" :
       "Explore the path from topic to research question", stage.diagram === "cycle" ? "cycle-methods" : "scope-problem") + "</p>" : "") +
     '<section class="support-section"><h2>Read for this stage</h2>' + readingLinks(stage.reading) + "</section>";
-  return header(stage.name, stage.week + " · " + stage.hours, stage.lead) +
+  return header(stage.name, stage.lead, false, "", stage.week + ", " + stage.hours) +
     '<div class="notes-split"><div>' + content + '</div><aside class="notes-sidebar"><h2>Activities</h2>' +
     '<nav aria-label="Course activities" class="activity-nav">' + stages.map(item =>
       '<a href="' + routeUrl("activity", item.id) + '"' + (item.id === stage.id ? ' aria-current="page"' : '') + ">" +
-      item.week + " · " + item.name + "</a>"
+      item.week + ", " + item.name + "</a>"
     ).join("") + '</nav><p>' + navigateLink("timeline", "Full timeline", timelineWeeks.find(entry => entry.stage === stage).id) + "</p></aside></div>";
 }
 function peerWorkspace() {
@@ -332,7 +332,7 @@ function goal() {
     ["Review and revise", "Share your complete IRP with three peers. One presents it as if it were their own, and two assess it independently against shared criteria. Use their feedback to revise the plan."],
     ["Present and defend", "Present the revised IRP at the final seminar. Explain your scientific and methodological choices and discuss the plan’s limitations with the Scientific Committee."]
   ];
-  return header("Thesis planning", "", "Develop your Individual Research Plan (IRP) from the first pitch to the Scientific Committee seminar.", true,
+  return header("Thesis planning", "Develop your Individual Research Plan (IRP) from the first pitch to the Scientific Committee seminar.", true,
     '<div class="actions">' + navigateLink("goal", "IRP structure", "irp") + navigateLink("goal", "Assessment", "assessment") + "</div>") +
     '<div class="goal-content"><section class="goal-section" aria-labelledby="goal-process-title">' +
     '<h2 id="goal-process-title">How the course works</h2><ol class="goal-process">' +
@@ -425,7 +425,9 @@ function downloadRole() {
     (notes[index]?.trim() || "> " + hint) + "\n").join("\n");
   download(activeRole + "-peer-review.md", "# " + role.title + "\n\n" + content);
 }
-document.querySelector("#sources-open").addEventListener("click", () => sourcesDialog.showModal());
+const sourcesButton = document.querySelector("#sources-open");
+sourcesButton.addEventListener("click", () => sourcesDialog.showModal());
+sourcesDialog.addEventListener("close", () => sourcesButton.focus({preventScroll: true}));
 readingSearch.addEventListener("input", updateBibliography);
 sourcesDialog.querySelectorAll("[data-filter]").forEach(button => {
   button.addEventListener("click", () => {

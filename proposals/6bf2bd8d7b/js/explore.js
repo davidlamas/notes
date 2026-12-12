@@ -13,7 +13,7 @@
       h += `<div><div class="colh"><span>${c}</span><span>${s}/${m}</span></div><div class="bar" role="img" aria-label="${s} of ${m} points"><i style="width:${s / m * 100}%"></i></div>`;
       for (const n of its) {
         const resp = nb(n.id).filter(x => ["task", "decision", "evidence"].includes(x.type)).length;
-        h += `<button type="button" class="nd card ${n.kind === "Weakness" ? "weak" : "strong"}" data-id="${n.id}"><span class="id">${n.id} · ${n.kind}${n.kind === "Weakness" ? " · " + esc(n.priority) : ""}</span><span class="ti">${esc(n.title)}</span><span class="id">${resp} linked responses and documents</span></button>`;
+        h += `<button type="button" class="nd card ${n.kind === "Weakness" ? "weak" : "strong"}" data-id="${n.id}"><span class="id">${n.id}, ${n.kind}${n.kind === "Weakness" ? ", " + esc(n.priority) : ""}</span><span class="ti">${esc(n.title)}</span><span class="id">${resp} linked responses and documents</span></button>`;
       }
       h += `</div>`;
     }
@@ -24,16 +24,16 @@
   }
 
   function lensPlan() {
-    let h = `<section aria-labelledby="plan-schedule"><h2 class="overview-band" id="plan-schedule">2026 schedule · 36 months</h2>${A.timeline()}<p class="hint plan-caption">The bars show work-package durations. Select a marker for its due month and details. Task dates appear in the original proposal graphic.</p></section>`;
-    h += `<div class="sech">Specific objectives (2026)</div><div class="strip">` + byType("objective").map(n => `<button type="button" class="nd so" data-id="${n.id}">${n.id} · ${esc(n.title)}</button>`).join("") + `</div>`;
-    h += `<div class="sech">Decisions taken for 2027</div><div class="strip">` + byType("decision").map(n => `<button type="button" class="nd" data-id="${n.id}">${n.id} · ${esc(n.title)}${dot(n.id)}</button>`).join("") + `</div>`;
+    let h = `<section aria-labelledby="plan-schedule"><h2 class="overview-band" id="plan-schedule">2026 schedule, 36 months</h2>${A.timeline()}<p class="hint plan-caption">The bars show work-package durations. Select a marker for its due month and details. Task dates appear in the original proposal graphic.</p></section>`;
+    h += `<div class="sech">Specific objectives (2026)</div><div class="strip">` + byType("objective").map(n => `<button type="button" class="nd so" data-id="${n.id}">${n.id}, ${esc(n.title)}</button>`).join("") + `</div>`;
+    h += `<div class="sech">Decisions taken for 2027</div><div class="strip">` + byType("decision").map(n => `<button type="button" class="nd" data-id="${n.id}">${n.id}, ${esc(n.title)}${dot(n.id)}</button>`).join("") + `</div>`;
     h += `<section aria-label="Work packages and outputs" class="plan-work">`;
     for (const w of byType("wp")) {
       const tasks = A.nodes.filter(n => n.type === "task" && n.wp === w.id).sort((a, b) => (a.disposition === "new") - (b.disposition === "new") || A.num(a, b));
       const ds = A.nodes.filter(n => n.type === "deliverable" && n.wp === w.id).sort((a, b) => a.month - b.month);
       const ms = A.nodes.filter(n => n.type === "milestone" && n.wp === w.id).sort((a, b) => a.month - b.month);
       const it = n => `<button type="button" class="nd item${n.disposition === "new" ? " new" : ""}${wc[n.id] ? " hw" : ""}" data-id="${n.id}"><b>${n.id.startsWith("NT") ? "New" : n.id}</b> ${esc(n.title)}${n.month ? ` <span class="m">month ${n.month}${n.lead ? ", " + n.lead : ""}</span>` : ""}${n.disposition === "new" ? " " + dtag(n) : ""}</button>`;
-      h += `<article class="plan-package wp-${w.id}"><h2><button type="button" class="nd card wp-card" data-id="${w.id}"><span class="id">${w.id} · lead ${w.lead2026} → ${w.lead2027} (proposed) ${dtag(w)}${dot(w.id)}</span><span class="ti">${esc(w.title)}</span></button></h2>` +
+      h += `<article class="plan-package wp-${w.id}"><h2><button type="button" class="nd card wp-card" data-id="${w.id}"><span class="id">${w.id}, lead ${w.lead2026} → ${w.lead2027} (proposed) ${dtag(w)}${dot(w.id)}</span><span class="ti">${esc(w.title)}</span></button></h2>` +
         `<div class="plan-records"><section><h3 class="sech">Tasks</h3>${tasks.map(it).join("")}</section><section><h3 class="sech">Deliverables</h3>${ds.map(it).join("")}</section><section><h3 class="sech">Milestones</h3>${ms.map(it).join("")}</section></div></article>`;
     }
     return h + `</section>`;
@@ -87,7 +87,7 @@
   const LV = { eval: lensEval, plan: lensPlan, partners: lensPartners, evid: lensEvid, partb: lensPartB, cost: lensCost };
   A.views.explore = function () {
     const S = A.state;
-    document.getElementById("explore-title").textContent = S.lens === "plan" ? "Work plan" : "What reviewers said, what we decided, and what we still have to secure.";
+    document.getElementById("explore-title").textContent = S.lens === "plan" ? "Work plan" : "What reviewers said, what we decided, and what we still have to secure";
     document.getElementById("lens-tabs").innerHTML = A.LENSES.map(([k, v]) => `<button type="button" class="notes-tab" data-lens="${k}" aria-pressed="${S.lens === k}">${v}</button>`).join("");
     const st = document.getElementById("stage"), y = st.scrollTop;
     st.classList.toggle("plan-stage", S.lens === "plan");

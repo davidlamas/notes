@@ -4,7 +4,7 @@ TUT.meta = {
   "version": "0.5.0",
   "date": "9 November 2026",
   "title": "Metro do Porto: formative evaluation sprints",
-  "short": "Loop11 · AccessMonitor · Metro do Porto",
+  "short": "Metro do Porto",
   "totalMinutes": 270,
   "academicHourMinutes": 45,
   "teams": 8,

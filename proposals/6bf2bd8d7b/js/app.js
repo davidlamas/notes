@@ -14,11 +14,11 @@
   }
 
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-mode],[data-lens],[data-preset],[data-rc],[data-go],[data-clear],[data-share],#overview [data-id],#stage [data-id]");
+    const t = e.target.closest("[data-mode],[data-lens],[data-preset],[data-rc],[data-go],[data-clear],#overview [data-id],#stage [data-id]");
     if (!t) return;
     const d = t.dataset;
     if (d.mode) { S.mode = d.mode; render(); window.scrollTo(0, 0); }
-    else if (d.lens) { S.lens = d.lens; render(); }
+    else if (d.lens) { S.lens = d.lens; render(); $("lens-tabs").querySelector('[aria-pressed="true"]')?.focus(); }
     else if (d.preset) { S.layers = A.PRESETS.find(p => p.k === d.preset).layers.slice(); render(); }
     else if (d.rc !== undefined) { S.rc = d.rc || null; render(); }
     else if (d.go) { A.select(d.go, false); focusOverviewDetails(); }
@@ -28,10 +28,6 @@
         const target = overviewTrigger?.isConnected ? overviewTrigger : $("ov-map").querySelector(".wp-head");
         target?.focus();
       }
-    }
-    else if (d.share) {
-      const msg = $(d.share === "overview" ? "share-status-ov" : "share-status-ex");
-      try { navigator.clipboard.writeText(location.href).then(() => msg.textContent = "Link copied", () => msg.textContent = "Copy the address from the browser bar"); } catch (err) { msg.textContent = "Copy the address from the browser bar"; }
     }
     else if (d.id) {
       if (S.mode === "overview") overviewTrigger = t;
@@ -59,15 +55,14 @@
   sb.addEventListener("keydown", e => { if (e.key === "Escape") { sr.hidden = true; } });
 
   /* sources dialog */
-  const dlg = $("sources-dialog");
-  $("sources-open").addEventListener("click", () => dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", ""));
-  $("sources-close").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  const dlg = $("sources-dialog"), opener = $("sources-open");
+  opener.addEventListener("click", () => dlg.showModal());
+  dlg.addEventListener("close", () => opener.focus({preventScroll: true}));
 
   /* start */
   A.restore();
   const m = A.M.meta;
-  $("version-line").textContent = `Working draft · version ${m.version} · ${m.date}`;
+  $("version-line").textContent = `Working draft, version ${m.version}, ${m.date}`;
   $("sources-version").textContent = `Version ${m.version}, ${m.date}.`;
   render();
 })();
