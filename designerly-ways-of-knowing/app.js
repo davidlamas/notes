@@ -162,8 +162,10 @@
   function renderFigure(step) {
     return step.figureViewRefs.map(id => {
       const f=M.figures.get(id), flow=['FV01','FV05','FV17C','FV21'].includes(id), paired=['FV03','FV04','FV06','FV13','FV18'].includes(id);
+      const kind = f.kind === 'illustration' ? 'Illustrative example' : f.kind === 'case-reconstruction' ? 'Case reconstruction' : 'Relations to examine';
+      const annotation = f.caption.startsWith(kind) ? '' : `<span class="record-meta">${kind}</span>`;
       const row = (cells,i) => `<div class="figure-row"${id === 'FV13' ? ` data-invitation-row="${i}"` : ''}><h4>${flow ? `<span class="figure-number" aria-hidden="true">${i+1}</span>` : ''}${esc(cells[0])}</h4><dl>${cells.slice(1).map((cell,j) => `<div><dt>${esc(f.columns[j+1])}</dt><dd>${esc(cell)}</dd></div>`).join('')}</dl></div>`;
-      return `<figure class="figure figure-${flow ? 'flow' : paired ? 'paired' : 'matrix'}" aria-labelledby="figure-${id}"><div class="figure-heading"><h3 id="figure-${id}">${esc(headingText(f.label))}</h3><span class="record-meta">${f.kind === 'illustration' ? 'Illustrative example' : f.kind === 'case-reconstruction' ? 'Case reconstruction' : 'Relations to examine'}</span></div>${id === 'FV13' ? '<div class="chips invitation-controls" aria-label="Foreground an illustrative invitation"><button type="button" data-invitation="0" aria-pressed="false">Invitation A</button><button type="button" data-invitation="1" aria-pressed="false">Invitation B</button></div>' : ''}<div class="figure-rows">${f.rows.map(row).join('')}</div><figcaption>${esc(f.caption)}</figcaption></figure>`;
+      return `<figure class="figure figure-${flow ? 'flow' : paired ? 'paired' : 'matrix'}" aria-labelledby="figure-${id}"><div class="figure-heading"><h3 id="figure-${id}">${esc(headingText(f.label))}</h3>${annotation}</div>${id === 'FV13' ? '<div class="chips invitation-controls" aria-label="Foreground an illustrative invitation"><button type="button" data-invitation="0" aria-pressed="false">Invitation A</button><button type="button" data-invitation="1" aria-pressed="false">Invitation B</button></div>' : ''}<div class="figure-rows">${f.rows.map(row).join('')}</div><figcaption>${esc(f.caption)}</figcaption></figure>`;
     }).join('');
   }
   function presentation() {
@@ -329,9 +331,10 @@
     document.body.classList.toggle('projection', mode === 'presentation' && params.get('display') === 'projection');
     $('#app').innerHTML=mode === 'presentation' ? presentation() : mode === 'explore' ? explore() : labs();
     $$('[data-mode]').forEach(a => { a.href=url({mode:a.dataset.mode,source:null}); a.setAttribute('aria-current',a.dataset.mode === mode ? 'page' : 'false'); });
-    document.title=`${$('#view-heading')?.textContent || modeNames[mode]}: Designerly Ways of Knowing`;
+    document.title=`Designerly Ways of Knowing: ${$('#view-heading')?.textContent || modeNames[mode]}`;
     $('#state-notice').hidden=!notices.length; $('#state-notice').textContent=notices.join(' ');
-    if (params.has('source')) showSources(); else if ($('#sources-dialog').open) $('#sources-dialog').close();
+    if (params.has('source')) showSources();
+    else if ($('#sources-dialog').open) { $('#sources-dialog').close(); sourceReturn=null; }
     requestAnimationFrame(() => { if (!params.has('source')) focusView(options); });
   }
   function navigate(href, options = {}) {
