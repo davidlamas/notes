@@ -20,7 +20,12 @@
       const group = timelineGroups.find((item) => item.id === stage.id);
       const first = group.sessions[0];
       const last = group.sessions.at(-1);
-      const label = first === last ? `Work session ${first.num}` : `Work sessions ${first.num}–${last.num}`;
+      let label = `Work session ${first.num}`;
+      if (group.sessions.length === 2) {
+        label = `Work sessions ${first.num} and ${last.num}`;
+      } else if (group.sessions.length > 2) {
+        label = `Work sessions ${first.num} to ${last.num}`;
+      }
       return `<h3>${escape(group.title)}</h3>
         ${stage.paragraphs.map((text) => `<p>${escape(text)}</p>`).join("")}
         <p class="sub"><a href="#timeline/${first.id}">${label} on the timeline</a></p>`;
