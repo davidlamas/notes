@@ -4,7 +4,7 @@ window.TUT = { meta: {
   "sessionMinutes": 135,
   "about": {
     "paragraphs": [
-      "A team project for Desenho de Sistemas Interativos (22524), Universidade Lusófona, Porto, 2026/27.",
+      "A team project in interaction design, with a work plan, tools and resources.",
       "Each lab lasts 135 minutes (three academic hours). The activity timings are suggestions.",
       "Teaching notes are visible in the session guides. Session and activity links preserve the view. Worksheets and timers reset on reload. Checklist marks stay in this browser when storage is available."
     ],
