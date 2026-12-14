@@ -13,7 +13,7 @@ window.TUT = { meta: {
   },
   "timeline": {
     "title": "Eight work sessions, then two presentation sessions",
-    "subtitle": "See what each session produces and what to prepare for the next",
-    "intro": "Each lab lasts three academic hours of 45 minutes. Open the full session for the activities, checklists, tools and what to prepare for the following lab."
+    "subtitle": "Follow the Double Diamond from Discover to Deliver",
+    "intro": "Each lab lasts 135 minutes. Select a session for its purpose and what to prepare next, or open the full guide for activities, checklists and tools."
   }
 } };

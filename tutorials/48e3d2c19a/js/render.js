@@ -1,6 +1,6 @@
 (function (dsi) {
   "use strict";
-  const { phases, timelineGroups, sessions, resources, $, state, viewSection, escape, list, getResource, storedChecks, lane } = dsi;
+  const { timelineGroups, sessions, resources, $, state, viewSection, escape, list, getResource, storedChecks } = dsi;
   const { timerMarkup, worksheet, refreshWorksheet } = dsi.widgets;
   function resourceLink(resource) {
     const title = escape(resource.title);
@@ -16,6 +16,15 @@
     const { title, subtitle, intro, facts, challenge, model, example } = window.TUT.scenario;
     const doubleDiamond = getResource("design-council");
     const image = escape(model.image);
+    const exampleStages = example.stages.map((stage) => {
+      const group = timelineGroups.find((item) => item.id === stage.id);
+      const first = group.sessions[0];
+      const last = group.sessions.at(-1);
+      const label = first === last ? `Work session ${first.num}` : `Work sessions ${first.num}–${last.num}`;
+      return `<h3>${escape(group.title)}</h3>
+        ${stage.paragraphs.map((text) => `<p>${escape(text)}</p>`).join("")}
+        <p class="sub"><a href="#timeline/${first.id}">${label} on the timeline</a></p>`;
+    }).join("");
     viewSection("project").innerHTML = `
       <h1 tabindex="-1">${escape(title)}</h1>
       <p class="notes-subtitle">${escape(subtitle)}</p>
@@ -46,14 +55,15 @@
             </picture>
             <p class="sub" id="diamond-credit"><a href="${escape(doubleDiamond.url)}">${escape(model.credit)}</a>, <a href="${escape(model.licenseUrl)}">${escape(model.license)}</a>.</p>
           </div>
-          <p><a href="#project/example">See the four stages in the worked example</a></p>
+          <p><a href="#project/example">See the four stages in the example</a></p>
         </section>
       </div>
       <details class="rgroup card">
-        <summary id="example-title"><strong>${escape(example.title)}</strong></summary>
+        <summary><strong>${escape(example.title)}</strong></summary>
         <section id="example" tabindex="-1" aria-labelledby="example-title">
+          <h2 id="example-title">${escape(example.subject)}</h2>
           <p class="lede">${escape(example.intro)}</p>
-          ${example.stages.map((stage) => `<h3>${escape(stage.title)}</h3><p>${escape(stage.text)}</p>`).join("")}
+          ${exampleStages}
         </section>
       </details>`;
   }
@@ -87,19 +97,18 @@
   function timeline() {
     const { session } = state;
     const { title, subtitle, intro } = dsi.meta.timeline;
-    let start = 0;
     const groups = timelineGroups.map((group) => {
-      const end = start + group.count;
-      const rows = sessions.slice(start, end).map((item, index) =>
-        renderRouteRow(item, `${group.sessionLabel} ${index + 1}`)).join("");
-      start = end;
+      const presentation = group.id === "presentation-sessions";
+      const count = group.sessions.length;
+      const rows = group.sessions.map((item, index) => renderRouteRow(item,
+        presentation ? `Presentation session ${index + 1}` : `Work session ${item.num}`)).join("");
       return `<section class="sprint" aria-labelledby="${group.id}-heading">
         <div class="sprint-head">
           <div>
             <h2 id="${group.id}-heading">${escape(group.title)}</h2>
             <p>${escape(group.subtitle)}</p>
           </div>
-          <span class="minutes">${group.count} sessions</span>
+          <span class="minutes">${count} ${count === 1 ? "session" : "sessions"}</span>
         </div>
         ${rows}
       </section>`;
@@ -108,7 +117,7 @@
     viewSection("timeline").innerHTML = `
       <h1 tabindex="-1">${escape(title)}</h1>
       <p class="notes-subtitle">${escape(subtitle)}</p>
-      <p class="lede">${escape(intro)}</p>
+      <p class="lede">${escape(intro)} <a href="#project/example">See how the stages connect in the example</a>.</p>
       <div class="layout">
         <div>${groups}</div>
         <aside class="card detail-panel" id="selected-session" aria-labelledby="selected-title">
@@ -128,7 +137,8 @@
 
   function fullSession() {
     const { session } = state;
-    const phase = phases[session.phase];
+    const group = timelineGroups.find((item) => item.sessions.includes(session));
+    const sideLane = { sage: "lane-A", lilac: "lane-B", ochre: "lane-AB" }[group.tone];
     const lab = session.lab;
     const previous = sessions[session.num - 2];
     const next = sessions[session.num];
@@ -139,7 +149,7 @@
     }).join("");
 
     viewSection("session").innerHTML = `
-      <p class="crumbs"><a data-route href="#timeline/${session.id}">Timeline</a> <span>${escape(phase.title)}</span></p>
+      <p class="crumbs"><a data-route href="#timeline/${session.id}">Timeline</a> <span>${escape(group.title)}</span></p>
       <h1 tabindex="-1">${escape(session.title)}</h1>
       <p class="notes-subtitle">Session ${session.num} of ${sessions.length} (${dsi.meta.sessionMinutes} min)</p>
       <p class="lede">${escape(session.aim)}</p>
@@ -172,7 +182,7 @@
             <h2 id="next-heading">${next ? "Before the next session" : "After the presentations"}</h2><p>${escape(session.next)}</p>
           </section>
         </div>
-        <aside class="card side ${lane(phase)}" aria-labelledby="hand-in">
+        <aside class="card side ${sideLane}" aria-labelledby="hand-in">
           <h2 id="hand-in">At a glance</h2>
           <h3>Bring to the lab</h3>${list(lab.bring)}
           <h3>You leave with</h3>${list(session.leave)}
@@ -184,9 +194,9 @@
         </aside>
       </div>
       <details class="card">
-        <summary>Worked example from the campus equipment loan project</summary>
+        <summary>Example</summary>
         <p>${escape(session.example)}</p>
-        <p><a href="#project/example" data-route>Follow the full worked example</a></p>
+        <p><a href="#project/example" data-route>Read the full example</a></p>
       </details>
       <nav class="pager" aria-label="Adjacent sessions">
         ${previous ? `<a class="notes-button" data-route href="#session/${previous.id}">Previous session</a>` : `<a class="notes-button" data-route href="#timeline/${session.id}">Back to the timeline</a>`}

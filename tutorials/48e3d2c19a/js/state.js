@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const { phases, timeline: timelineGroups, resources, tools } = window.TUT;
+  const { timeline, resources, tools } = window.TUT;
   const sessions = window.TUT.sessions.map((session) => ({...session, lab: {...session.lab, tool:tools[session.id]}}));
   const $ = (selector) => document.querySelector(selector);
   const views = ["project", "timeline", "session", "resources"];
@@ -9,6 +9,7 @@
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const list = (items) => `<ul>${items.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>`;
   const getSession = (id) => sessions.find((session) => session.id === id);
+  const timelineGroups = timeline.map((group) => ({...group, sessions:group.sessionIds.map(getSession)}));
   const getResource = (id) => resources.find((resource) => resource.id === id);
   const storageKey = "notes-interaction-design-project-2026-27-checklist";
   const state = {};
@@ -33,6 +34,5 @@
     return { view, session, part: activity, anchor };
   }
 
-  const lane = (phase) => ({sage:'lane-A', blue:'lane-A', peach:'lane-B', lilac:'lane-B', ochre:'lane-AB'})[phase.tone];
-  window.DSI = { phases, timelineGroups, sessions, resources, $, views, viewSection, escape, list, getSession, getResource, storageKey, state, storedChecks, routeFromUrl, lane, meta:window.TUT.meta };
+  window.DSI = { timelineGroups, sessions, resources, $, views, viewSection, escape, list, getSession, getResource, storageKey, state, storedChecks, routeFromUrl, meta:window.TUT.meta };
 })();

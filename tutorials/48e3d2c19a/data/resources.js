@@ -4,12 +4,12 @@ TUT.resources = [
     "id": "guide",
     "title": "The Double Diamond in this project",
     "href": "#project/work",
-    "note": "See the four stages of the design process and how they shape the worked example."
+    "note": "See the four stages of the design process and how they shape the example."
   },
   {
     "group": "Project guide",
     "id": "examples",
-    "title": "Worked example: campus equipment loans",
+    "title": "Example: borrowing a charger between classes",
     "href": "#project/example",
     "note": "Follow a fictional project from observation and benchmarking to two rounds of prototyping and testing."
   },

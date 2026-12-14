@@ -44,7 +44,6 @@ TUT.sessions = [
     ],
     "num": 1,
     "id": "s1",
-    "phase": 0,
     "lab": {
       "bring": [
         "Two candidate activities that someone outside the team actually carries out",
@@ -131,7 +130,7 @@ TUT.sessions = [
       "The decision makes a trade-off and an open assumption explicit."
     ],
     "next": "Bring the evidence clusters, concept sketch and the assumptions that should inform your personas and scenarios.",
-    "example": "In this fictional project, two students describe making an extra trip because availability was uncertain. Compare showing availability alone with offering a timed reservation. Record the choice and what you still need to learn about missed pickups.",
+    "example": "One student walked to the desk to check availability, and another asked a friend. Compare showing availability alone with offering a timed reservation. Explain how each would affect the decision to make the trip.",
     "template": "Observation IDs / Pattern / Need / Concept A / Concept B / Decision / Trade-off / Assumption to examine",
     "read": [
       "analysis",
@@ -141,7 +140,6 @@ TUT.sessions = [
     ],
     "num": 2,
     "id": "s2",
-    "phase": 0,
     "lab": {
       "bring": [
         "Anonymised contextual notes with evidence IDs and a completed comparison of alternatives",
@@ -229,7 +227,7 @@ TUT.sessions = [
       "A priority flow includes a decision or a recovery path and a clear completion state."
     ],
     "next": "Bring the prioritised flows and the most uncertain part of each to the prototyping lab.",
-    "example": "A student with a short gap between lectures needs a charger. Her scenario includes a closing time and a backup option. Her story is to know when and where to collect one, so she can decide whether the trip is worth it. The flow includes an unavailable item and a way back to alternatives.",
+    "example": "Inês has 25 minutes before her next lecture and needs a charger. She wants to know when and where she can collect one, so she can decide whether the trip is worth it. Map what she can do if none is free.",
     "template": "Persona and evidence / Trigger and setting / Goal / Scenario / As [actor], I want [goal] so that [benefit] / Main path / Alternative or recovery / End state",
     "read": [
       "persona",
@@ -239,7 +237,6 @@ TUT.sessions = [
     ],
     "num": 3,
     "id": "s3",
-    "phase": 1,
     "lab": {
       "bring": [
         "The concept statement, affinity map and field evidence",
@@ -336,7 +333,6 @@ TUT.sessions = [
     ],
     "num": 4,
     "id": "s4",
-    "phase": 2,
     "lab": {
       "bring": [
         "Prioritised stories and flow diagrams with at least one exception path",
@@ -433,7 +429,6 @@ TUT.sessions = [
     ],
     "num": 5,
     "id": "s5",
-    "phase": 2,
     "lab": {
       "bring": [
         "The low-fidelity prototype and a script with neutral tasks",
@@ -528,7 +523,6 @@ TUT.sessions = [
     ],
     "num": 6,
     "id": "s6",
-    "phase": 3,
     "lab": {
       "bring": [
         "Revised flows, first-round findings and a list of changes to retain",
@@ -622,7 +616,6 @@ TUT.sessions = [
     ],
     "num": 7,
     "id": "s7",
-    "phase": 3,
     "lab": {
       "bring": [
         "A shareable interactive prototype, a tested starting point and the first-round observations",
@@ -714,7 +707,6 @@ TUT.sessions = [
     ],
     "num": 8,
     "id": "s8",
-    "phase": 4,
     "lab": {
       "bring": [
         "An evidence trail, both prototype links, a draft report and samples from each iteration",
@@ -791,7 +783,6 @@ TUT.sessions = [
     ],
     "num": 9,
     "id": "s9",
-    "phase": 4,
     "lab": {
       "bring": [
         "A tested presentation link, both prototypes and a backup view for the live demonstration",
@@ -848,7 +839,6 @@ TUT.sessions = [
     ],
     "num": 10,
     "id": "s10",
-    "phase": 4,
     "lab": {
       "bring": [
         "The final presentation and prototype for the remaining teams",
