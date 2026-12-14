@@ -1,5 +1,5 @@
 window.TUT = { meta: {
-  "title": "Interaction Design Project",
+  "title": "Interaction design project",
   "subtitle": "Figjam, Figma",
   "sessionMinutes": 135,
   "about": {
