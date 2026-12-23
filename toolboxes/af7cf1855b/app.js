@@ -15,7 +15,15 @@ const readingOutlines = new Map([...document.querySelectorAll('.outline')].map(o
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
   return [outline.closest('[data-panel]'), { links, sections }];
 }));
-const storyScenes = [...document.querySelectorAll('.story-scene')];
+const roadmap = document.querySelector('#roadmap');
+const roadmapLinks = [...document.querySelectorAll('.roadmap-views a')];
+const roadmapStages = [...roadmap.querySelectorAll('.stage')];
+const stagePrevious = document.querySelector('#stage-previous');
+const stageNext = document.querySelector('#stage-next');
+let currentStage = roadmapStages[0];
+const storyboard = document.querySelector('#storyboard');
+const storyScenes = [...storyboard.querySelectorAll('.story-scene')];
+let storyIndex = 0;
 const storyLinks = [...document.querySelectorAll('.story-scenes a')];
 const storyPrevious = document.querySelector('#story-previous');
 const storyNext = document.querySelector('#story-next');
@@ -88,16 +96,42 @@ function markCurrent(links, activeId) {
   }
 }
 
-function showStoryScene(scene) {
-  const index = storyScenes.indexOf(scene);
-  for (const item of storyScenes) item.hidden = item !== scene;
-  markCurrent(storyLinks, scene.id);
-  storyPosition.textContent = 'Scene ' + (index + 1) + ' of ' + storyScenes.length;
-  for (const [link, neighbour] of [[storyPrevious, storyScenes[index - 1]], [storyNext, storyScenes[index + 1]]]) {
+function showRoadmapStage(stage) {
+  currentStage = stage;
+  for (const item of roadmapStages) item.hidden = item !== stage;
+  markCurrent(readingOutlines.get(panels[0]).links, stage.id);
+
+  const index = roadmapStages.indexOf(stage);
+  for (const [link, neighbour, direction] of [
+    [stagePrevious, roadmapStages[index - 1], '← '],
+    [stageNext, roadmapStages[index + 1], ' →']
+  ]) {
     link.hidden = !neighbour;
-    if (neighbour) link.href = '#' + neighbour.id;
-    else link.removeAttribute('href');
+    if (neighbour) {
+      link.href = '#' + neighbour.id;
+      const title = neighbour.querySelector('.stage-title').textContent;
+      link.textContent = link === stagePrevious ? direction + title : title + direction;
+      link.setAttribute('aria-label', (link === stagePrevious ? 'Previous stage, ' : 'Next stage, ') + title);
+    }
   }
+}
+
+function showStoryScene(scene) {
+  storyIndex = storyScenes.indexOf(scene);
+  for (const item of storyScenes) item.hidden = item !== scene;
+  for (const nearby of storyScenes.slice(Math.max(0, storyIndex - 1), storyIndex + 2)) {
+    nearby.querySelector('.story-image').loading = 'eager';
+  }
+  markCurrent(storyLinks, scene.id);
+  storyPosition.textContent = 'Scene ' + (storyIndex + 1) + ' of ' + storyScenes.length;
+  storyPrevious.setAttribute('aria-disabled', String(storyIndex === 0));
+  storyNext.setAttribute('aria-disabled', String(storyIndex === storyScenes.length - 1));
+}
+
+function goToStoryScene(scene) {
+  if (!scene || scene === storyScenes[storyIndex]) return;
+  history.pushState(null, '', '#' + scene.id);
+  showStoryScene(scene);
 }
 
 function showRoute(id) {
@@ -110,16 +144,28 @@ function showRoute(id) {
     else link.removeAttribute('aria-current');
   }
 
-  const storyScene = target?.closest('.story-scene');
-  if (storyScene) showStoryScene(storyScene);
+  if (activePanel === panels[0] && id !== 'main') {
+    const isStoryboard = storyboard.contains(target);
+    roadmap.hidden = isStoryboard;
+    storyboard.hidden = !isStoryboard;
+    markCurrent(roadmapLinks, isStoryboard ? storyboard.id : roadmap.id);
+    if (isStoryboard) {
+      showStoryScene(target.closest('.story-scene') ?? storyScenes[storyIndex]);
+    } else {
+      const stage = target?.closest('.stage');
+      if (stage) stage.open = true;
+      showRoadmapStage(stage ?? currentStage);
+    }
+  }
 
-  const disclosure = target?.closest('details:is(.stage, .case, .analysis-section, .stage-links)');
+  const disclosure = target?.closest('details:is(.stage, .case, .analysis-section, .material-group, .stage-links)');
   if (disclosure) {
     disclosure.open = true;
     if (disclosure === target) return disclosure.querySelector('summary');
   }
 
   if (target === activePanel) return activePanel.querySelector('h1');
+  if (target === storyboard) return document.getElementById('story-title');
   return target;
 }
 
@@ -243,16 +289,32 @@ updateExercise();
 analysisSelect.addEventListener('change', updateReading);
 updateReading();
 
+storyPrevious.addEventListener('click', () => goToStoryScene(storyScenes[storyIndex - 1]));
+storyNext.addEventListener('click', () => goToStoryScene(storyScenes[storyIndex + 1]));
+
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const target = showRoute(link.hash.slice(1));
+  const id = link.hash.slice(1);
+  if (storyLinks.includes(link)) {
+    event.preventDefault();
+    goToStoryScene(document.getElementById(id));
+    return;
+  }
+  const adjacentStage = link === stagePrevious || link === stageNext;
+  if (adjacentStage) {
+    event.preventDefault();
+    history.pushState(null, '', link.hash);
+  }
+
+  const target = showRoute(id);
+  if (adjacentStage) roadmap.scrollIntoView();
   if (target) requestAnimationFrame(() => target.focus({ preventScroll: true }));
 });
 let positionFrame = 0;
 function markReadingPosition() {
   const outline = readingOutlines.get(activePanel);
-  if (outline) {
+  if (outline && activePanel !== panels[0]) {
     const { links, sections } = outline;
     const marker = Math.max(0, header.getBoundingClientRect().bottom) + 32;
     const anchor = document.getElementById(location.hash.slice(1));
@@ -277,11 +339,12 @@ function syncLocation() {
   showRoute(id);
   const target = document.getElementById(id);
   if (target?.matches('[data-panel]')) window.scrollTo(0, 0);
+  else if (target?.matches('.stage')) roadmap.scrollIntoView();
+  else if (target?.matches('.story-scene')) storyboard.scrollIntoView();
   else target?.scrollIntoView();
   queuePositionUpdate();
 }
 window.addEventListener('hashchange', syncLocation);
-showStoryScene(storyScenes[0]);
 const planDecisions = buildPlanDecisions();
 syncLocation();
 loadPlan();
