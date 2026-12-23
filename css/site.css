@@ -5272,6 +5272,10 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   flex-direction: column;
   min-block-size: 100vh;
 }
+.adoption-toolbox .notes-header {
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  column-gap: clamp(.65rem, 2vw, 1.5rem);
+}
 .adoption-toolbox > main {
   flex: 1 0 auto;
   padding-block-end: 1.5rem;
@@ -5407,7 +5411,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   transform: rotate(225deg);
 }
 .adoption-toolbox details > summary:hover { background: var(--sage); }
-.adoption-toolbox :is(.stage-body, .case-body, .analysis-body, .material-body) { padding: .2rem .25rem 1.25rem; }
+.adoption-toolbox :is(.stage-body, .case-body, .planning-body, .analysis-body, .material-body) { padding: .2rem .25rem 1.25rem; }
 .adoption-toolbox .stage-body > p { max-width: 68ch; }
 .adoption-toolbox .stage-facts {
   display: grid;
@@ -5510,11 +5514,18 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   .adoption-toolbox .outline ol { display: flex; flex-wrap: wrap; gap: .15rem .3rem; }
   .adoption-toolbox .outline a { border-inline-start: 0; border-block-end: 2px solid transparent; padding-inline: .5rem; }
 }
-@media (max-width: 43.99rem) {
+@media (max-width: 71.99rem) {
+  .adoption-toolbox .notes-header {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
   .adoption-toolbox .notes-header > .notes-wordmark { grid-area: 1 / 1; }
   .adoption-toolbox .notes-header-action { grid-area: 1 / 2; }
-  .adoption-toolbox .toolbox-sections { grid-column: 1 / -1; }
+  .adoption-toolbox .notes-header .toolbox-sections { grid-column: 1 / -1; }
   .adoption-toolbox main [id] { scroll-margin-block-start: .75rem; }
+  .adoption-toolbox .outline { top: .75rem; }
+}
+@media (max-width: 43.99rem) {
   .adoption-toolbox :is(.case-artefacts, .resources ul) { grid-template-columns: 1fr; }
   .adoption-toolbox .plan-next-fields { grid-template-columns: 1fr; }
 }
@@ -5532,10 +5543,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .adoption-toolbox .toolbox-sections .notes-tab[aria-current="page"] {
   color: var(--ink);
   border-color: var(--accent);
-}
-.adoption-toolbox .roadmap-views {
-  border-block-end: 1px solid var(--line);
-  margin-block-end: clamp(1.2rem, 3vw, 2rem);
 }
 .adoption-toolbox .stage-navigation {
   display: flex;
@@ -5559,6 +5566,16 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .adoption-toolbox .roadmap-extras > details + details { border-block-start: 0; }
 .adoption-toolbox .roadmap-extras > details[open] { padding-block-end: .8rem; }
 .adoption-toolbox .roadmap-extras .stage-links { margin-block-end: 0; }
+.adoption-toolbox .story-section { margin-block-start: 1.5rem; }
+.adoption-toolbox .labs-next { margin-block-start: 1rem; }
+.adoption-toolbox .case-steps { max-width: 70ch; padding-inline-start: 1.5rem; }
+.adoption-toolbox .case-steps li + li { margin-block-start: .55rem; }
+.adoption-toolbox .planning-body .planning-table { max-width: 54rem; margin-block: 1rem; }
+.adoption-toolbox .planning-table caption {
+  padding-block-end: .4rem;
+  color: var(--muted);
+  text-align: start;
+}
 .adoption-toolbox .story-viewer,
 .adoption-toolbox .story-navigation { max-width: 56rem; }
 .adoption-toolbox .story-navigation {

@@ -16,7 +16,6 @@ const readingOutlines = new Map([...document.querySelectorAll('.outline')].map(o
   return [outline.closest('[data-panel]'), { links, sections }];
 }));
 const roadmap = document.querySelector('#roadmap');
-const roadmapLinks = [...document.querySelectorAll('.roadmap-views a')];
 const roadmapStages = [...roadmap.querySelectorAll('.stage')];
 const stagePrevious = document.querySelector('#stage-previous');
 const stageNext = document.querySelector('#stage-next');
@@ -99,7 +98,7 @@ function markCurrent(links, activeId) {
 function showRoadmapStage(stage) {
   currentStage = stage;
   for (const item of roadmapStages) item.hidden = item !== stage;
-  markCurrent(readingOutlines.get(panels[0]).links, stage.id);
+  markCurrent(readingOutlines.get(roadmap).links, stage.id);
 
   const index = roadmapStages.indexOf(stage);
   for (const [link, neighbour, direction] of [
@@ -144,28 +143,21 @@ function showRoute(id) {
     else link.removeAttribute('aria-current');
   }
 
-  if (activePanel === panels[0] && id !== 'main') {
-    const isStoryboard = storyboard.contains(target);
-    roadmap.hidden = isStoryboard;
-    storyboard.hidden = !isStoryboard;
-    markCurrent(roadmapLinks, isStoryboard ? storyboard.id : roadmap.id);
-    if (isStoryboard) {
-      showStoryScene(target.closest('.story-scene') ?? storyScenes[storyIndex]);
-    } else {
-      const stage = target?.closest('.stage');
-      if (stage) stage.open = true;
-      showRoadmapStage(stage ?? currentStage);
-    }
+  if (activePanel === storyboard) {
+    showStoryScene(target?.closest('.story-scene') ?? storyScenes[storyIndex]);
+  } else if (activePanel === roadmap) {
+    const stage = target?.closest('.stage');
+    if (stage) stage.open = true;
+    showRoadmapStage(stage ?? currentStage);
   }
 
-  const disclosure = target?.closest('details:is(.stage, .case, .analysis-section, .material-group, .stage-links)');
+  const disclosure = target?.closest('details:is(.stage, .case, .planning-group, .analysis-section, .material-group, .stage-links)');
   if (disclosure) {
     disclosure.open = true;
     if (disclosure === target) return disclosure.querySelector('summary');
   }
 
   if (target === activePanel) return activePanel.querySelector('h1');
-  if (target === storyboard) return document.getElementById('story-title');
   return target;
 }
 
@@ -314,7 +306,7 @@ document.addEventListener('click', event => {
 let positionFrame = 0;
 function markReadingPosition() {
   const outline = readingOutlines.get(activePanel);
-  if (outline && activePanel !== panels[0]) {
+  if (outline && activePanel !== roadmap) {
     const { links, sections } = outline;
     const marker = Math.max(0, header.getBoundingClientRect().bottom) + 32;
     const anchor = document.getElementById(location.hash.slice(1));
@@ -334,8 +326,10 @@ window.addEventListener('scroll', queuePositionUpdate, { passive: true });
 window.addEventListener('resize', queuePositionUpdate);
 sourcesOpen.addEventListener('click', () => sources.showModal());
 sources.addEventListener('close', () => sourcesOpen.focus());
+const routeAliases = new Map([['', 'storyboard'], ['start', 'roadmap'], ['adaptation-domains', 'cases']]);
 function syncLocation() {
-  const id = location.hash === '#adaptation-domains' ? 'cases' : location.hash.slice(1);
+  const hash = location.hash.slice(1);
+  const id = routeAliases.get(hash) ?? hash;
   showRoute(id);
   const target = document.getElementById(id);
   if (target?.matches('[data-panel]')) window.scrollTo(0, 0);
