@@ -1,4 +1,4 @@
-# Democracy Labs adaptation case
+# Democracy Labs adaptation note
 
 ## Setting and purpose
 Where did the Lab take place and what was its research question?

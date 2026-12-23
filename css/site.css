@@ -5267,6 +5267,28 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 
 /* Democracy Labs Adoption Toolbox */
+.adoption-toolbox {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+}
+.adoption-toolbox > main {
+  flex: 1 0 auto;
+  padding-block-end: 1.5rem;
+}
+.adoption-toolbox .toolbox-funding {
+  padding-block: 0 1rem;
+  text-align: end;
+}
+.adoption-toolbox .toolbox-funding a {
+  display: inline-block;
+  inline-size: min(100%, 36rem);
+}
+.adoption-toolbox .toolbox-funding img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
 .adoption-toolbox .notes-container > section + section {
   margin-block-start: clamp(2.75rem, 6vw, 5rem);
 }
