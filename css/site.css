@@ -5371,7 +5371,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   border-block: 1px solid var(--line);
 }
 .adoption-toolbox .stage-links .stage-facts { margin: 0 .25rem .9rem; }
-.adoption-toolbox .roadmap {
+.adoption-toolbox .section-layout {
   display: grid;
   grid-template-columns: minmax(10rem, 14.5rem) minmax(0, 1fr);
   gap: clamp(1.25rem, 3.8vw, 3rem);
@@ -5457,34 +5457,18 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .adoption-toolbox textarea { display: block; width: 100%; padding: .55rem; resize: vertical; }
 .adoption-toolbox select { min-height: 44px; padding: .35rem .5rem; max-width: 100%; }
 
-.adoption-toolbox .shared-inquiry h2,
-.adoption-toolbox .adaptations-index h2 {
-  font-size: var(--subheading-size);
-  margin-block-end: .4rem;
-}
-.adoption-toolbox .adaptations-index {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.5rem;
-  margin-block: 1.4rem;
-}
-.adoption-toolbox .adaptations-index > div { border-top: 1px solid var(--line); padding-block-start: .65rem; }
-.adoption-toolbox .adaptations-index ul { list-style: none; margin: 0; padding: 0; }
-.adoption-toolbox .adaptations-index li + li { margin-block-start: .45rem; }
-.adoption-toolbox .adaptations-index small { display: block; color: var(--muted); }
-.adoption-toolbox .case-pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
-  margin-block-start: 1rem;
-}
+.adoption-toolbox .shared-inquiry { margin-block-end: 1.4rem; }
+.adoption-toolbox .shared-inquiry h2 { font-size: var(--subheading-size); margin-block-end: .4rem; }
+.adoption-toolbox .chapter-context { margin-block-start: 1.6rem; padding-block-end: .2rem; }
+.adoption-toolbox .chapter-context[open] { padding-block-end: .85rem; }
 .adoption-toolbox .case-artefacts,
-.adoption-toolbox .resources ul {
+.adoption-toolbox .resources .material-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem 1.5rem;
 }
 .adoption-toolbox .case { border-top: 1px solid var(--line); }
+.adoption-toolbox .case:last-child { border-bottom: 1px solid var(--line); }
 .adoption-toolbox .case .case-body { padding: .1rem .25rem .75rem; }
 .adoption-toolbox .case-section { margin-block-start: 1.4rem; }
 .adoption-toolbox .case-section h3 { margin-block-end: .45rem; }
@@ -5498,7 +5482,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .adoption-toolbox .plan-status { margin-block-start: .45rem; }
 .adoption-toolbox .plan-status:empty { display: none; }
 .adoption-toolbox .plan-next {
-  margin-block: 1.5rem;
+  margin-block: 1rem 1.5rem;
   padding: .85rem 1rem 1rem;
   background: var(--sage);
 }
@@ -5514,12 +5498,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   min-height: 44px;
   padding: .35rem .55rem;
 }
-.adoption-toolbox .plan-workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
-  align-items: start;
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-}
 .adoption-toolbox .plan-content { list-style: none; margin: 0; padding: 0; }
 .adoption-toolbox .plan-decision { border-top: 1px solid var(--line); padding-block: .8rem; }
 .adoption-toolbox .plan-decision-heading {
@@ -5531,24 +5509,20 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 .adoption-toolbox .plan-decision-heading h3 { margin: 0; }
 .adoption-toolbox .plan-decision-prompt { margin-block: .25rem .4rem; }
-.adoption-toolbox .plan-review { border-inline-start: 1px solid var(--line); padding-inline-start: 1rem; }
+.adoption-toolbox .plan-review { border-top: 1px solid var(--line); padding-block-start: 1rem; margin-block-start: 1rem; }
 .adoption-toolbox .plan-review section + section { margin-block-start: 1.3rem; }
 .adoption-toolbox .plan-review ul { margin-block: .5rem 0; padding-inline-start: 1.25rem; }
 .adoption-toolbox .plan-review li + li { margin-block-start: .35rem; }
-.adoption-toolbox .resources ul { list-style: none; padding: 0; margin: 0; }
-.adoption-toolbox .resources li { padding-block-start: .55rem; border-top: 1px solid var(--line); }
+.adoption-toolbox .resources .material-list { list-style: none; padding: 0; margin: 0; }
+.adoption-toolbox .material-list li { padding-block-start: .55rem; border-top: 1px solid var(--line); }
 .adoption-toolbox .source-body h3 { margin-block-start: .9rem; }
 .adoption-toolbox .source-body p + p { margin-block-start: .35rem; }
 
 @media (max-width: 57rem), (max-height: 36rem) {
-  .adoption-toolbox .roadmap { grid-template-columns: 1fr; gap: .7rem; }
+  .adoption-toolbox .section-layout { grid-template-columns: 1fr; gap: .7rem; }
   .adoption-toolbox .outline { position: static; }
   .adoption-toolbox .outline ol { display: flex; flex-wrap: wrap; gap: .15rem .3rem; }
   .adoption-toolbox .outline a { border-inline-start: 0; border-block-end: 2px solid transparent; padding-inline: .5rem; }
-}
-@media (max-width: 57rem) {
-  .adoption-toolbox .plan-workspace { grid-template-columns: 1fr; }
-  .adoption-toolbox .plan-review { border-inline-start: 0; padding-inline-start: 0; }
 }
 @media (max-width: 43.99rem) {
   .adoption-toolbox .notes-header > .notes-wordmark { grid-area: 1 / 1; }
@@ -5563,21 +5537,21 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 @media print {
   .adoption-toolbox :is(.notes-header, .actions, .outline, .notes-skip) { display: none; }
-  .adoption-toolbox :is(.toolbox-opening, .roadmap) { display: block; }
+  .adoption-toolbox :is(.toolbox-opening, .section-layout) { display: block; }
   .adoption-toolbox :is(.exercise fieldset, .exercise-result) { display: none; }
   .adoption-toolbox .notes-container > section + section { margin-block-start: 1.25rem; }
 }
 
 /* Democracy Labs research views and storyboard */
 .adoption-toolbox .toolbox-sections .notes-tab[aria-current="page"],
-.adoption-toolbox :is(.story-scenes, .analysis-nav) .notes-tab[aria-current="location"] {
+.adoption-toolbox .story-scenes .notes-tab[aria-current="location"] {
   color: var(--ink);
   border-color: var(--accent);
 }
-.adoption-toolbox [data-panel="roadmap"] > section + section,
-.adoption-toolbox .material-group + .material-group {
+.adoption-toolbox [data-panel="roadmap"] > section + section {
   margin-block-start: clamp(2.5rem, 5vw, 4.25rem);
 }
+.adoption-toolbox .material-group + .material-group { margin-block-start: 2rem; }
 .adoption-toolbox .toolbox-opening .notes-subtitle { margin-block-end: .6rem; }
 .adoption-toolbox .story-scenes { border-block: 1px solid var(--line); margin-block-end: 1rem; }
 .adoption-toolbox .story-scene {
@@ -5596,24 +5570,26 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .adoption-toolbox .analysis-output { margin-block-end: .7rem; }
 .adoption-toolbox .story-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; margin-block-start: .7rem; }
 .adoption-toolbox .story-controls .notes-button { display: inline-flex; min-height: 44px; align-items: center; }
-.adoption-toolbox .field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; }
-.adoption-toolbox :is(.field-grid, .story-scene, .analysis-two-col) figure { margin: 0; min-width: 0; }
-.adoption-toolbox :is(.field-grid, .story-scene, .analysis-two-col) img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-.adoption-toolbox .field-grid img { aspect-ratio: 16 / 10; object-fit: cover; }
-.adoption-toolbox :is(.field-grid, .story-scene, .analysis-two-col) figcaption { margin-top: .35rem; font-size: .9rem; color: var(--muted); }
-.adoption-toolbox .field-grid article { border-top: 1px solid var(--line); padding-block-start: .6rem; }
-.adoption-toolbox .field-grid article > figure { margin-block-start: .6rem; }
-.adoption-toolbox .field-grid .stage-facts { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
-.adoption-toolbox .field-cases { margin-block-start: clamp(1.6rem, 3vw, 2.8rem); }
-.adoption-toolbox .resources .material-list {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  overflow-wrap: anywhere;
+.adoption-toolbox :is(.story-scene, .analysis-two-col) figure { margin: 0; min-width: 0; }
+.adoption-toolbox .method-figure { margin: .9rem 0 1.2rem; max-width: 48rem; }
+.adoption-toolbox .chapter-context .method-figure { max-width: 36rem; }
+.adoption-toolbox :is(.story-scene, .analysis-two-col, .method-figure) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
 }
+.adoption-toolbox :is(.story-scene, .analysis-two-col, .method-figure) figcaption {
+  margin-top: .35rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.adoption-toolbox .resources .material-list { overflow-wrap: anywhere; }
 .adoption-toolbox .material-list a { font-weight: 650; }
 .adoption-toolbox .material-list small { font-size: .78rem; font-weight: 500; }
 .adoption-toolbox .archive-link { margin-block-start: 1rem; }
-.adoption-toolbox .analysis-nav { border-block: 1px solid var(--line); }
 .adoption-toolbox .analysis-section { border-bottom: 1px solid var(--line); padding-block: 1.45rem; }
+.adoption-toolbox .analysis-section:first-child { padding-block-start: 0; }
 .adoption-toolbox .analysis-section > :is(p, dl, ol) { margin-block: .6rem; }
 .adoption-toolbox .analysis-two-col {
   display: grid;
@@ -5643,9 +5619,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 .adoption-toolbox .affinity-example section { background: var(--panel); padding: .65rem; }
 .adoption-toolbox .affinity-example h4 { margin: 0; }
-@media (max-width: 57rem) {
-  .adoption-toolbox :is(.field-grid, .resources .material-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 43.99rem) {
-  .adoption-toolbox :is(.adaptations-index, .story-scene, .field-grid, .analysis-two-col, .resources .material-list) { grid-template-columns: 1fr; }
+  .adoption-toolbox :is(.story-scene, .analysis-two-col) { grid-template-columns: 1fr; }
 }

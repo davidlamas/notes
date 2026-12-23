@@ -8,11 +8,13 @@ const exercise = document.querySelector('#try');
 const exerciseResult = document.querySelector('#exercise-result');
 const analysisSelect = document.querySelector('#analysis-view');
 const analysisReadings = document.querySelectorAll('[data-reading]');
-const outlineLinks = [...document.querySelectorAll('#outline a')];
 const sectionLinks = [...document.querySelectorAll('#toolbox-sections a')];
-const analysisLinks = [...document.querySelectorAll('.analysis-nav a')];
 const panels = [...document.querySelectorAll('[data-panel]')];
-const stages = [...document.querySelectorAll('.stage')];
+const readingOutlines = new Map([...document.querySelectorAll('.outline')].map(outline => {
+  const links = [...outline.querySelectorAll('a')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  return [outline.closest('[data-panel]'), { links, sections }];
+}));
 const storyScenes = [...document.querySelectorAll('.story-scene')];
 const storyLinks = [...document.querySelectorAll('.story-scenes a')];
 const storyPrevious = document.querySelector('#story-previous');
@@ -110,12 +112,10 @@ function showRoute(id) {
 
   const storyScene = target?.closest('.story-scene');
   if (storyScene) showStoryScene(storyScene);
-  markCurrent(analysisLinks, target?.closest('.analysis-section')?.id);
 
-  const disclosure = target?.closest('.stage, .case, .stage-links');
+  const disclosure = target?.closest('details:is(.stage, .case, .stage-links)');
   if (disclosure) {
     disclosure.open = true;
-    if (disclosure.matches('.stage')) markCurrent(outlineLinks, disclosure.id);
     if (disclosure === target) return disclosure.querySelector('summary');
   }
 
@@ -251,17 +251,23 @@ document.addEventListener('click', event => {
 });
 let positionFrame = 0;
 function markReadingPosition() {
-  if (activePanel === panels[0]) {
+  const outline = readingOutlines.get(activePanel);
+  if (outline) {
+    const { links, sections } = outline;
     const marker = Math.max(0, header.getBoundingClientRect().bottom) + 32;
-    const currentStage = stages.findLast(item => item.getBoundingClientRect().top <= marker);
-    markCurrent(outlineLinks, currentStage?.id ?? stages[0].id);
+    const anchor = document.getElementById(location.hash.slice(1));
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const byAnchor = atBottom && sections.find(section => section.contains(anchor) && section.getBoundingClientRect().top < window.innerHeight);
+    const openCase = sections.find(section => section.matches('.case[open]'));
+    const byPosition = sections.findLast(section => section.getBoundingClientRect().top <= marker);
+    markCurrent(links, (openCase || byAnchor || byPosition || sections[0]).id);
   }
   positionFrame = 0;
 }
 function queuePositionUpdate() {
   if (!positionFrame) positionFrame = requestAnimationFrame(markReadingPosition);
 }
-for (const stage of stages) stage.addEventListener('toggle', queuePositionUpdate);
+document.addEventListener('toggle', queuePositionUpdate, true);
 window.addEventListener('scroll', queuePositionUpdate, { passive: true });
 window.addEventListener('resize', queuePositionUpdate);
 sourcesOpen.addEventListener('click', () => sources.showModal());
@@ -272,9 +278,9 @@ function syncLocation() {
   const target = document.getElementById(id);
   if (target?.matches('[data-panel]')) window.scrollTo(0, 0);
   else target?.scrollIntoView();
+  queuePositionUpdate();
 }
 window.addEventListener('hashchange', syncLocation);
-markCurrent(outlineLinks, 'frame');
 showStoryScene(storyScenes[0]);
 const planDecisions = buildPlanDecisions();
 syncLocation();
