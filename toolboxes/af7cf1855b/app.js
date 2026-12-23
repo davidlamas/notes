@@ -113,7 +113,7 @@ function showRoute(id) {
   const storyScene = target?.closest('.story-scene');
   if (storyScene) showStoryScene(storyScene);
 
-  const disclosure = target?.closest('details:is(.stage, .case, .stage-links)');
+  const disclosure = target?.closest('details:is(.stage, .case, .analysis-section, .stage-links)');
   if (disclosure) {
     disclosure.open = true;
     if (disclosure === target) return disclosure.querySelector('summary');
@@ -258,9 +258,9 @@ function markReadingPosition() {
     const anchor = document.getElementById(location.hash.slice(1));
     const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     const byAnchor = atBottom && sections.find(section => section.contains(anchor) && section.getBoundingClientRect().top < window.innerHeight);
-    const openCase = sections.find(section => section.matches('.case[open]'));
+    const openSection = sections.find(section => section.matches('details[open]'));
     const byPosition = sections.findLast(section => section.getBoundingClientRect().top <= marker);
-    markCurrent(links, (openCase || byAnchor || byPosition || sections[0]).id);
+    markCurrent(links, (openSection || byAnchor || byPosition || sections[0]).id);
   }
   positionFrame = 0;
 }
@@ -273,7 +273,7 @@ window.addEventListener('resize', queuePositionUpdate);
 sourcesOpen.addEventListener('click', () => sources.showModal());
 sources.addEventListener('close', () => sourcesOpen.focus());
 function syncLocation() {
-  const id = location.hash.slice(1);
+  const id = location.hash === '#adaptation-domains' ? 'cases' : location.hash.slice(1);
   showRoute(id);
   const target = document.getElementById(id);
   if (target?.matches('[data-panel]')) window.scrollTo(0, 0);
