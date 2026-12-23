@@ -45,25 +45,32 @@ function markCurrent(links, activeId) {
 }
 
 function openDestination(id) {
-  const destination = document.getElementById(id);
-  if (!destination?.matches('.stage, .case')) return;
-  destination.open = true;
-  if (destination.matches('.stage')) markCurrent(outlineLinks, id);
+  const target = document.getElementById(id);
+  const disclosure = target?.closest('.stage, .case, .stage-links');
+  if (!disclosure) return;
+  disclosure.open = true;
+  if (disclosure.matches('.stage')) markCurrent(outlineLinks, disclosure.id);
+  return disclosure === target ? disclosure.querySelector('summary') : target;
 }
 
 function planEntries() {
-  return fields.map(field => ({
-    title: field.closest('.stage').querySelector('.stage-title').textContent.trim(),
-    prompt: field.labels[0].textContent,
-    note: field.value.trim()
-  }));
+  return fields.map(field => {
+    const stage = field.closest('.stage');
+    return {
+      stageId: stage.id,
+      title: stage.querySelector('.stage-title').textContent.trim(),
+      prompt: field.labels[0].textContent,
+      note: field.value.trim()
+    };
+  });
 }
 
 function updatePlan() {
   const notes = planEntries().filter(entry => entry.note);
-  planContent.replaceChildren(...notes.map(({ title, note }) => {
+  planContent.replaceChildren(...notes.map(({ stageId, title, note }) => {
     const item = document.createElement('li');
-    const label = document.createElement('strong');
+    const label = document.createElement('a');
+    label.href = '#' + stageId;
     label.textContent = title;
     item.append(label, document.createTextNode('\n' + note));
     return item;
@@ -129,10 +136,8 @@ updateReading();
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  openDestination(link.hash.slice(1));
-  if (link.hasAttribute('data-focus-exercise')) {
-    document.querySelector('#try-title').focus({ preventScroll: true });
-  }
+  const target = openDestination(link.hash.slice(1));
+  if (target) requestAnimationFrame(() => target.focus({ preventScroll: true }));
 });
 let positionFrame = 0;
 function markReadingPosition() {

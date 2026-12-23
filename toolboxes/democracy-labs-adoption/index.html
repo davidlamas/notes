@@ -27,10 +27,18 @@
     <section class="toolbox-opening" aria-labelledby="title">
       <div>
         <h1 id="title">Democracy Labs Adoption Toolbox</h1>
-        <p class="notes-subtitle">Run your own Democracy Lab. Try an activity, see how two teams adapted the method and build a plan for your setting.</p>
+        <p class="notes-subtitle">Use Democracy Labs to explore a question with people in your own setting</p>
+        <nav class="toolbox-questions" aria-labelledby="questions-title">
+          <h2 id="questions-title">Start with a question</h2>
+          <ul>
+            <li><a href="#frame">What do I want to find out?</a></li>
+            <li><a href="#recruit">Who needs to take part?</a></li>
+            <li><a href="#localise">How can I adapt an activity?</a></li>
+            <li><a href="#interpret">What can I claim from the workshop?</a></li>
+          </ul>
+        </nav>
         <div class="actions">
-          <a class="notes-button" href="#try" data-focus-exercise>Try an activity</a>
-          <a class="notes-button" href="#roadmap">Explore the roadmap</a>
+          <a class="notes-button" href="#roadmap">See the full roadmap</a>
         </div>
       </div>
       <div class="exercise" id="try">
@@ -57,6 +65,27 @@
         <h2 id="roadmap-title">Adoption roadmap</h2>
         <p class="measure subtle">Start at any stage. Use the self-checks to review your decisions and update your plan as you learn.</p>
       </div>
+      <details class="stage-links" id="stage-links">
+        <summary>How the stages fit together</summary>
+        <dl class="stage-facts">
+          <div>
+            <dt>Start with the question</dt>
+            <dd><a href="#frame">Frame the inquiry</a>, then <a href="#recruit">recruit participants</a> and <a href="#localise">adapt activities</a> in parallel. What you learn from invitations may change the question, materials or timing.</dd>
+          </div>
+          <div>
+            <dt>Rehearse before you run</dt>
+            <dd><a href="#rehearse">Test the flow</a> with the materials, time and people you expect. Make changes to the activities or recording plan before <a href="#run">running the Lab</a>.</dd>
+          </div>
+          <div>
+            <dt>If people cannot take part</dt>
+            <dd>Check <a href="#recruit-fallback">which perspectives are missing</a> before deciding whether to change the invitation, adapt an activity or narrow the inquiry.</dd>
+          </div>
+          <div>
+            <dt>Check what you can say</dt>
+            <dd>Use the session record to <a href="#interpret">interpret what people said, did and made</a>. <a href="#share">Share back</a> and use corrections to revise the interpretation or plan another round.</dd>
+          </div>
+        </dl>
+      </details>
       <div class="roadmap">
         <nav class="outline" aria-label="Roadmap stages" id="outline">
           <ol><li><a href="#frame">Frame the inquiry</a></li><li><a href="#recruit">Recruit and agree participation</a></li><li><a href="#localise">Adapt the activities</a></li><li><a href="#rehearse">Rehearse the full flow</a></li><li><a href="#run">Facilitate and capture</a></li><li><a href="#interpret">Turn material into insights</a></li><li><a href="#share">Share back and plan a next use</a></li></ol>
@@ -93,6 +122,15 @@
                 <div><dt>Decide locally</dt><dd>Consider community partners, a choice of languages, oral contributions, separate groups or asynchronous input. Agree what you can still explore if someone cannot join. Narrow or postpone an inquiry that depends on a missing perspective.</dd></div>
               </dl>
               <div class="checkpoint"><strong>Self-check.</strong> For each essential perspective, can you name a route to reach people, a person responsible for outreach and a fallback? Check what participants can decline and what you have permission to record or share.</div>
+
+              <section class="recruit-fallback" id="recruit-fallback" aria-labelledby="recruit-fallback-title" tabindex="-1">
+                <h4 id="recruit-fallback-title">If a group cannot take part</h4>
+                <ul>
+                  <li><strong>Change the invitation.</strong> If people cannot make the time or place, try another date, venue or route through a trusted contact.</li>
+                  <li><a href="#localise">Adapt the activity</a> if people need another way to contribute, such as a short conversation or a response in their own time.</li>
+                  <li><a href="#frame">Narrow the question</a> to what you can learn with the people available. If an absent group is essential to the original question, plan how to reach them before running that inquiry.</li>
+                </ul>
+              </section>
 
               <div class="notes" data-enhanced hidden>
                 <label for="note-recruit">Record the essential perspectives, how you will reach them and what changes if people cannot take part.</label>
@@ -259,6 +297,7 @@
               </a>
               <figcaption>B-Slack’s instructions for the fictional friendship contract, final portfolio, p. 3.</figcaption>
             </figure>
+            <p class="case-decisions"><a href="#localise">Choose an activity that lets people question assumptions</a> or <a href="#interpret">work through different readings of what people said</a>.</p>
           </div>
         </details>
         <details class="case" id="case-software" open>
@@ -289,6 +328,7 @@
               </a>
               <figcaption>The Women’s Group’s experience canvas, final portfolio, p. 16.</figcaption>
             </figure>
+            <p class="case-decisions"><a href="#recruit-fallback">Decide what to do if a group cannot take part</a> or <a href="#interpret">check what your evidence can support</a>.</p>
           </div>
         </details>
       </div>
