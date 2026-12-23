@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try Democracy Labs, learn from adaptations and build a plan for your own setting. An INCORE-MED working prototype.">
-  <title>Democracy Labs Adoption Toolbox</title>
+  <meta name="description" content="Use Democracy Labs for generative design research, from a question to insights grounded in what participants say, do and make. An INCORE-MED working prototype.">
+  <title>Democracy Labs — Adoption toolbox</title>
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/site-mark.svg" type="image/svg+xml">
@@ -13,260 +13,433 @@
 </head>
 <body class="notes-page notes-canvas adoption-toolbox">
   <a class="notes-skip" href="#main">Skip to content</a>
-  <header class="notes-header">
-    <a class="notes-wordmark" href="../../">David Lamas <small>Maps for thinking</small></a>
-    <nav class="toolbox-sections" id="toolbox-sections" aria-label="On this page">
-      <a class="notes-tab" href="#roadmap">Roadmap</a>
-      <a class="notes-tab" href="#cases">Cases</a>
-      <a class="notes-tab" href="#plan">My plan</a>
-      <a class="notes-tab" href="#resources">Materials</a>
+  <header class="notes-header notes-view-header">
+    <a class="notes-wordmark" href="#start">Democracy Labs <small>Adoption toolbox</small></a>
+    <nav class="notes-view-switch toolbox-sections" id="toolbox-sections" aria-label="Toolbox views">
+      <a class="notes-tab" href="#start" data-view="roadmap">Roadmap</a>
+      <a class="notes-tab" href="#cases" data-view="cases">Cases</a>
+      <a class="notes-tab" href="#plan" data-view="plan">My plan</a>
+      <a class="notes-tab" href="#resources" data-view="resources">Materials</a>
     </nav>
     <button class="notes-button notes-header-action" id="sources-open" type="button" aria-haspopup="dialog" aria-controls="sources-dialog" data-enhanced hidden>Sources</button>
   </header>
   <main class="notes-container" id="main" tabindex="-1">
-    <section class="toolbox-opening" aria-labelledby="title">
-      <div>
-        <h1 id="title">Democracy Labs Adoption Toolbox</h1>
-        <p class="notes-subtitle">Use Democracy Labs to explore a question with people in your own setting</p>
-        <nav class="toolbox-questions" aria-labelledby="questions-title">
-          <h2 id="questions-title">Start with a question</h2>
-          <ul>
-            <li><a href="#frame">What do I want to find out?</a></li>
-            <li><a href="#recruit">Who needs to take part?</a></li>
-            <li><a href="#localise">How can I adapt an activity?</a></li>
-            <li><a href="#interpret">What can I claim from the workshop?</a></li>
-          </ul>
-        </nav>
-        <div class="actions">
-          <a class="notes-button" href="#roadmap">See the full roadmap</a>
+    <div id="start" data-panel="roadmap">
+      <section class="toolbox-opening" aria-labelledby="title">
+        <div>
+          <h1 id="title" tabindex="-1">From question to insight</h1>
+          <p class="notes-subtitle">Use design as a way to learn with people in your own setting</p>
+          <p class="measure">Start with a research question. Use activities that let people express what they know, feel and imagine. Analyse what they say, do and make to develop insights and working explanations.</p>
+          <nav class="toolbox-questions" aria-labelledby="questions-title">
+            <h2 id="questions-title">Start with a question</h2>
+            <ul>
+              <li><a href="#frame">What do I want to find out?</a></li>
+              <li><a href="#recruit">Who needs to take part?</a></li>
+              <li><a href="#localise">How can I adapt an activity?</a></li>
+              <li><a href="#interpret">What can I claim from the workshop?</a></li>
+            </ul>
+          </nav>
+          <div class="actions">
+            <a class="notes-button" href="#story-question">Follow the storyboard</a><a class="notes-button" href="#roadmap">See the full roadmap</a>
+          </div>
         </div>
-      </div>
-      <div class="exercise" id="try">
-        <h2 tabindex="-1" id="try-title">What does the heat map miss?</h2>
-        <p>Imagine a council wants to know how people cope with summer heat. Begin with a moment from a familiar journey on a hot day. Where did you pause, change course or wish you could?</p>
-        <fieldset data-enhanced hidden>
-          <legend>How could you invite someone else to recall a moment?</legend>
-          <div class="choices">
-            <label><input type="radio" name="exercise" value="map"> Ask them to sketch their route</label>
-            <label><input type="radio" name="exercise" value="tell"> Ask them to tell the story aloud</label>
-            <label><input type="radio" name="exercise" value="photo"> Invite them to bring a photo or object</label>
+        <div class="exercise" id="try">
+          <h2 tabindex="-1" id="try-title">What does the heat map miss?</h2>
+          <p>Imagine a council wants to know how people cope with summer heat. Begin with a moment from a familiar journey on a hot day. Where did you pause, change course or wish you could?</p>
+          <fieldset data-enhanced hidden>
+            <legend>How could you invite someone else to recall a moment?</legend>
+            <div class="choices">
+              <label><input type="radio" name="exercise" value="map"> Ask them to sketch their route</label>
+              <label><input type="radio" name="exercise" value="tell"> Ask them to tell the story aloud</label>
+              <label><input type="radio" name="exercise" value="photo"> Invite them to bring a photo or object</label>
+            </div>
+          </fieldset>
+          <div class="exercise-result" id="exercise-result" aria-live="polite">
+            Choose an option to see what it might reveal.
           </div>
-        </fieldset>
-        <div class="exercise-result" id="exercise-result" aria-live="polite">
-          Choose an option to see what it might reveal.
+          <a href="#localise">Use this to design an activity</a>
+          <noscript><p>A route sketch can reveal detours. A story can reveal why they mattered. A photo or object can prompt details someone might otherwise leave out.</p></noscript>
         </div>
-        <a href="#localise">Use this to design an activity</a>
-        <noscript><p>A route sketch can reveal detours. A story can reveal why they mattered. A photo or object can prompt details someone might otherwise leave out.</p></noscript>
-      </div>
-    </section>
+      </section>
 
-    <section id="roadmap" aria-labelledby="roadmap-title">
-      <div class="section-head">
-        <h2 id="roadmap-title">Adoption roadmap</h2>
-        <p class="measure subtle">Start at any stage. Use the self-checks to review your decisions and update your plan as you learn.</p>
-      </div>
-      <details class="stage-links" id="stage-links">
-        <summary>How the stages fit together</summary>
-        <dl class="stage-facts">
-          <div>
-            <dt>Start with the question</dt>
-            <dd><a href="#frame">Frame the inquiry</a>, then <a href="#recruit">recruit participants</a> and <a href="#localise">adapt activities</a> in parallel. What you learn from invitations may change the question, materials or timing.</dd>
-          </div>
-          <div>
-            <dt>Rehearse before you run</dt>
-            <dd><a href="#rehearse">Test the flow</a> with the materials, time and people you expect. Make changes to the activities or recording plan before <a href="#run">running the Lab</a>.</dd>
-          </div>
-          <div>
-            <dt>If people cannot take part</dt>
-            <dd>Check <a href="#recruit-fallback">which perspectives are missing</a> before deciding whether to change the invitation, adapt an activity or narrow the inquiry.</dd>
-          </div>
-          <div>
-            <dt>Check what you can say</dt>
-            <dd>Use the session record to <a href="#interpret">interpret what people said, did and made</a>. <a href="#share">Share back</a> and use corrections to revise the interpretation or plan another round.</dd>
-          </div>
-        </dl>
-      </details>
-      <div class="roadmap">
-        <nav class="outline" aria-label="Roadmap stages" id="outline">
-          <ol><li><a href="#frame">Frame the inquiry</a></li><li><a href="#recruit">Recruit and agree participation</a></li><li><a href="#localise">Adapt the activities</a></li><li><a href="#rehearse">Rehearse the full flow</a></li><li><a href="#run">Facilitate and capture</a></li><li><a href="#interpret">Turn material into insights</a></li><li><a href="#share">Share back and plan a next use</a></li></ol>
+
+      <section class="research-story" aria-labelledby="story-title">
+        <div class="section-head">
+          <h2 id="story-title">From a question to an explanation</h2>
+          <p class="measure subtle">Follow a fictional Democracy Lab on how people get around their neighbourhood on hot days. See what each scene adds to the research record.</p>
+        </div>
+        <nav class="toolbox-sections story-scenes" aria-label="Storyboard scenes" data-enhanced hidden>
+          <a class="notes-tab" href="#story-question">Question</a>
+          <a class="notes-tab" href="#story-prepare">Prepare</a>
+          <a class="notes-tab" href="#story-compare">Compare</a>
+          <a class="notes-tab" href="#story-provoke">Provoke</a>
+          <a class="notes-tab" href="#story-imagine">Imagine</a>
+          <a class="notes-tab" href="#story-analyse">Analyse</a>
+          <a class="notes-tab" href="#story-theorise">Explain and check</a>
         </nav>
-        <div class="stage-list">
+        <article class="story-scene" id="story-question" tabindex="-1">
+          <div>
+            <h3>How does heat change who can get around?</h3>
+            <p>The team asks people to recall a specific journey. They invite people who travel at different times and by different means, including those who avoid certain routes. Before the Lab, they agree what may be recorded and how contributions can be shared.</p>
+            <p><strong>Research record.</strong> The question, recruitment choices and missing perspectives.</p>
+            <a href="#frame">Frame your inquiry</a>
+          </div>
+          <figure>
+            <a href="images/d41-paths-of-expression.webp"><img src="images/d41-paths-of-expression.webp" width="1388" height="451" alt="The Democracy Labs procedure supports individual reflection and collective expression over time." loading="lazy"></a>
+            <figcaption>Scaffolding individual and collective paths of expression. INCITE-DEM D4.1, Figure 5.</figcaption>
+          </figure>
+        </article>
+        <article class="story-scene" id="story-prepare" tabindex="-1">
+          <div>
+            <h3>Invite people to remember a particular moment</h3>
+            <p>One person sketches a route and marks a shaded bench. Another recalls turning back at a crossing. They record when the journey took place and why it mattered.</p>
+            <p><strong>Research record.</strong> The sketches, spoken accounts and the circumstances each person describes.</p>
+            <a href="#localise">Adapt a sensitising activity</a>
+          </div>
+          <div class="story-example">
+            <h4>A prompt to take away</h4>
+            <p>Think of a recent hot day. Sketch or describe where you were going, where you stopped or changed route, and what made that moment easier or harder.</p>
+          </div>
+        </article>
+        <article class="story-scene" id="story-compare" tabindex="-1">
+          <div>
+            <h3>Put different accounts next to each other</h3>
+            <p>The group places its stories on a shared map. The same bench is a refuge for one person and is out of reach for another. Ask each person to explain what the mark means.</p>
+            <p><strong>Research record.</strong> The annotated map, its makers’ explanations and the differences among them.</p>
+            <a href="#run">Plan how to capture the discussion</a>
+          </div>
+          <figure>
+            <a href="images/incite-workshop.jpg"><img src="images/incite-workshop.jpg" width="1050" height="732" alt="Workshop materials in use during an INCITE-DEM Democracy Lab." loading="lazy"></a>
+            <figcaption>INCITE-DEM workshop documentation, OwnCloud WP4. The example described here is fictional.</figcaption>
+          </figure>
+        </article>
+        <article class="story-scene" id="story-provoke" tabindex="-1">
+          <div>
+            <h3>Give the group something it can contest</h3>
+            <p>Offer a fictional council decision that placed benches using only a heat map. Ask who would benefit, who would still struggle to reach shade and whose knowledge could change the decision.</p>
+            <p><strong>Research record.</strong> Participants’ annotations, objections and the values they use to explain them.</p>
+            <a href="#localise">Design a provotype</a>
+          </div>
+          <div class="story-example">
+            <h4>A fictional council proposal</h4>
+            <p>We will install benches at the three hottest points on the map.</p>
+            <p>What would you keep, change or challenge?</p>
+          </div>
+        </article>
+        <article class="story-scene" id="story-imagine" tabindex="-1">
+          <div>
+            <h3>Make a possible future discussable</h3>
+            <p>Groups draw what a hot afternoon could be like if people could rest and cross safely. One group redraws the route. Another changes when the journey is made. Ask what each future assumes and whom it leaves out.</p>
+            <p><strong>Research record.</strong> Each version of the storyboard, the reasons people give for their choices and points of disagreement.</p>
+            <a href="#materials-activities">Open the storyboard template</a>
+          </div>
+          <figure>
+            <a href="images/chapter-stages.webp"><img src="images/chapter-stages.webp" width="1145" height="720" alt="A sequence of activities and artefacts structures the Democracy Labs inquiry over time." loading="lazy"></a>
+            <figcaption>Democracy Labs framework and sequence of activities. Lamas et al., Figure 4.2.</figcaption>
+          </figure>
+        </article>
+        <article class="story-scene" id="story-analyse" tabindex="-1">
+          <div>
+            <h3>Compare what people said, did and made</h3>
+            <p>Link the route sketch, crossing account and redesigned storyboard to their sources. Code the details, cluster related observations and keep a case that challenges your first reading.</p>
+            <p><strong>Research record.</strong> A trail from items and explanations through codes and themes to an interpretation.</p>
+            <a href="#analysis-example">Work through the analysis</a>
+          </div>
+          <figure>
+            <a href="images/d41-data-collection.webp"><img src="images/d41-data-collection.webp" width="1391" height="613" alt="Data collection instruments at different moments in the Democracy Labs procedure." loading="lazy"></a>
+            <figcaption>Data collection instruments throughout the procedure. INCITE-DEM D4.1, Figure 9.</figcaption>
+          </figure>
+        </article>
+        <article class="story-scene" id="story-theorise" tabindex="-1">
+          <div>
+            <h3>Offer an explanation people can examine</h3>
+            <p>The team proposes that access to shade depends on reaching it safely. It shows which accounts support that explanation, tests wind and traffic as other readings, and asks people who were missing what the team overlooked.</p>
+            <p><strong>Research record.</strong> A qualified insight, a proposition about why it occurs, and a question for the next inquiry.</p>
+            <a href="#share">Share back and check your interpretation</a>
+          </div>
+          <div class="story-example">
+            <h4>A working proposition</h4>
+            <p>In this setting, the benefit of shade depends on the accessibility of the whole route. A shaded destination can be effectively unavailable when an earlier link in the journey is difficult to use.</p>
+          </div>
+        </article>
+        <nav class="story-controls" aria-label="Storyboard progression" data-enhanced hidden>
+          <a class="notes-button" id="story-previous" hidden>Previous scene</a>
+          <span id="story-position"></span>
+          <a class="notes-button" id="story-next" hidden>Next scene</a>
+        </nav>
+      </section>
 
-          <details class="stage" id="frame" open>
-            <summary><h3><span class="stage-title">Frame the inquiry</span></h3></summary>
-            <div class="stage-body">
-              <p>Use a Democracy Lab to find out what people experience, value and imagine together. Choose a question whose answer could change how your organisation understands a challenge.</p>
-              <dl class="stage-facts">
-                <div><dt>Who takes the lead</dt><dd>Local convenor and whoever will use the findings.</dd></div>
-                <div><dt>Start with</dt><dd>The local issue, what is already known and a real decision or conversation the findings could inform.</dd></div>
-                <div><dt>Make</dt><dd>An open inquiry question, an intended audience, a purpose and a named contact at the host organisation.</dd></div>
-                <div><dt>Decide locally</dt><dd>Try two framings with a colleague or community contact. An inquiry about safer streets might explore where people feel unsafe or who gets heard when routes are redesigned. Each will lead you to different people and activities.</dd></div>
-              </dl>
-              <div class="checkpoint"><strong>Self-check.</strong> Read the question to someone unfamiliar with the Lab. Can they name two plausible answers and explain who might want to know?</div>
-
-              <div class="notes" data-enhanced hidden>
-                <label for="note-frame">Record your question, what the Lab could help you learn and who will use the findings.</label>
-                <textarea id="note-frame" rows="3" placeholder="What might we learn about …? We will bring the findings to …"></textarea>
-              </div>
-              <a class="case-link" href="#case-friendships">See a question about everyday expectations</a>
+      <section id="roadmap" aria-labelledby="roadmap-title">
+        <div class="section-head">
+          <h2 id="roadmap-title">Adoption roadmap</h2>
+          <p class="measure subtle">Start at any stage. Use the self-checks to review your decisions and update your plan as you learn.</p>
+        </div>
+        <details class="stage-links" id="stage-links">
+          <summary>How the stages fit together</summary>
+          <dl class="stage-facts">
+            <div>
+              <dt>Start with the question</dt>
+              <dd><a href="#frame">Frame the inquiry</a>, then <a href="#recruit">recruit participants</a> and <a href="#localise">adapt activities</a> in parallel. What you learn from invitations may change the question, materials or timing.</dd>
             </div>
-          </details>
-          <details class="stage" id="recruit">
-            <summary><h3><span class="stage-title">Recruit and agree participation</span></h3></summary>
-            <div class="stage-body">
-              <p>Map the people who live with the issue, work on it or have the power to act. Invite for relevant experience and differences in perspective. Start outreach while you are still designing the Lab.</p>
-              <dl class="stage-facts">
-                <div><dt>Who takes the lead</dt><dd>Community contact and the person responsible for consent and records.</dd></div>
-                <div><dt>Start with</dt><dd>An open question, a stakeholder map, local routes for invitations and the host’s procedures for consent and data handling.</dd></div>
-                <div><dt>Make</dt><dd>A recruitment plan with named responsibilities, accessible ways to participate and a decision about which groups must be represented to answer the question.</dd></div>
-                <div><dt>Decide locally</dt><dd>Consider community partners, a choice of languages, oral contributions, separate groups or asynchronous input. Agree what you can still explore if someone cannot join. Narrow or postpone an inquiry that depends on a missing perspective.</dd></div>
-              </dl>
-              <div class="checkpoint"><strong>Self-check.</strong> For each essential perspective, can you name a route to reach people, a person responsible for outreach and a fallback? Check what participants can decline and what you have permission to record or share.</div>
-
-              <section class="recruit-fallback" id="recruit-fallback" aria-labelledby="recruit-fallback-title" tabindex="-1">
-                <h4 id="recruit-fallback-title">If a group cannot take part</h4>
-                <ul>
-                  <li><strong>Change the invitation.</strong> If people cannot make the time or place, try another date, venue or route through a trusted contact.</li>
-                  <li><a href="#localise">Adapt the activity</a> if people need another way to contribute, such as a short conversation or a response in their own time.</li>
-                  <li><a href="#frame">Narrow the question</a> to what you can learn with the people available. If an absent group is essential to the original question, plan how to reach them before running that inquiry.</li>
-                </ul>
-              </section>
-
-              <div class="notes" data-enhanced hidden>
-                <label for="note-recruit">Record the essential perspectives, how you will reach them and what changes if people cannot take part.</label>
-                <textarea id="note-recruit" rows="3" placeholder="Essential perspectives … | Outreach lead … | We would narrow or postpone if …"></textarea>
-              </div>
-              <a class="case-link" href="#case-software">See what one group could learn when its participant mix changed</a>
+            <div>
+              <dt>Rehearse before you run</dt>
+              <dd><a href="#rehearse">Test the flow</a> with the materials, time and people you expect. Make changes to the activities or recording plan before <a href="#run">running the Lab</a>.</dd>
             </div>
-          </details>
-          <details class="stage" id="localise">
-            <summary><h3><span class="stage-title">Adapt the activities</span></h3></summary>
-            <div class="stage-body">
-              <p>Choose an activity by what it helps people do. Keep, change, combine or set aside a tool based on what you need to learn and how people in your setting can take part.</p>
-              <dl class="stage-facts">
-                <div><dt>Who takes the lead</dt><dd>Facilitator and someone who knows the local setting.</dd></div>
-                <div><dt>Start with</dt><dd>Your inquiry question, participants’ needs and sample tools or cases.</dd></div>
-                <div><dt>Make</dt><dd>A local protocol with prompts, materials, timings and a reason for each activity you retain or change.</dd></div>
-                <div><dt>Decide locally</dt><dd>Use sensitising to recall lived experience, sensemaking to compare accounts, provotyping to question assumptions and futuring to make alternatives discussable. A sketch, a story, an object or a timeline can do different work. Pick a form that makes sense locally.</dd></div>
-              </dl>
-              <div class="checkpoint"><strong>Self-check.</strong> Ask someone unfamiliar with the activity to try the prompt. Can they offer an answer you did not anticipate? Check that a changed or removed activity still lets you answer the part of the inquiry you intended.</div>
-
-              <div class="notes" data-enhanced hidden>
-                <label for="note-localise">Record one activity’s purpose, the change you will make and what you will look for when you test it.</label>
-                <textarea id="note-localise" rows="3" placeholder="We need people to … | We’ll change … because … | We’ll check whether …"></textarea>
-              </div>
-              <a class="case-link" href="#case-friendships">See how a fictional contract opened up a question about friendship</a>
+            <div>
+              <dt>If people cannot take part</dt>
+              <dd>Check <a href="#recruit-fallback">which perspectives are missing</a> before deciding whether to change the invitation, adapt an activity or narrow the inquiry.</dd>
             </div>
-          </details>
-          <details class="stage" id="rehearse">
-            <summary><h3><span class="stage-title">Rehearse the full flow</span></h3></summary>
-            <div class="stage-body">
-              <p>Walk through the Lab from the invitation to the follow-up. Write down what participants are asked to do, what the team must prepare and when each person needs to act. Use the actual links and prompts at the pace you are asking participants to work.</p>
-              <dl class="stage-facts">
-                <div><dt>Who takes the lead</dt><dd>Facilitator, timekeeper and whoever will document the session. One person can cover more than one role if the load is manageable.</dd></div>
-                <div><dt>Start with</dt><dd>The local protocol, actual materials, a schedule and a draft capture plan.</dd></div>
-                <div><dt>Make</dt><dd>A revised run sheet with timing, breaks, technical fallbacks and a short list of what you will change if participation or energy drops.</dd></div>
-                <div><dt>Decide locally</dt><dd>A colleague or another team can act as a first-time participant. If you are preparing alone, use the participant link and a timer to walk through the entire flow, then seek feedback from someone familiar with the group before running a high-stakes activity.</dd></div>
-              </dl>
-              <div class="checkpoint"><strong>Self-check.</strong> Can a first-time participant complete every activity and take time to think? Can you run the session if a digital tool fails? Decide in advance which activities you can shorten or combine.</div>
-
-              <div class="notes" data-enhanced hidden>
-                <label for="note-rehearse">Record who will test the flow, what you will check and when you will revise it.</label>
-                <textarea id="note-rehearse" rows="3" placeholder="Test with … | Include sign-in, timers, transitions and capture | Revise on …"></textarea>
-              </div>
-              <a class="case-link" href="#case-software">See what changed between a rehearsal and the live workshop</a>
+            <div>
+              <dt>Check what you can say</dt>
+              <dd>Use the session record to <a href="#interpret">interpret what people said, did and made</a>. <a href="#share">Share back</a> and use corrections to revise the interpretation or plan another round.</dd>
             </div>
-          </details>
-          <details class="stage" id="run">
-            <summary><h3><span class="stage-title">Facilitate and capture</span></h3></summary>
-            <div class="stage-body">
-              <p>Let people compare and explain what they make. Allow time for silence and disagreement. Record changes to the plan and the reasons while they are still fresh.</p>
-              <dl class="stage-facts">
-                <div><dt>Who takes the lead</dt><dd>Facilitator and capture lead.</dd></div>
-                <div><dt>Start with</dt><dd>A tested run sheet, access arrangements, materials and permissions for any planned recording or reuse.</dd></div>
-                <div><dt>Make</dt><dd>Activity outputs, observations and a session log that identifies which activity, group and conditions each item came from.</dd></div>
-                <div><dt>Decide locally</dt><dd>Switch to conversation, offer another medium or leave more time when the group needs it. Choose how to capture the discussion so that people can still take part if they decline recording.</dd></div>
-              </dl>
-              <div class="checkpoint"><strong>Self-check.</strong> Before closing, check which views made it into the record and whose are missing. Ask participants what you may have misunderstood and explain how you will share back.</div>
+          </dl>
+        </details>
+        <div class="roadmap">
+          <nav class="outline" aria-label="Roadmap stages" id="outline">
+            <ol><li><a href="#frame">Frame the inquiry</a></li><li><a href="#recruit">Recruit and agree participation</a></li><li><a href="#localise">Adapt the activities</a></li><li><a href="#rehearse">Rehearse the full flow</a></li><li><a href="#run">Facilitate and capture</a></li><li><a href="#interpret">Turn material into insights</a></li><li><a href="#share">Share back and plan a next use</a></li></ol>
+          </nav>
+          <div class="stage-list">
 
-              <div class="notes" data-enhanced hidden>
-                <label for="note-run">Record your capture method, what you can change during the session and how you will log the change.</label>
-                <textarea id="note-run" rows="3" placeholder="The capture lead will … | If time or energy drops, we can … | We’ll log …"></textarea>
-              </div>
-              <details class="capture-guide">
-                <summary>What to capture</summary>
-                <dl>
-                  <div><dt>What people say</dt><dd>Note how people describe their experiences in their own words.</dd></div>
-                  <div><dt>What people do</dt><dd>Record the choices you see them make and what happens around those choices.</dd></div>
-                  <div><dt>What people make</dt><dd>Keep a copy of the map, story or sketch and record how its makers explain it.</dd></div>
+            <details class="stage" id="frame" open>
+              <summary><h3><span class="stage-title">Frame the inquiry</span></h3></summary>
+              <div class="stage-body">
+                <p>Use a Democracy Lab to find out what people experience, value and imagine together. Choose a question whose answer could change how your organisation understands a challenge.</p>
+                <dl class="stage-facts">
+                  <div><dt>Who takes the lead</dt><dd>Local convenor and whoever will use the findings.</dd></div>
+                  <div><dt>Start with</dt><dd>The local issue, what is already known and a real decision or conversation the findings could inform.</dd></div>
+                  <div><dt>Make</dt><dd>An open inquiry question, an intended audience, a purpose and a named contact at the host organisation.</dd></div>
+                  <div><dt>Decide locally</dt><dd>Try two framings with a colleague or community contact. An inquiry about safer streets might explore where people feel unsafe or who gets heard when routes are redesigned. Each will lead you to different people and activities.</dd></div>
                 </dl>
-                <p class="small subtle">Adapted from the course slides and <cite>The Convivial Toolbox</cite>.</p>
-              </details>
-              <a class="case-link" href="#case-software">See how the workshop changed when the participant mix changed</a>
-            </div>
-          </details>
-          <details class="stage" id="interpret">
-            <summary><h3><span class="stage-title">Turn material into insights</span></h3></summary>
-            <div class="stage-body">
-              <p>Keep a trail from what people said or made to your interpretation. Compare accounts, record disagreements and frame future possibilities as questions or scenarios you can take back for discussion.</p>
-              <dl class="stage-facts">
-                <div><dt>Who takes the lead</dt><dd>Analysis lead and a colleague or local reviewer who can challenge the reading.</dd></div>
-                <div><dt>Start with</dt><dd>The session record, permissions for reuse, and notes on activities or participant groups that were missing or changed.</dd></div>
-                <div><dt>Make</dt><dd>An insight log linking each claim to its source, an alternative interpretation, a limit and a question for the next discussion.</dd></div>
-                <div><dt>Decide locally</dt><dd>Cluster by experience, value, tension or future scenario. Try two readings of the same artefact. Keep unusual accounts visible where they change the story you might otherwise tell.</dd></div>
-              </dl>
-              <div class="checkpoint"><strong>Self-check.</strong> Can another person trace each claim to the material and state whose experience it represents? Share a short interpretation back with participants or someone affected by the issue and invite correction.</div>
+                <div class="checkpoint"><strong>Self-check.</strong> Read the question to someone unfamiliar with the Lab. Can they name two plausible answers and explain who might want to know?</div>
 
-          <div class="analysis-example">
-            <h3>From workshop notes to an insight</h3>
-            <p>Use these fictional notes to test an interpretation and sketch a possible future.</p>
-            <label for="analysis-view" data-enhanced hidden>What are you looking at?</label>
-            <select id="analysis-view" aria-controls="analysis-output" data-enhanced hidden>
-              <option value="material">Workshop material</option>
-              <option value="insight">Possible insight</option>
-              <option value="future">Possible future</option>
-            </select>
-            <div class="analysis-output" id="analysis-output" aria-live="polite">
-              <p data-reading="material"><strong>Workshop material.</strong> Note A places a detour near a shaded bench. Note B describes avoiding the same route because the crossing is difficult with a mobility aid.</p>
-              <p data-reading="insight"><strong>Possible insight.</strong> A route with places to rest can still be hard to use if reaching them depends on crossing a difficult junction. Ask whether crossing time, kerb access or the heat itself explains the route choice.</p>
-              <p data-reading="future"><strong>Possible future.</strong> Imagine the council testing shaded rest points alongside changes to crossings. Ask people who use different mobility aids to walk the route and revise the proposal with them.</p>
-            </div>
+                <div class="notes" data-enhanced hidden>
+                  <label for="note-frame">Record your question, what the Lab could help you learn and who will use the findings.</label>
+                  <textarea id="note-frame" rows="3" placeholder="What might we learn about …? We will bring the findings to …"></textarea>
+                </div>
+                <a class="case-link" href="#case-friendships">See a question about everyday expectations</a>
+              </div>
+            </details>
+            <details class="stage" id="recruit">
+              <summary><h3><span class="stage-title">Recruit and agree participation</span></h3></summary>
+              <div class="stage-body">
+                <p>Map the people who live with the issue, work on it or have the power to act. Invite for relevant experience and differences in perspective. Start outreach while you are still designing the Lab.</p>
+                <dl class="stage-facts">
+                  <div><dt>Who takes the lead</dt><dd>Community contact and the person responsible for consent and records.</dd></div>
+                  <div><dt>Start with</dt><dd>An open question, a stakeholder map, local routes for invitations and the host’s procedures for consent and data handling.</dd></div>
+                  <div><dt>Make</dt><dd>A recruitment plan with named responsibilities, accessible ways to participate and a decision about which groups must be represented to answer the question.</dd></div>
+                  <div><dt>Decide locally</dt><dd>Consider community partners, a choice of languages, oral contributions, separate groups or asynchronous input. Agree what you can still explore if someone cannot join. Narrow or postpone an inquiry that depends on a missing perspective.</dd></div>
+                </dl>
+                <div class="checkpoint"><strong>Self-check.</strong> For each essential perspective, can you name a route to reach people, a person responsible for outreach and a fallback? Check what participants can decline and what you have permission to record or share.</div>
+
+                <section class="recruit-fallback" id="recruit-fallback" aria-labelledby="recruit-fallback-title" tabindex="-1">
+                  <h4 id="recruit-fallback-title">If a group cannot take part</h4>
+                  <ul>
+                    <li><strong>Change the invitation.</strong> If people cannot make the time or place, try another date, venue or route through a trusted contact.</li>
+                    <li><a href="#localise">Adapt the activity</a> if people need another way to contribute, such as a short conversation or a response in their own time.</li>
+                    <li><a href="#frame">Narrow the question</a> to what you can learn with the people available. If an absent group is essential to the original question, plan how to reach them before running that inquiry.</li>
+                  </ul>
+                </section>
+
+                <div class="notes" data-enhanced hidden>
+                  <label for="note-recruit">Record the essential perspectives, how you will reach them and what changes if people cannot take part.</label>
+                  <textarea id="note-recruit" rows="3" placeholder="Essential perspectives … | Outreach lead … | We would narrow or postpone if …"></textarea>
+                </div>
+                <a class="case-link" href="#case-software">See what one group could learn when its participant mix changed</a>
+              </div>
+            </details>
+            <details class="stage" id="localise">
+              <summary><h3><span class="stage-title">Adapt the activities</span></h3></summary>
+              <div class="stage-body">
+                <p>Choose an activity by what it helps people do. Keep, change, combine or set aside a tool based on what you need to learn and how people in your setting can take part.</p>
+                <dl class="stage-facts">
+                  <div><dt>Who takes the lead</dt><dd>Facilitator and someone who knows the local setting.</dd></div>
+                  <div><dt>Start with</dt><dd>Your inquiry question, participants’ needs and sample tools or cases.</dd></div>
+                  <div><dt>Make</dt><dd>A local protocol with prompts, materials, timings and a reason for each activity you retain or change.</dd></div>
+                  <div><dt>Decide locally</dt><dd>Use sensitising to recall lived experience, sensemaking to compare accounts, provotyping to question assumptions and futuring to make alternatives discussable. A sketch, a story, an object or a timeline can do different work. Pick a form that makes sense locally.</dd></div>
+                </dl>
+                <div class="checkpoint"><strong>Self-check.</strong> Ask someone unfamiliar with the activity to try the prompt. Can they offer an answer you did not anticipate? Check that a changed or removed activity still lets you answer the part of the inquiry you intended.</div>
+
+                <div class="notes" data-enhanced hidden>
+                  <label for="note-localise">Record one activity’s purpose, the change you will make and what you will look for when you test it.</label>
+                  <textarea id="note-localise" rows="3" placeholder="We need people to … | We’ll change … because … | We’ll check whether …"></textarea>
+                </div>
+                <a class="case-link" href="#case-friendships">See how a fictional contract opened up a question about friendship</a>
+                <p><a href="#materials-activities">Find the workshop templates</a></p>
+              </div>
+            </details>
+            <details class="stage" id="rehearse">
+              <summary><h3><span class="stage-title">Rehearse the full flow</span></h3></summary>
+              <div class="stage-body">
+                <p>Walk through the Lab from the invitation to the follow-up. Write down what participants are asked to do, what the team must prepare and when each person needs to act. Use the actual links and prompts at the pace you are asking participants to work.</p>
+                <dl class="stage-facts">
+                  <div><dt>Who takes the lead</dt><dd>Facilitator, timekeeper and whoever will document the session. One person can cover more than one role if the load is manageable.</dd></div>
+                  <div><dt>Start with</dt><dd>The local protocol, actual materials, a schedule and a draft capture plan.</dd></div>
+                  <div><dt>Make</dt><dd>A revised run sheet with timing, breaks, technical fallbacks and a short list of what you will change if participation or energy drops.</dd></div>
+                  <div><dt>Decide locally</dt><dd>A colleague or another team can act as a first-time participant. If you are preparing alone, use the participant link and a timer to walk through the entire flow, then seek feedback from someone familiar with the group before running a high-stakes activity.</dd></div>
+                </dl>
+                <div class="checkpoint"><strong>Self-check.</strong> Can a first-time participant complete every activity and take time to think? Can you run the session if a digital tool fails? Decide in advance which activities you can shorten or combine.</div>
+
+                <div class="notes" data-enhanced hidden>
+                  <label for="note-rehearse">Record who will test the flow, what you will check and when you will revise it.</label>
+                  <textarea id="note-rehearse" rows="3" placeholder="Test with … | Include sign-in, timers, transitions and capture | Revise on …"></textarea>
+                </div>
+                <a class="case-link" href="#case-software">See what changed between a rehearsal and the live workshop</a>
+              </div>
+            </details>
+            <details class="stage" id="run">
+              <summary><h3><span class="stage-title">Facilitate and capture</span></h3></summary>
+              <div class="stage-body">
+                <p>Let people compare and explain what they make. Allow time for silence and disagreement. Record changes to the plan and the reasons while they are still fresh.</p>
+                <dl class="stage-facts">
+                  <div><dt>Who takes the lead</dt><dd>Facilitator and capture lead.</dd></div>
+                  <div><dt>Start with</dt><dd>A tested run sheet, access arrangements, materials and permissions for any planned recording or reuse.</dd></div>
+                  <div><dt>Make</dt><dd>An artefact register, observations and a session log. Treat each item participants make as a data point. Link it to the activity, who made it, the conditions and their explanation.</dd></div>
+                  <div><dt>Decide locally</dt><dd>Switch to conversation, offer another medium or leave more time when the group needs it. Choose how to capture the discussion so that people can still take part if they decline recording.</dd></div>
+                </dl>
+                <div class="checkpoint"><strong>Self-check.</strong> Before closing, check which views made it into the record and whose are missing. Ask participants what you may have misunderstood and explain how you will share back.</div>
+
+                <div class="notes" data-enhanced hidden>
+                  <label for="note-run">Record your capture method, what you can change during the session and how you will log the change.</label>
+                  <textarea id="note-run" rows="3" placeholder="The capture lead will … | If time or energy drops, we can … | We’ll log …"></textarea>
+                </div>
+                <details class="capture-guide">
+                  <summary>What to capture</summary>
+                  <dl>
+                    <div><dt>What people say</dt><dd>Note how people describe their experiences in their own words.</dd></div>
+                    <div><dt>What people do</dt><dd>Record the choices you see them make and what happens around those choices.</dd></div>
+                    <div><dt>What people make</dt><dd>Keep a copy of the map, story or sketch and record how its makers explain it.</dd></div>
+                  </dl>
+                  <p class="small subtle">Adapted from the course slides and <cite>The Convivial Toolbox</cite>.</p>
+                </details>
+                <a class="case-link" href="#case-software">See how the workshop changed when the participant mix changed</a>
+              </div>
+            </details>
+            <details class="stage" id="interpret">
+              <summary><h3><span class="stage-title">Turn material into insights</span></h3></summary>
+              <div class="stage-body">
+                <p>Keep a trail from what people said or made to your interpretation. Compare accounts, record disagreements and frame future possibilities as questions or scenarios you can take back for discussion.</p>
+                <dl class="stage-facts">
+                  <div><dt>Who takes the lead</dt><dd>Analysis lead and a colleague or local reviewer who can challenge the reading.</dd></div>
+                  <div><dt>Start with</dt><dd>The session record, permissions for reuse, and notes on activities or participant groups that were missing or changed.</dd></div>
+                  <div><dt>Make</dt><dd>An insight log linking each claim to source items and context, an alternative reading, the limits of the claim and a working proposition to check.</dd></div>
+                  <div><dt>Decide locally</dt><dd>Cluster by experience, value, tension or future scenario. Try two readings of the same artefact. Keep unusual accounts visible where they change the story you might otherwise tell.</dd></div>
+                </dl>
+                <div class="checkpoint"><strong>Self-check.</strong> Can another person trace each claim to the material and state whose experience it represents? Share a short interpretation back with participants or someone affected by the issue and invite correction.</div>
+
+                <section class="analysis-example" id="analysis-example" aria-labelledby="analysis-title" tabindex="-1">
+                  <h4 id="analysis-title">Work through a qualitative analysis</h4>
+                  <p>Use the fictional heat Lab to follow three data points from the workshop to a working proposition.</p>
+                  <label for="analysis-view" data-enhanced hidden>Choose a step</label>
+                  <select id="analysis-view" aria-controls="analysis-output" data-enhanced hidden>
+                    <option value="material">1. Collect and identify</option>
+                    <option value="code">2. Code and compare</option>
+                    <option value="theme">3. Build a theme</option>
+                    <option value="insight">4. Write an insight</option>
+                    <option value="future">5. Develop and check a proposition</option>
+                  </select>
+                  <div class="analysis-output" id="analysis-output" aria-live="polite">
+                    <div data-reading="material">
+                      <h5>Collect and identify</h5>
+                      <ul>
+                        <li><strong>A, route sketch.</strong> A participant detours for a shaded bench. They say the stop makes the journey possible.</li>
+                        <li><strong>B, spoken account.</strong> Another avoids the route because the crossing is difficult with a mobility aid.</li>
+                        <li><strong>C, group storyboard.</strong> A group moves a proposed bench closer to the crossing. They explain that both the rest point and the way to it matter.</li>
+                      </ul>
+                      <p>Give each item an ID. Keep the prompt, group, session and explanation with it. Record the permission to store or reuse the item.</p>
+                    </div>
+                    <div data-reading="code">
+                      <h5>Code and compare</h5>
+                      <p>Code A as <em>rest makes the journey possible</em>, B as <em>crossing blocks the route</em> and C as <em>rest and access need to be planned together</em>. Use codes close to what people expressed, and compare them with another researcher or facilitator.</p>
+                      <p>Read observations, stories and artefacts together. Keep multiple codes where one item does several things.</p>
+                    </div>
+                    <div data-reading="theme">
+                      <h5>Build a theme</h5>
+                      <p>Group these codes under <em>access to shade depends on the route</em>. Give the theme a short definition and link it to A, B and C. Look for an account that complicates it, such as a person who avoids the bench because of noise even when the route is accessible.</p>
+                    </div>
+                    <div data-reading="insight">
+                      <h5>Write an insight</h5>
+                      <p>For some people in this Lab, a shaded resting place helped only when they could reach it safely. The group’s storyboard makes this dependency visible. It shows a possibility they imagined, while the two accounts describe experiences they reported.</p>
+                      <p>State which journeys and participants the finding covers. Check your reading with people whose experience it concerns.</p>
+                    </div>
+                    <div data-reading="future">
+                      <h5>Develop and check a proposition</h5>
+                      <p><strong>Working proposition.</strong> Access to shade during a journey is shaped by the weakest link between the person, the route and the place to rest.</p>
+                      <p>Look at routes with different crossing conditions and hear from people who travel at other times or use other mobility aids. Check whether traffic, timing or the character of the resting place changes the explanation.</p>
+                    </div>
+                  </div>
+                  <p><a href="#materials-analysis">Download the artefact register, coding matrix and insight worksheet</a></p>
+                </section>
+                <div class="notes" data-enhanced hidden>
+                  <label for="note-interpret">Record an evidence reference, a possible insight, a different reading and your next question.</label>
+                  <textarea id="note-interpret" rows="3" placeholder="Evidence … | Possible insight … | Another reading … | Check with …"></textarea>
+                </div>
+                <a class="case-link" href="#case-friendships">See how a team made room for two different readings</a>
+              </div>
+            </details>
+            <details class="stage" id="share">
+              <summary><h3><span class="stage-title">Share back and plan a next use</span></h3></summary>
+              <div class="stage-body">
+                <p>Give participants and the intended audience a draft they can mark up. Ask what rings true, what is missing and how they could use it. Agree who will take the next decision.</p>
+                <dl class="stage-facts">
+                  <div><dt>Who takes the lead</dt><dd>Local convenor, participant contact and the person who owns the next decision.</dd></div>
+                  <div><dt>Start with</dt><dd>Reviewed insights, permissions for sharing and a named audience with a real opportunity to act.</dd></div>
+                  <div><dt>Make</dt><dd>A set of insights, a working explanation and a record of what still needs checking. Agree who will bring it back to participants and when.</dd></div>
+                  <div><dt>Decide locally</dt><dd>Choose a workshop, a short briefing, a visual map or a scenario. Share a case note describing what you kept, changed or set aside and what happened. Where useful, plan another run in a different setting.</dd></div>
+                </dl>
+                <div class="checkpoint"><strong>Self-check.</strong> Can participants see how their contributions were interpreted? If the approach is used again, record who initiated it, what changed and what evidence you would need to judge its effects.</div>
+
+                <div class="notes" data-enhanced hidden>
+                  <label for="note-share">Record the insight or proposition you will share back, whose corrections you need and when you will ask.</label>
+                  <textarea id="note-share" rows="3" placeholder="We will share … with … | The next step is owned by … | Check on …"></textarea>
+                </div>
+                <a class="case-link" href="#case-software">See what questions the resulting account left open</a>
+              </div>
+            </details>
           </div>
-              <div class="notes" data-enhanced hidden>
-                <label for="note-interpret">Record an evidence reference, a possible insight, a different reading and your next question.</label>
-                <textarea id="note-interpret" rows="3" placeholder="Evidence … | Possible insight … | Another reading … | Check with …"></textarea>
-              </div>
-              <a class="case-link" href="#case-friendships">See how a team made room for two different readings</a>
-            </div>
-          </details>
-          <details class="stage" id="share">
-            <summary><h3><span class="stage-title">Share back and plan a next use</span></h3></summary>
-            <div class="stage-body">
-              <p>Give participants and the intended audience a draft they can mark up. Ask what rings true, what is missing and how they could use it. Agree who will take the next decision.</p>
-              <dl class="stage-facts">
-                <div><dt>Who takes the lead</dt><dd>Local convenor, participant contact and the person who owns the next decision.</dd></div>
-                <div><dt>Start with</dt><dd>Reviewed insights, permissions for sharing and a named audience with a real opportunity to act.</dd></div>
-                <div><dt>Make</dt><dd>A brief, scenario or annotated artefact that records its limits, plus a follow-up action with an owner and date.</dd></div>
-                <div><dt>Decide locally</dt><dd>Choose a workshop, a short briefing, a visual map or a scenario. Share a case note describing what you kept, changed or set aside and what happened. Where useful, plan another run in a different setting.</dd></div>
-              </dl>
-              <div class="checkpoint"><strong>Self-check.</strong> Can participants see how their contributions were interpreted? If the approach is used again, record who initiated it, what changed and what evidence you would need to judge its effects.</div>
-
-              <div class="notes" data-enhanced hidden>
-                <label for="note-share">Record what you will share, who will use it and when you will check what happens next.</label>
-                <textarea id="note-share" rows="3" placeholder="We will share … with … | The next step is owned by … | Check on …"></textarea>
-              </div>
-              <a class="case-link" href="#case-software">See what questions the resulting account left open</a>
-            </div>
-          </details>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="cases" id="cases" aria-labelledby="cases-title">
+    </div>
+
+    <section class="cases" id="cases" data-panel="cases" aria-labelledby="cases-title">
       <div class="section-head">
-        <h2 id="cases-title">Learn from adaptations</h2>
-        <p class="measure subtle">Two Tallinn University teams adapted Democracy Labs to their own questions. See what they changed, what they learnt and which questions stayed open.</p>
+        <h1 id="cases-title" tabindex="-1">Democracy Labs in practice</h1>
+        <p class="measure subtle">See how the research method travelled across projects and how two Tallinn University teams made it their own.</p>
       </div>
+      <section class="field-cases" aria-labelledby="field-cases-title">
+        <h2 id="field-cases-title">Work in the field</h2>
+        <div class="field-grid">
+          <figure>
+            <a href="images/incite-workshop.jpg"><img src="images/incite-workshop.jpg" width="1050" height="732" loading="lazy"
+               alt="Hands pointing at notes on a workshop decision-making timeline"></a>
+            <figcaption>
+              <strong>INCITE-DEM, Lisbon</strong>
+              <p>A table annotates a decision-making timeline. Where participants place their notes and how they explain them both belong in the research record.</p>
+              <a href="#run">Plan what to document</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="images/incore-faro.jpg"><img src="images/incore-faro.jpg" width="1280" height="854" loading="lazy"
+               alt="The Faro workshop group with annotated activity sheets, with faces blurred"></a>
+            <figcaption>
+              <strong>INCORE-MED, Faro, Portugal</strong>
+              <p>Groups used workshop sheets to articulate priorities about the Ria Formosa coast. Keep the notes and the discussion that explains what each group meant.</p>
+              <a href="https://incore-med.interreg-euro-med.eu/2026/06/07/workshop-dlab-in-faro-portugal/">Faro workshop report and photo credit</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="images/incore-kastela.jpg"><img src="images/incore-kastela.jpg" width="1280" height="721" loading="lazy"
+               alt="A participant speaks during an INCORE-MED workshop in Kaštela, with faces blurred"></a>
+            <figcaption>
+              <strong>INCORE-MED, Kaštela, Croatia</strong>
+              <p>The team paired a visit to Gojača with group storyboards. Read a proposed future alongside what participants noticed at the site and what they said the future should enable.</p>
+              <a href="https://incore-med.interreg-euro-med.eu/2026/06/08/workshop-dlab-in-kastela-croatia/">Kaštela workshop report and photo credit</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <h2>Student adaptations</h2>
       <div class="case-pair">
 
         <details class="case" id="case-friendships" open>
@@ -296,6 +469,11 @@
                      alt="B-Slack’s instructions ask participants to specify expectations, boundaries, responsibilities and possible consequences, and to reflect on their reactions to the fictional contract.">
               </a>
               <figcaption>B-Slack’s instructions for the fictional friendship contract, final portfolio, p. 3.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/friendships-values-map.webp"><img src="images/friendships-values-map.webp" width="577" height="437" loading="lazy"
+                 alt="Coloured notes and shapes arranged around a dividing line on a friendship values map"></a>
+              <figcaption>B-Slack’s values map. The team compared notes on values participants supported or felt were in conflict. Final portfolio, p. 5.</figcaption>
             </figure>
             <p class="case-decisions"><a href="#localise">Choose an activity that lets people question assumptions</a> or <a href="#interpret">work through different readings of what people said</a>.</p>
           </div>
@@ -334,10 +512,18 @@
       </div>
     </section>
 
-    <section class="plan" id="plan" aria-labelledby="plan-title">
+    <section class="plan" id="plan" data-panel="plan" aria-labelledby="plan-title">
       <div class="section-head">
-        <h2 id="plan-title">My adoption plan</h2>
+        <h1 id="plan-title" tabindex="-1">Plan your own inquiry</h1>
         <p class="measure subtle" id="plan-storage">Use the stage notes for planning decisions. Store participant records in your project’s own approved workspace.</p>
+      </div>
+      <div class="plan-starters">
+        <h2>Build your research plan</h2>
+        <ol>
+          <li><a href="#frame">Set out what you want to understand</a> and whose experience is needed.</li>
+          <li><a href="#run">Decide what you will record</a>, including what people make and how they explain it.</li>
+          <li><a href="#interpret">Plan to analyse and check your interpretation</a> before you share findings.</li>
+        </ol>
       </div>
       <p id="plan-summary">Your stage decisions will appear here as you write.</p>
       <ol class="plan-content" id="plan-content" hidden></ol>
@@ -348,12 +534,64 @@
       <noscript><p>Enable JavaScript to save stage notes and download your plan.</p></noscript>
     </section>
 
-    <section class="resources" id="resources" aria-labelledby="resources-title">
-      <div class="section-head"><h2 id="resources-title">Materials</h2></div>
-      <ul>
-        <li><a href="https://democracylabs.info/download-toolkit/">Original workshop materials</a><p class="subtle small">Find templates, cards and facilitation materials from the source project.</p></li>
-        <li data-enhanced hidden><a href="#resources" id="download-case">Download a blank case template</a><p class="subtle small">Document your adaptation so another team can learn from it.</p></li>
-      </ul>
+    <section class="resources" id="resources" data-panel="resources" aria-labelledby="resources-title">
+      <div class="section-head">
+        <h1 id="resources-title" tabindex="-1">Templates and materials</h1>
+        <p class="measure subtle">Use these files to prepare the Lab, support expression and trace your analysis. Adapt the activities to the research question and local setting.</p>
+      </div>
+      <section class="material-group" id="materials-plan" aria-labelledby="materials-plan-title" tabindex="-1">
+        <h2 id="materials-plan-title">Plan and rehearse</h2>
+        <ul class="material-list">
+          <li><a href="templates/inquiry-brief.md" download>Inquiry brief <small>(Markdown)</small></a><p class="subtle small">Frame the question and identify whose experience matters.</p></li>
+          <li><a href="templates/local-protocol.md" download>Local Lab protocol <small>(Markdown)</small></a><p class="subtle small">Adapt the activities and plan participation, rehearsal and recording.</p></li>
+          <li><a href="templates/consent-form-example.docx" download>INCITE-DEM blank consent form <small>(DOCX)</small></a><p class="subtle small">The form used as a starting point in INCITE-DEM. Adapt it with your host organisation for the people, data and permissions in your Lab.</p></li>
+          <li><a href="templates/printing-guide.pdf" download>Printing guide <small>(PDF)</small></a><p class="subtle small">INCITE-DEM WP4 instructions for printing workshop materials.</p></li>
+          <li><a href="templates/translation-master.xlsx" download>Translation master <small>(XLSX)</small></a><p class="subtle small">OwnCloud WP4 workbook for adapting the wording and materials.</p></li>
+        </ul>
+      </section>
+      <section class="material-group" id="materials-activities" aria-labelledby="materials-activities-title" tabindex="-1">
+        <h2 id="materials-activities-title">Workshop activities</h2>
+        <ul class="material-list">
+          <li><a href="templates/welcome-booklet.pdf" download>Welcome booklet <small>(PDF)</small></a><p class="subtle small">Sensitising prompts for participants to use before the workshop.</p></li>
+          <li><a href="templates/principles-cards.pdf" download>Democratic principles cards <small>(PDF)</small></a><p class="subtle small">Compare values people use to interpret experiences.</p></li>
+          <li><a href="templates/blank-principles-cards.ai" download>Blank principles cards <small>(Adobe Illustrator)</small></a><p class="subtle small">Editable WP4 master for adding locally relevant principles.</p></li>
+          <li><a href="templates/experience-canvas.pdf" download>Experience canvas <small>(PDF)</small></a><p class="subtle small">Put individual experiences side by side and discuss them.</p></li>
+          <li><a href="templates/provotyping-toolkit.zip" download>Provotyping toolkit <small>(ZIP)</small></a><p class="subtle small">Fictional case, cards, timeline and stickers.</p></li>
+          <li><a href="templates/innovation-wheel.pdf" download>Democratic innovation wheel <small>(PDF)</small></a><p class="subtle small">Set out the principles and assumptions behind an imagined future.</p></li>
+          <li><a href="templates/storyboard.pdf" download>Storyboard <small>(PDF)</small></a><p class="subtle small">Make a future experience visible as a sequence of scenes.</p></li>
+          <li><a href="templates/storycards.pdf" download>Storycards <small>(PDF)</small></a><p class="subtle small">Prompts for developing and questioning a story.</p></li>
+          <li><a href="templates/fictional-futures.zip" download>Fictional stories of the future <small>(ZIP)</small></a><p class="subtle small">Flyer, letter and news pieces to provoke discussion.</p></li>
+          <li><a href="templates/future-letter.docx" download>Editable future letter <small>(DOCX)</small></a><p class="subtle small">WP4 master for adapting the letter to your own context.</p></li>
+          <li><a href="templates/thinking-hat-cards.pdf" download>Thinking hats <small>(PDF)</small></a><p class="subtle small">Prompts for considering different perspectives.</p></li>
+          <li><a href="templates/education-software-worksheets.pdf" download>Education software worksheets <small>(PDF)</small></a><p class="subtle small">The Women’s Group’s blank canvas and worksheets, pp. 16–21 of their portfolio.</p></li>
+        </ul>
+        <p class="archive-link"><a href="https://democracylabs.info/wp-content/uploads/2026/02/All-in-One%20Toolkit%20Package.zip">Download the full INCITE-DEM archive with editable sources</a> (ZIP, 369 MB)</p>
+      </section>
+      <section class="material-group" id="materials-analysis" aria-labelledby="materials-analysis-title" tabindex="-1">
+        <h2 id="materials-analysis-title">Analyse and report</h2>
+        <ul class="material-list">
+          <li><a href="templates/artefact-register.csv" download>Artefact register <small>(CSV)</small></a><p class="subtle small">Keep the prompt, provenance, explanation and permission with each data point.</p></li>
+          <li><a href="templates/coding-matrix.csv" download>Coding matrix <small>(CSV)</small></a><p class="subtle small">Connect source items, codes, themes and competing interpretations.</p></li>
+          <li><a href="templates/insight-worksheet.md" download>Insight worksheet <small>(Markdown)</small></a><p class="subtle small">Write and test a working explanation grounded in what participants expressed.</p></li>
+          <li><a href="templates/field-report.md" download>Field report <small>(Markdown)</small></a><p class="subtle small">Document the process, evidence, insights and remaining questions.</p></li>
+          <li><a href="templates/adaptation-case.md" download>Adaptation case <small>(Markdown)</small></a><p class="subtle small">Share the choices you made and what those choices let you learn.</p></li>
+        </ul>
+      </section>
+      <section class="material-group" aria-labelledby="method-figures-title">
+        <h2 id="method-figures-title">How a Lab produces knowledge</h2>
+        <div class="method-figures">
+          <figure>
+            <a href="images/chapter-activity-system.webp"><img src="images/chapter-activity-system.webp" width="1531" height="988" loading="lazy"
+               alt="The activity system relates participants, artefacts, rules, community and roles to interpreting democratic possibilities."></a>
+            <figcaption>Activity system of the Democracy Labs. <a href="https://doi.org/10.4324/9781003758860-5">Lamas et al., Figure 4.4</a>, adapted in the chapter from Engeström (2001). Tools, roles and participation shape the knowledge a Lab produces.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/d41-data-collection.webp"><img src="images/d41-data-collection.webp" width="1391" height="613" loading="lazy"
+               alt="The data collection plan connects participant-produced materials and facilitator records across the Lab."></a>
+            <figcaption>Data collection instruments throughout the procedure. <a href="https://incite-dem.eu/wp-content/uploads/2024/08/deliverable-D4.1INCITE-DEM_Generative-Design-Toolkit-for-the-Democracy-Labs.pdf#page=27">INCITE-DEM D4.1, Figure 9</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
     </section>
   </main>
   <dialog class="notes-dialog" id="sources-dialog" aria-labelledby="sources-title">
@@ -364,10 +602,12 @@
       <p>This INCORE-MED prototype draws on the deployment roadmap for the Portuguese and Croatian pilots and the published INCITE-DEM workshop process.</p>
       <p><a href="https://democracylabs.info/how-to-use/">INCITE-DEM toolkit guidance</a></p>
       <h3>Generative design research</h3>
+      <p><a href="https://incite-dem.eu/wp-content/uploads/2024/08/deliverable-D4.1INCITE-DEM_Generative-Design-Toolkit-for-the-Democracy-Labs.pdf">INCITE-DEM D4.1, Generative Design Toolkit for the Democracy Labs</a>, Figures 5 and 9.</p>
+      <p>Lamas et al., <a href="https://doi.org/10.4324/9781003758860-5">Democracy Labs as designed conditions for democratic innovation</a>, Figures 4.2 and 4.4.</p>
       <p>David Lamas, <cite>Generative tools and techniques</cite>, slides 3–9 and 11–14, and <cite>The overall generative research process and communicating results</cite>, slides 7–8, 15–16 and 30, Tallinn University, 2026.</p>
       <p>E. B. N. Sanders and P. J. Stappers (2012). <a href="https://research.tudelft.nl/en/publications/convivial-toolbox-generative-research-for-the-front-end-of-design/"><cite>Convivial Toolbox: Generative Research for the Front End of Design</cite></a>. BIS Publishers.</p>
       <h3>Teaching pilots</h3>
-      <p>The cases use B-Slack’s and the Women’s Group’s presentations and portfolios, produced in Tallinn University’s 2026 Designerly Ways of Knowing course. Feedback from all six groups informs the self-checks. The heat-mapping exercise is fictional.</p>
+      <p>The two student cases use B-Slack’s and the Women’s Group’s presentations and portfolios in Tallinn University’s 2026 Designerly Ways of Knowing course. Feedback from all six groups informs the self-checks. The heat storyboard and worked analysis are fictional.</p>
       <p><a href="../../designerly-ways-of-knowing/">Designerly Ways of Knowing</a></p>
     </div>
   </dialog>

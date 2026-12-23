@@ -10,8 +10,14 @@ const analysisSelect = document.querySelector('#analysis-view');
 const analysisReadings = document.querySelectorAll('[data-reading]');
 const outlineLinks = [...document.querySelectorAll('#outline a')];
 const sectionLinks = [...document.querySelectorAll('#toolbox-sections a')];
+const panels = [...document.querySelectorAll('[data-panel]')];
 const stages = [...document.querySelectorAll('.stage')];
-const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+const storyScenes = [...document.querySelectorAll('.story-scene')];
+const storyLinks = [...document.querySelectorAll('.story-scenes a')];
+const storyPrevious = document.querySelector('#story-previous');
+const storyNext = document.querySelector('#story-next');
+const storyPosition = document.querySelector('#story-position');
+let activePanel = panels[0];
 const header = document.querySelector('.notes-header');
 const sources = document.querySelector('#sources-dialog');
 const sourcesOpen = document.querySelector('#sources-open');
@@ -44,13 +50,40 @@ function markCurrent(links, activeId) {
   }
 }
 
-function openDestination(id) {
+function showStoryScene(scene) {
+  const index = storyScenes.indexOf(scene);
+  for (const item of storyScenes) item.hidden = item !== scene;
+  markCurrent(storyLinks, scene.id);
+  storyPosition.textContent = 'Scene ' + (index + 1) + ' of ' + storyScenes.length;
+  for (const [link, neighbour] of [[storyPrevious, storyScenes[index - 1]], [storyNext, storyScenes[index + 1]]]) {
+    link.hidden = !neighbour;
+    if (neighbour) link.href = '#' + neighbour.id;
+    else link.removeAttribute('href');
+  }
+}
+
+function showRoute(id) {
   const target = document.getElementById(id);
+  if (id !== 'main') activePanel = target?.closest('[data-panel]') ?? panels[0];
+  for (const panel of panels) panel.hidden = panel !== activePanel;
+  document.title = activePanel.querySelector('h1').textContent.trim() + ' | Democracy Labs adoption toolbox';
+  for (const link of sectionLinks) {
+    if (link.dataset.view === activePanel.dataset.panel) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+
+  const storyScene = target?.closest('.story-scene');
+  if (storyScene) showStoryScene(storyScene);
+
   const disclosure = target?.closest('.stage, .case, .stage-links');
-  if (!disclosure) return;
-  disclosure.open = true;
-  if (disclosure.matches('.stage')) markCurrent(outlineLinks, disclosure.id);
-  return disclosure === target ? disclosure.querySelector('summary') : target;
+  if (disclosure) {
+    disclosure.open = true;
+    if (disclosure.matches('.stage')) markCurrent(outlineLinks, disclosure.id);
+    if (disclosure === target) return disclosure.querySelector('summary');
+  }
+
+  if (target === activePanel) return activePanel.querySelector('h1');
+  return target;
 }
 
 function planEntries() {
@@ -136,15 +169,13 @@ updateReading();
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const target = openDestination(link.hash.slice(1));
+  const target = showRoute(link.hash.slice(1));
   if (target) requestAnimationFrame(() => target.focus({ preventScroll: true }));
 });
 let positionFrame = 0;
 function markReadingPosition() {
-  const marker = Math.max(0, header.getBoundingClientRect().bottom) + 32;
-  const section = sections.findLast(item => item.getBoundingClientRect().top <= marker);
-  markCurrent(sectionLinks, section?.id);
-  if (section?.id === 'roadmap') {
+  if (activePanel === panels[0]) {
+    const marker = Math.max(0, header.getBoundingClientRect().bottom) + 32;
     const currentStage = stages.findLast(item => item.getBoundingClientRect().top <= marker);
     markCurrent(outlineLinks, currentStage?.id ?? stages[0].id);
   }
@@ -158,9 +189,17 @@ window.addEventListener('scroll', queuePositionUpdate, { passive: true });
 window.addEventListener('resize', queuePositionUpdate);
 sourcesOpen.addEventListener('click', () => sources.showModal());
 sources.addEventListener('close', () => sourcesOpen.focus());
-window.addEventListener('hashchange', () => openDestination(location.hash.slice(1)));
+function syncLocation() {
+  const id = location.hash.slice(1);
+  showRoute(id);
+  const target = document.getElementById(id);
+  if (target?.matches('[data-panel]')) window.scrollTo(0, 0);
+  else target?.scrollIntoView();
+}
+window.addEventListener('hashchange', syncLocation);
 markCurrent(outlineLinks, 'frame');
-openDestination(location.hash.slice(1));
+showStoryScene(storyScenes[0]);
+syncLocation();
 loadPlan();
 queuePositionUpdate();
 fields.forEach(field => field.addEventListener('input', recordPlan));
@@ -170,18 +209,4 @@ document.querySelector('#export-plan').addEventListener('click', () => {
     '## ' + title + '\n\n' + prompt + '\n\n' + (note || '[Add your decision]'));
   download('Democracy-Labs-My-Adoption-Plan.md', '# My Democracy Labs adoption plan\n\n' + plan.join('\n\n') + '\n');
   planStatus.textContent = 'Your plan download is ready.';
-});
-document.querySelector('#download-case').addEventListener('click', event => {
-  event.preventDefault();
-  const caseSections = [
-    ['Setting and purpose', 'Where did the Lab take place? What did you want to understand and who could act on the findings?'],
-    ['Participation', 'Whose experience did you seek? Who took part, and what gaps remained?'],
-    ['Adaptation decisions', 'What did you keep, change or set aside? Explain what each decision made possible and why it fit this setting.'],
-    ['What happened', 'Describe the activities you ran, evidence you captured and what you changed during the Lab.'],
-    ['Insights and limits', 'Give a traceable example, a different reading and a question that remains open. What advice would help another team?'],
-    ['Follow-up', 'How did you share the findings back? Who will use them, for what and when?'],
-    ['Permission to share', 'What material can be shared, with whom and under which conditions? Use de-identified examples where appropriate.']
-  ];
-  download('Democracy-Labs-Adaptation-Case-Template.md', '# Democracy Labs adaptation case\n\n' +
-    caseSections.map(([title, prompt]) => '## ' + title + '\n\n' + prompt + '\n\n[Add your notes]').join('\n\n') + '\n');
 });
