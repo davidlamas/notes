@@ -21,13 +21,44 @@ let activePanel = panels[0];
 const header = document.querySelector('.notes-header');
 const sources = document.querySelector('#sources-dialog');
 const sourcesOpen = document.querySelector('#sources-open');
-const fields = [...document.querySelectorAll('.stage textarea')];
+const roadmapFields = [...document.querySelectorAll('.stage textarea')];
+const actionFields = [...document.querySelectorAll('.plan-next input')];
 const planContent = document.querySelector('#plan-content');
 const planSummary = document.querySelector('#plan-summary');
+const openList = document.querySelector('#plan-open-list');
 const planStatus = document.querySelector('#plan-status');
 const planStorage = document.querySelector('#plan-storage');
 const storageKey = 'incore-med.adoption-toolbox.plan.v1';
-let storageAvailable = false;
+const planPrompts = {
+  frame: {
+    title: 'Inquiry question and intended use',
+    prompt: 'What do you want to understand? Who will use the findings and in what discussion or decision?'
+  },
+  recruit: {
+    title: 'Participation and recruitment',
+    prompt: 'Whose experience matters, how will you reach those people, and what will you do if they cannot take part?'
+  },
+  localise: {
+    title: 'Activities and local changes',
+    prompt: 'What will participants do or make, why did you choose those activities, and what will you adapt for this setting?'
+  },
+  rehearse: {
+    title: 'Rehearsal and revisions',
+    prompt: 'Who will try the full sequence, what will you check with them, and when will you revise the plan?'
+  },
+  run: {
+    title: 'Facilitation and capture',
+    prompt: 'Who will lead and document the Lab? What will you record with permission, and how will you log changes during the session?'
+  },
+  interpret: {
+    title: 'Analysis and interpretation',
+    prompt: 'How will you connect accounts and artefacts to insights? How will you keep disagreements visible and check another reading?'
+  },
+  share: {
+    title: 'Sharing and follow-up',
+    prompt: 'What will you return to participants, whose feedback will you seek, and who will act on it?'
+  }
+};
 
 function updateExercise() {
   const choice = exercise.querySelector('input:checked');
@@ -86,67 +117,107 @@ function showRoute(id) {
   return target;
 }
 
-function planEntries() {
-  return fields.map(field => {
-    const stage = field.closest('.stage');
-    return {
-      stageId: stage.id,
-      title: stage.querySelector('.stage-title').textContent.trim(),
-      prompt: field.labels[0].textContent,
-      note: field.value.trim()
-    };
+function buildPlanDecisions() {
+  const template = document.querySelector('#plan-decision-template');
+  return roadmapFields.map(roadmapField => {
+    const stageId = roadmapField.closest('.stage').id;
+    const { title, prompt } = planPrompts[stageId];
+    const card = template.content.firstElementChild.cloneNode(true);
+    const label = card.querySelector('label');
+    const guidance = card.querySelector('a');
+    const description = card.querySelector('.plan-decision-prompt');
+    const planField = card.querySelector('textarea');
+
+    card.id = 'plan-' + stageId;
+    card.tabIndex = -1;
+    label.textContent = title;
+    guidance.href = '#' + stageId;
+    guidance.setAttribute('aria-label', 'Roadmap guidance for ' + title.toLowerCase());
+    description.id = card.id + '-prompt';
+    description.textContent = prompt;
+    planField.id = card.id + '-answer';
+    planField.setAttribute('aria-describedby', description.id);
+    label.htmlFor = planField.id;
+    planContent.append(card);
+
+    const openItem = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + card.id;
+    link.textContent = title;
+    openItem.append(link);
+    openList.append(openItem);
+
+    roadmapField.addEventListener('input', () => {
+      planField.value = roadmapField.value;
+      recordPlan(roadmapField);
+    });
+    planField.addEventListener('input', () => {
+      roadmapField.value = planField.value;
+      recordPlan(roadmapField);
+    });
+    return { title, prompt, roadmapField, planField, openItem };
   });
 }
 
-function updatePlan() {
-  const notes = planEntries().filter(entry => entry.note);
-  planContent.replaceChildren(...notes.map(({ stageId, title, note }) => {
-    const item = document.createElement('li');
-    const label = document.createElement('a');
-    label.href = '#' + stageId;
-    label.textContent = title;
-    item.append(label, document.createTextNode('\n' + note));
-    return item;
-  }));
-  planContent.hidden = notes.length === 0;
-  planSummary.textContent = notes.length === 0
-    ? 'Start with any roadmap stage. You can also download a blank plan.'
-    : notes.length + ' of ' + fields.length + ' stages have notes. Review them before sharing the plan.';
+function updatePlanReview() {
+  let recorded = 0;
+  for (const { planField, openItem } of planDecisions) {
+    const hasDecision = planField.value.trim() !== '';
+    openItem.hidden = hasDecision;
+    if (hasDecision) recorded += 1;
+  }
+  openList.hidden = recorded === planDecisions.length;
+  planSummary.textContent = openList.hidden
+    ? 'Every section has a note. Review your decisions together before using the plan.'
+    : recorded + ' of ' + planDecisions.length + ' decisions recorded.';
 }
 
-function setStorageMessage() {
-  planStorage.textContent = storageAvailable
-    ? 'Notes stay in this browser on this device. Download a copy to keep or share. Store participant records in your project’s own approved workspace.'
-    : 'This browser cannot save notes between visits. Download a copy before closing this page. Store participant records in your project’s own approved workspace.';
+function setStorageMessage(available) {
+  planStorage.textContent = available
+    ? 'Saved in this browser on this device. Keep participant records in your project’s approved workspace.'
+    : 'Browser storage is unavailable. Download your plan to keep a copy. Keep participant records in your project’s approved workspace.';
+}
+
+function readSavedPlan() {
+  const notes = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
+  return notes && typeof notes === 'object' && !Array.isArray(notes) ? notes : {};
 }
 
 function loadPlan() {
   try {
-    const raw = localStorage.getItem(storageKey);
-    storageAvailable = true;
-    if (raw !== null) {
-      const notes = JSON.parse(raw);
-      for (const field of fields) {
-        if (typeof notes?.[field.id] === 'string') field.value = notes[field.id];
-      }
+    const notes = readSavedPlan();
+    for (const field of [...roadmapFields, ...actionFields]) {
+      field.value = typeof notes[field.id] === 'string' ? notes[field.id] : '';
     }
+    for (const { planField, roadmapField } of planDecisions) planField.value = roadmapField.value;
+    setStorageMessage(true);
   } catch {
-    storageAvailable = false;
+    setStorageMessage(false);
   }
-  setStorageMessage();
+  updatePlanReview();
 }
 
-function recordPlan() {
-  updatePlan();
+function recordPlan(field) {
+  updatePlanReview();
   try {
-    const notes = Object.fromEntries(fields.map(field => [field.id, field.value]));
+    const notes = { ...readSavedPlan(), [field.id]: field.value };
     localStorage.setItem(storageKey, JSON.stringify(notes));
-    storageAvailable = true;
+    setStorageMessage(true);
   } catch {
-    storageAvailable = false;
+    setStorageMessage(false);
   }
-  setStorageMessage();
   planStatus.textContent = '';
+}
+
+function downloadPlan() {
+  const [action, owner, date] = actionFields.map(field => field.value.trim() || '[To decide]');
+  const next = '## Next action\n\n' + action + '\n\n- **Owner** ' + owner + '\n- **Target date** ' + date;
+  const decisions = planDecisions.map(({ title, prompt, planField }) =>
+    '## ' + title + '\n\n' + (planField.value.trim() || '[To decide] ' + prompt)
+  );
+  const plan = ['# Democracy Lab plan', next, ...decisions];
+  download('Democracy-Labs-My-Adoption-Plan.md', plan.join('\n\n') + '\n');
+  planStatus.textContent = 'Your plan download is ready.';
 }
 
 function download(filename, content) {
@@ -199,14 +270,12 @@ function syncLocation() {
 window.addEventListener('hashchange', syncLocation);
 markCurrent(outlineLinks, 'frame');
 showStoryScene(storyScenes[0]);
+const planDecisions = buildPlanDecisions();
 syncLocation();
 loadPlan();
 queuePositionUpdate();
-fields.forEach(field => field.addEventListener('input', recordPlan));
-updatePlan();
-document.querySelector('#export-plan').addEventListener('click', () => {
-  const plan = planEntries().map(({ title, prompt, note }) =>
-    '## ' + title + '\n\n' + prompt + '\n\n' + (note || '[Add your decision]'));
-  download('Democracy-Labs-My-Adoption-Plan.md', '# My Democracy Labs adoption plan\n\n' + plan.join('\n\n') + '\n');
-  planStatus.textContent = 'Your plan download is ready.';
+for (const field of actionFields) field.addEventListener('input', () => recordPlan(field));
+window.addEventListener('storage', event => {
+  if (event.storageArea === localStorage && (event.key === storageKey || event.key === null)) loadPlan();
 });
+document.querySelector('#export-plan').addEventListener('click', downloadPlan);

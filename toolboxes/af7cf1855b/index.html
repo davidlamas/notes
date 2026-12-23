@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="../../assets/site-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../css/site.css?v=20261223-3">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="../../css/site.css?v=20261223-4">
+  <script defer src="app.js?v=20261223-4"></script>
 </head>
 <body class="notes-page notes-canvas adoption-toolbox">
   <a class="notes-skip" href="#main">Skip to content</a>
@@ -591,24 +591,68 @@
 
     <section class="plan" id="plan" data-panel="plan" aria-labelledby="plan-title">
       <div class="section-head">
-        <h1 id="plan-title" tabindex="-1">Plan your own inquiry</h1>
-        <p class="measure subtle" id="plan-storage">Use the stage notes for planning decisions. Store participant records in your project’s own approved workspace.</p>
+        <h1 id="plan-title" tabindex="-1">My Lab plan</h1>
+        <p class="measure">Make the decisions your team needs to run its own Lab. Edit them here or on the Roadmap, then download a copy for your team.</p>
       </div>
-      <div class="plan-starters">
-        <h2>Build your research plan</h2>
-        <ol>
-          <li><a href="#frame">Set out what you want to understand</a> and whose experience is needed.</li>
-          <li><a href="#run">Decide what you will record</a>, including what people make and how they explain it.</li>
-          <li><a href="#interpret">Plan to analyse and check your interpretation</a> before you share findings.</li>
-        </ol>
+      <div data-enhanced hidden>
+        <div class="plan-toolbar">
+          <div class="actions">
+            <button class="notes-button" type="button" id="export-plan">Download my plan</button>
+            <a class="notes-button" href="#materials-plan">Planning templates</a>
+          </div>
+          <p class="measure subtle small" id="plan-storage">Plan notes are stored in this browser.</p>
+          <p class="plan-status small" id="plan-status" role="status"></p>
+        </div>
+        <section class="plan-next" aria-labelledby="plan-next-title">
+          <h2 id="plan-next-title">Next action</h2>
+          <div class="plan-next-fields">
+            <div class="notes">
+              <label for="plan-action">What will you do next?</label>
+              <input id="plan-action" type="text" placeholder="e.g. Check dates with the people we need to invite">
+            </div>
+            <div class="notes">
+              <label for="plan-owner">Who will do it?</label>
+              <input id="plan-owner" type="text">
+            </div>
+            <div class="notes">
+              <label for="plan-date">Target date</label>
+              <input id="plan-date" type="date">
+            </div>
+          </div>
+        </section>
+        <div class="plan-workspace">
+          <section aria-labelledby="plan-decisions-title">
+            <h2 id="plan-decisions-title">Plan decisions</h2>
+            <ol class="plan-content" id="plan-content" role="list"></ol>
+          </section>
+          <aside class="plan-review" aria-label="Review your plan">
+            <section aria-labelledby="plan-open-title">
+              <h2 id="plan-open-title">Open decisions</h2>
+              <p class="small subtle" id="plan-summary"></p>
+              <ul id="plan-open-list"></ul>
+            </section>
+            <section aria-labelledby="plan-review-title">
+              <h2 id="plan-review-title">Review with your team</h2>
+              <ul>
+                <li>Whose experience could change your understanding of the question? Check how you will hear from them.</li>
+                <li>For each activity, agree what people can make or express and what you have permission to keep.</li>
+                <li>Agree who can challenge your interpretation and how you will share it back.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
       </div>
-      <p id="plan-summary">Your stage decisions will appear here as you write.</p>
-      <ol class="plan-content" id="plan-content" hidden></ol>
-      <div class="actions" data-enhanced hidden>
-        <button class="notes-button" type="button" id="export-plan">Download my plan</button>
-      </div>
-      <p class="plan-status small" id="plan-status" role="status"></p>
-      <noscript><p>Enable JavaScript to save stage notes and download your plan.</p></noscript>
+      <template id="plan-decision-template">
+        <li class="plan-decision">
+          <div class="plan-decision-heading">
+            <h3><label></label></h3>
+            <a class="small">Roadmap guidance</a>
+          </div>
+          <p class="plan-decision-prompt small subtle"></p>
+          <textarea rows="3"></textarea>
+        </li>
+      </template>
+      <noscript><p><a href="templates/local-protocol.md" download>Download the Lab protocol template</a> to work on your plan offline.</p></noscript>
     </section>
 
     <section class="resources" id="resources" data-panel="resources" aria-labelledby="resources-title">
