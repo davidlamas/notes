@@ -1,0 +1,7 @@
+intake_ids,action,reason,working_item_ids,effect_on_analysis
+R01 R06,Use R01; log R06 as duplicate,Both link to map01 and the same explanation. Normalise P1 and P01 to P01.,H01,"One contribution, one working item."
+R02,Label facilitator paraphrase,There is no verbatim transcript in this example.,H02,Can paraphrase the account; do not present it as a quote.
+R03,Normalise group label and retain the evidence kind,Group 1 becomes G01. The storyboard is an imagined change.,H03,Use as evidence of what the group imagined.
+R04 R05 R09,Normalise phase names,The intake used several spellings for the same phase.,H04 H05 H09,Compare phases while preserving the original labels in the intake.
+R07,Leave unknown fields blank and retain uncertainty,The observation gives no confirmed reason and cannot be attributed to a contributor.,H07,Do not use it to infer a motive or count another perspective.
+R08,Exclude; record synthetic withdrawal,The record is marked withdrawn. The fictional intake contains no substantive contribution.,,Do not code or share as evidence.

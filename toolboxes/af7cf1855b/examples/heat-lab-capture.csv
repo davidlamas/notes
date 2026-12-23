@@ -1,0 +1,10 @@
+intake_id,phase_as_logged,source_ref,contributor_as_logged,source_type,record,training_use_status
+R01,pre lab,map01,P1,annotated route sketch and explanation,P1 marked a shaded bench on a detour and said the stop makes the journey possible.,include
+R02,workshop,notes02,P02,spoken account noted by facilitator,Avoids crossing when the signal is too short to get across with a mobility aid.,include
+R03,Workshop,board3,group 1,group storyboard with explanation,Group moves bench to near side of crossing so the rest point can be reached. This is an imagined change.,include
+R04,after,follow04,P03,follow-up account,Can get to the shaded bench but avoids it when the road noise makes a pause unpleasant.,include
+R05,Pre-Lab,diary05,P04,sensitising diary,At dawn takes the direct route and does not usually need to stop.,include
+R06,pre-lab,map01,P01,annotated route sketch and explanation,"Duplicate export of R01, same sketch and explanation.",include
+R07,workshop,field07,not recorded,observation,A person stopped at the crossing. No reason was recorded.,include
+R08,follow-up,,P05,written account,[No contribution retained in this example.],withdrawn
+R09,follow-up,follow09,P01,follow-up account,"The shaded bench is reachable early, but the crossing is harder to use at school closing time.",include

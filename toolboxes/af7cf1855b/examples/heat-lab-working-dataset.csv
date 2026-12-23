@@ -1,0 +1,8 @@
+item_id,intake_id,phase,source_ref,contributor_id,source_type,working_extract,evidence_kind,note
+H01,R01,sensitising,map01,P01,annotated route sketch and explanation,P01 marked a shaded bench on a detour and said the stop makes the journey possible.,reported experience and annotated artefact,Keep the explanation with the sketch.
+H02,R02,workshop,notes02,P02,spoken account noted by facilitator,Avoids crossing when the signal is too short to get across with a mobility aid.,facilitator paraphrase of reported experience,"Paraphrase, not recorded speech."
+H03,R03,workshop,board3,G01,group storyboard with explanation,Group moves bench to near side of crossing so the rest point can be reached.,imagined future and group artefact,Group membership is unspecified. No implemented change is observed.
+H04,R04,follow-up,follow04,P03,follow-up account,Can get to the shaded bench but avoids it when the road noise makes a pause unpleasant.,reported experience,An accessible route does not explain every decision to stop.
+H05,R05,sensitising,diary05,P04,sensitising diary,At dawn takes the direct route and does not usually need to stop.,reported experience,Time of day matters.
+H07,R07,workshop,field07,,observation,A person stopped at the crossing. No reason was recorded.,observed action,Contributor and reason unknown. Avoid inferring intent.
+H09,R09,follow-up,follow09,P01,follow-up account,"The shaded bench is reachable early, but the crossing is harder to use at school closing time.",reported experience,Same person as H01. Consider timing alongside the original sketch.

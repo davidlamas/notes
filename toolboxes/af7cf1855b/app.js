@@ -10,6 +10,7 @@ const analysisSelect = document.querySelector('#analysis-view');
 const analysisReadings = document.querySelectorAll('[data-reading]');
 const outlineLinks = [...document.querySelectorAll('#outline a')];
 const sectionLinks = [...document.querySelectorAll('#toolbox-sections a')];
+const analysisLinks = [...document.querySelectorAll('.analysis-nav a')];
 const panels = [...document.querySelectorAll('[data-panel]')];
 const stages = [...document.querySelectorAll('.stage')];
 const storyScenes = [...document.querySelectorAll('.story-scene')];
@@ -42,17 +43,21 @@ const planPrompts = {
     title: 'Activities and local changes',
     prompt: 'What will participants do or make, why did you choose those activities, and what will you adapt for this setting?'
   },
+  'data-plan': {
+    title: 'Data collection and stewardship',
+    prompt: 'What will you collect in each phase, and how will it help answer the question? Who checks it? Agree IDs, permissions, storage, access and a fallback.'
+  },
   rehearse: {
     title: 'Rehearsal and revisions',
-    prompt: 'Who will try the full sequence, what will you check with them, and when will you revise the plan?'
+    prompt: 'Who will try the full sequence? Test whether one sample contribution can be captured with permission and traced to its prompt and context. When will you revise the plan?'
   },
   run: {
     title: 'Facilitation and capture',
-    prompt: 'Who will lead and document the Lab? What will you record with permission, and how will you log changes during the session?'
+    prompt: 'Who will facilitate and document the Lab? Who will check the register and log missed perspectives, refused recordings and changes to the activities?'
   },
   interpret: {
-    title: 'Analysis and interpretation',
-    prompt: 'How will you connect accounts and artefacts to insights? How will you keep disagreements visible and check another reading?'
+    title: 'Data preparation and analysis',
+    prompt: 'Who will reconcile and clean the dataset, and when? Decide what you will code, how the team will develop and review themes, and how you will trace each insight to supporting and competing evidence.'
   },
   share: {
     title: 'Sharing and follow-up',
@@ -105,6 +110,7 @@ function showRoute(id) {
 
   const storyScene = target?.closest('.story-scene');
   if (storyScene) showStoryScene(storyScene);
+  markCurrent(analysisLinks, target?.closest('.analysis-section')?.id);
 
   const disclosure = target?.closest('.stage, .case, .stage-links');
   if (disclosure) {
