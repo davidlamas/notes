@@ -5570,16 +5570,24 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .adoption-toolbox .analysis-output { margin-block-end: .7rem; }
 .adoption-toolbox .story-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; margin-block-start: .7rem; }
 .adoption-toolbox .story-controls .notes-button { display: inline-flex; min-height: 44px; align-items: center; }
-.adoption-toolbox :is(.story-scene, .analysis-two-col) figure { margin: 0; min-width: 0; }
-.adoption-toolbox .method-figure { margin: .9rem 0 1.2rem; max-width: 48rem; }
-.adoption-toolbox .chapter-context .method-figure { max-width: 36rem; }
-.adoption-toolbox :is(.story-scene, .analysis-two-col, .method-figure) img {
+.adoption-toolbox .story-scene > figure { margin: 0; min-width: 0; }
+.adoption-toolbox .story-scene > figure:not(.method-figure) img { border: 1px solid var(--line); }
+.adoption-toolbox .story-scene > .method-figure { grid-column: 1 / -1; }
+.adoption-toolbox .story-scene > div:first-child:has(+ .method-figure) { grid-column: 1 / -1; }
+.adoption-toolbox .case-artefacts > .method-figure { grid-column: 1 / -1; }
+.adoption-toolbox :is(.method-figure, .case figure.method-figure) {
+  width: min(100%, var(--diagram-width));
+  max-width: none;
+  margin: .9rem 0 1.2rem;
+}
+.adoption-toolbox .method-figure > a { display: block; }
+.adoption-toolbox :is(.story-scene, .method-figure) img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--line);
 }
-.adoption-toolbox :is(.story-scene, .analysis-two-col, .method-figure) figcaption {
+.adoption-toolbox figure.method-figure img { border: 0; }
+.adoption-toolbox :is(.story-scene, .method-figure) figcaption {
   margin-top: .35rem;
   font-size: .9rem;
   color: var(--muted);
