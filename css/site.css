@@ -5282,7 +5282,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 .adoption-toolbox .toolbox-funding a {
   display: inline-block;
-  inline-size: min(100%, 36rem);
+  inline-size: min(100%, 12rem);
 }
 .adoption-toolbox .toolbox-funding img {
   display: block;
