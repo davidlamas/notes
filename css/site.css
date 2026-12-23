@@ -5458,6 +5458,21 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .adoption-toolbox textarea { display: block; width: 100%; padding: .55rem; resize: vertical; }
 .adoption-toolbox select { min-height: 44px; padding: .35rem .5rem; max-width: 100%; }
 
+.adoption-toolbox .shared-inquiry h2,
+.adoption-toolbox .adaptations-index h2 {
+  font-size: var(--subheading-size);
+  margin-block-end: .4rem;
+}
+.adoption-toolbox .adaptations-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin-block: 1.4rem;
+}
+.adoption-toolbox .adaptations-index > div { border-top: 1px solid var(--line); padding-block-start: .65rem; }
+.adoption-toolbox .adaptations-index ul { list-style: none; margin: 0; padding: 0; }
+.adoption-toolbox .adaptations-index li + li { margin-block-start: .45rem; }
+.adoption-toolbox .adaptations-index small { display: block; color: var(--muted); }
 .adoption-toolbox .case-pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -5592,7 +5607,9 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .adoption-toolbox :is(.field-grid, .story-scene, .method-figures) img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .adoption-toolbox .field-grid img { aspect-ratio: 16 / 10; object-fit: cover; }
 .adoption-toolbox :is(.field-grid, .story-scene, .method-figures) figcaption { margin-top: .35rem; font-size: .9rem; color: var(--muted); }
-.adoption-toolbox .field-grid figcaption p { margin-block: .25rem .4rem; }
+.adoption-toolbox .field-grid article { border-top: 1px solid var(--line); padding-block-start: .6rem; }
+.adoption-toolbox .field-grid article > figure { margin-block-start: .6rem; }
+.adoption-toolbox .field-grid .stage-facts { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
 .adoption-toolbox .field-cases { margin-block-start: clamp(1.6rem, 3vw, 2.8rem); }
 .adoption-toolbox .resources .material-list {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5605,5 +5622,5 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   .adoption-toolbox :is(.field-grid, .resources .material-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 43.99rem) {
-  .adoption-toolbox :is(.story-scene, .field-grid, .method-figures, .resources .material-list) { grid-template-columns: 1fr; }
+  .adoption-toolbox :is(.adaptations-index, .story-scene, .field-grid, .method-figures, .resources .material-list) { grid-template-columns: 1fr; }
 }
