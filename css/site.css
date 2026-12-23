@@ -5293,7 +5293,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   inline-size: 100%;
   block-size: auto;
 }
-.adoption-toolbox .notes-container > section + section {
+.adoption-toolbox .notes-container > section:not([hidden]) ~ section:not([hidden]) {
   margin-block-start: clamp(2.75rem, 6vw, 5rem);
 }
 .adoption-toolbox .toolbox-sections,
@@ -5391,11 +5391,12 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   list-style: none;
 }
 .adoption-toolbox summary::-webkit-details-marker { display: none; }
-.adoption-toolbox details > summary :is(h2, h3) {
+.adoption-toolbox details > summary :is(h2, h3),
+.adoption-toolbox :is(.story-section, .plan-next, #plan-decisions, .plan-review) h2 {
   font-size: var(--subheading-size);
   line-height: 1.3;
-  margin: 0;
 }
+.adoption-toolbox details > summary :is(h2, h3) { margin: 0; }
 .adoption-toolbox details > summary::after {
   content: "";
   flex: none;
@@ -5446,8 +5447,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .adoption-toolbox textarea { display: block; width: 100%; padding: .55rem; resize: vertical; }
 .adoption-toolbox select { min-height: 44px; padding: .35rem .5rem; max-width: 100%; }
 
-.adoption-toolbox .shared-inquiry { margin-block-end: 1.4rem; }
-.adoption-toolbox .shared-inquiry h2 { font-size: var(--subheading-size); margin-block-end: .4rem; }
 .adoption-toolbox .case-artefacts,
 .adoption-toolbox .resources .material-list {
   display: grid;
@@ -5467,7 +5466,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   border-inline-start: 2px solid var(--accent);
   background: var(--sage);
 }
-.adoption-toolbox .notes-container > .plan { margin-block-start: 0; }
 .adoption-toolbox .plan-toolbar .actions { margin-block: 0 .45rem; }
 .adoption-toolbox .plan-status { margin-block-start: .45rem; }
 .adoption-toolbox .plan-status:empty { display: none; }
@@ -5536,7 +5534,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   .adoption-toolbox :is(.notes-header, .actions, .outline, .notes-skip) { display: none; }
   .adoption-toolbox .section-layout { display: block; }
   .adoption-toolbox :is(.exercise fieldset, .exercise-result) { display: none; }
-  .adoption-toolbox .notes-container > section + section { margin-block-start: 1.25rem; }
+  .adoption-toolbox .notes-container > section:not([hidden]) ~ section:not([hidden]) { margin-block-start: 1.25rem; }
 }
 
 /* Democracy Labs research views and storyboard */
@@ -5558,15 +5556,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   min-height: 44px;
 }
 .adoption-toolbox #stage-next { margin-inline-start: auto; }
-.adoption-toolbox .roadmap-extras {
-  margin-block-start: clamp(1.6rem, 4vw, 2.8rem);
-  max-width: 62rem;
-}
-.adoption-toolbox .roadmap-extras > details { padding-inline: .25rem; }
-.adoption-toolbox .roadmap-extras > details + details { border-block-start: 0; }
-.adoption-toolbox .roadmap-extras > details[open] { padding-block-end: .8rem; }
-.adoption-toolbox .roadmap-extras .stage-links { margin-block-end: 0; }
-.adoption-toolbox .story-section { margin-block-start: 1.5rem; }
 .adoption-toolbox .labs-next { margin-block-start: 1rem; }
 .adoption-toolbox .case-steps { max-width: 70ch; padding-inline-start: 1.5rem; }
 .adoption-toolbox .case-steps li + li { margin-block-start: .55rem; }

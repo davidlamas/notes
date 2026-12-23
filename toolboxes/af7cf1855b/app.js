@@ -15,11 +15,11 @@ const readingOutlines = new Map([...document.querySelectorAll('.outline')].map(o
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
   return [outline.closest('[data-panel]'), { links, sections }];
 }));
-const roadmap = document.querySelector('#roadmap');
-const roadmapStages = [...roadmap.querySelectorAll('.stage')];
+const planning = document.querySelector('#planning');
+const planningStages = [...planning.querySelectorAll('.stage')];
 const stagePrevious = document.querySelector('#stage-previous');
 const stageNext = document.querySelector('#stage-next');
-let currentStage = roadmapStages[0];
+let currentStage = planningStages[0];
 const storyboard = document.querySelector('#storyboard');
 const storyScenes = [...storyboard.querySelectorAll('.story-scene')];
 let storyIndex = 0;
@@ -31,7 +31,7 @@ let activePanel = panels[0];
 const header = document.querySelector('.notes-header');
 const sources = document.querySelector('#sources-dialog');
 const sourcesOpen = document.querySelector('#sources-open');
-const roadmapFields = [...document.querySelectorAll('.stage textarea')];
+const stageFields = [...document.querySelectorAll('.stage textarea')];
 const actionFields = [...document.querySelectorAll('.plan-next input')];
 const planContent = document.querySelector('#plan-content');
 const planSummary = document.querySelector('#plan-summary');
@@ -95,15 +95,15 @@ function markCurrent(links, activeId) {
   }
 }
 
-function showRoadmapStage(stage) {
+function showPlanningStage(stage) {
   currentStage = stage;
-  for (const item of roadmapStages) item.hidden = item !== stage;
-  markCurrent(readingOutlines.get(roadmap).links, stage.id);
+  for (const item of planningStages) item.hidden = item !== stage;
+  markCurrent(readingOutlines.get(planning).links, stage.id);
 
-  const index = roadmapStages.indexOf(stage);
+  const index = planningStages.indexOf(stage);
   for (const [link, neighbour, direction] of [
-    [stagePrevious, roadmapStages[index - 1], '← '],
-    [stageNext, roadmapStages[index + 1], ' →']
+    [stagePrevious, planningStages[index - 1], '← '],
+    [stageNext, planningStages[index + 1], ' →']
   ]) {
     link.hidden = !neighbour;
     if (neighbour) {
@@ -145,13 +145,13 @@ function showRoute(id) {
 
   if (activePanel === storyboard) {
     showStoryScene(target?.closest('.story-scene') ?? storyScenes[storyIndex]);
-  } else if (activePanel === roadmap) {
+  } else if (activePanel === planning) {
     const stage = target?.closest('.stage');
     if (stage) stage.open = true;
-    showRoadmapStage(stage ?? currentStage);
+    showPlanningStage(stage ?? currentStage);
   }
 
-  const disclosure = target?.closest('details:is(.stage, .case, .planning-group, .analysis-section, .material-group, .stage-links)');
+  const disclosure = target?.closest('details:is(.stage, .case, .analysis-section, .material-group, .stage-links)');
   if (disclosure) {
     disclosure.open = true;
     if (disclosure === target) return disclosure.querySelector('summary');
@@ -163,8 +163,8 @@ function showRoute(id) {
 
 function buildPlanDecisions() {
   const template = document.querySelector('#plan-decision-template');
-  return roadmapFields.map(roadmapField => {
-    const stageId = roadmapField.closest('.stage').id;
+  return stageFields.map(stageField => {
+    const stageId = stageField.closest('.stage').id;
     const { title, prompt } = planPrompts[stageId];
     const card = template.content.firstElementChild.cloneNode(true);
     const label = card.querySelector('label');
@@ -176,7 +176,7 @@ function buildPlanDecisions() {
     card.tabIndex = -1;
     label.textContent = title;
     guidance.href = '#' + stageId;
-    guidance.setAttribute('aria-label', 'Roadmap guidance for ' + title.toLowerCase());
+    guidance.setAttribute('aria-label', 'Planning guidance for ' + title.toLowerCase());
     description.id = card.id + '-prompt';
     description.textContent = prompt;
     planField.id = card.id + '-answer';
@@ -191,15 +191,15 @@ function buildPlanDecisions() {
     openItem.append(link);
     openList.append(openItem);
 
-    roadmapField.addEventListener('input', () => {
-      planField.value = roadmapField.value;
-      recordPlan(roadmapField);
+    stageField.addEventListener('input', () => {
+      planField.value = stageField.value;
+      recordPlan(stageField);
     });
     planField.addEventListener('input', () => {
-      roadmapField.value = planField.value;
-      recordPlan(roadmapField);
+      stageField.value = planField.value;
+      recordPlan(stageField);
     });
-    return { title, prompt, roadmapField, planField, openItem };
+    return { title, prompt, stageField, planField, openItem };
   });
 }
 
@@ -230,10 +230,10 @@ function readSavedPlan() {
 function loadPlan() {
   try {
     const notes = readSavedPlan();
-    for (const field of [...roadmapFields, ...actionFields]) {
+    for (const field of [...stageFields, ...actionFields]) {
       field.value = typeof notes[field.id] === 'string' ? notes[field.id] : '';
     }
-    for (const { planField, roadmapField } of planDecisions) planField.value = roadmapField.value;
+    for (const { planField, stageField } of planDecisions) planField.value = stageField.value;
     setStorageMessage(true);
   } catch {
     setStorageMessage(false);
@@ -300,13 +300,13 @@ document.addEventListener('click', event => {
   }
 
   const target = showRoute(id);
-  if (adjacentStage) roadmap.scrollIntoView();
+  if (adjacentStage) planning.scrollIntoView();
   if (target) requestAnimationFrame(() => target.focus({ preventScroll: true }));
 });
 let positionFrame = 0;
 function markReadingPosition() {
   const outline = readingOutlines.get(activePanel);
-  if (outline && activePanel !== roadmap) {
+  if (outline && activePanel !== planning) {
     const { links, sections } = outline;
     const marker = Math.max(0, header.getBoundingClientRect().bottom) + 32;
     const anchor = document.getElementById(location.hash.slice(1));
@@ -326,14 +326,20 @@ window.addEventListener('scroll', queuePositionUpdate, { passive: true });
 window.addEventListener('resize', queuePositionUpdate);
 sourcesOpen.addEventListener('click', () => sources.showModal());
 sources.addEventListener('close', () => sourcesOpen.focus());
-const routeAliases = new Map([['', 'storyboard'], ['start', 'roadmap'], ['adaptation-domains', 'cases']]);
+const routeAliases = new Map([
+  ['', 'storyboard'],
+  ['start', 'planning'],
+  ['roadmap', 'planning'],
+  ['title', 'planning'],
+  ['adaptation-domains', 'cases']
+]);
 function syncLocation() {
   const hash = location.hash.slice(1);
   const id = routeAliases.get(hash) ?? hash;
   showRoute(id);
   const target = document.getElementById(id);
   if (target?.matches('[data-panel]')) window.scrollTo(0, 0);
-  else if (target?.matches('.stage')) roadmap.scrollIntoView();
+  else if (target?.matches('.stage')) planning.scrollIntoView();
   else if (target?.matches('.story-scene')) storyboard.scrollIntoView();
   else target?.scrollIntoView();
   queuePositionUpdate();
