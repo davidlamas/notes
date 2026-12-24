@@ -5535,8 +5535,8 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .adoption-toolbox .plan-review li + li { margin-block-start: .35rem; }
 .adoption-toolbox .resources .material-list { list-style: none; padding: 0; margin: 0; }
 .adoption-toolbox .material-list li { padding-block-start: .55rem; border-top: 1px solid var(--line); }
-.adoption-toolbox .source-body h3 { margin-block-start: .9rem; }
-.adoption-toolbox .source-body p + p { margin-block-start: .35rem; }
+:is(.adoption-toolbox, .examples-manager) .source-body h3 { margin-block-start: .9rem; }
+:is(.adoption-toolbox, .examples-manager) .source-body p + p { margin-block-start: .35rem; }
 
 @media (max-width: 57rem), (max-height: 36rem) {
   .adoption-toolbox .section-layout { grid-template-columns: 1fr; gap: .7rem; }

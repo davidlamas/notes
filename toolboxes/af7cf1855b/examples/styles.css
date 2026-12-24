@@ -19,7 +19,7 @@
   .adoption-toolbox #cases .examples-sidebar { position: static; }
 }
 
-.examples-manager {
+.examples-manager :is(main, #editor, #review) {
   --accent: #423d75;
   --sage: var(--lilac);
 }
@@ -34,7 +34,8 @@
   align-items: center;
   gap: .45rem;
 }
-.examples-manager :is(.notes-button, .icon-button) { min-height: 44px; }
+.examples-manager :is(main, #editor, #review) :is(.notes-button, .icon-button),
+.examples-manager #sign-out { min-height: 44px; }
 .examples-manager .manager-intro {
   padding: clamp(.85rem, 2vw, 1.35rem);
   margin-bottom: 1.2rem;
