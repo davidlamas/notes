@@ -5269,6 +5269,8 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 /* Democracy Labs Adoption Toolbox */
 .adoption-toolbox {
   --toolbox-pastel: var(--sage);
+}
+:is(.adoption-toolbox, .examples-manager) {
   display: flex;
   flex-direction: column;
   min-block-size: 100vh;
@@ -5306,19 +5308,19 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 .adoption-toolbox .notes-button:hover { background: var(--toolbox-pastel); }
 .adoption-toolbox [data-panel] .notes-table th[scope="col"] { background: var(--toolbox-tint); }
-.adoption-toolbox > main {
+:is(.adoption-toolbox, .examples-manager) > main {
   flex: 1 0 auto;
   padding-block-end: 1.5rem;
 }
-.adoption-toolbox .toolbox-funding {
+:is(.adoption-toolbox, .examples-manager) .toolbox-funding {
   padding-block: 0 1rem;
   text-align: end;
 }
-.adoption-toolbox .toolbox-funding a {
+:is(.adoption-toolbox, .examples-manager) .toolbox-funding a {
   display: inline-block;
   inline-size: min(100%, 12rem);
 }
-.adoption-toolbox .toolbox-funding img {
+:is(.adoption-toolbox, .examples-manager) .toolbox-funding img {
   display: block;
   inline-size: 100%;
   block-size: auto;

@@ -5,6 +5,8 @@ const byId = id => document.getElementById(id);
 const form = byId('example-form');
 const editor = byId('editor');
 const review = byId('review');
+const about = byId('about-dialog');
+const aboutOpen = byId('about-open');
 const imageInput = byId('example-image');
 const scratchKey = 'democracy-labs.example-draft.v1';
 const sessionKey = 'democracy-labs.examples-session.v1';
@@ -360,6 +362,8 @@ function showSession() {
 }
 
 buildFields();
+aboutOpen.addEventListener('click', () => about.showModal());
+about.addEventListener('close', () => aboutOpen.focus());
 byId('continue-draft').hidden = !readScratch();
 byId('new-example').addEventListener('click', () => showEditor());
 byId('continue-draft').addEventListener('click', () => showEditor(null, readScratch()));

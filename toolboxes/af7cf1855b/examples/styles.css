@@ -25,6 +25,7 @@
 }
 .examples-manager .notes-header { grid-template-columns: minmax(0, 1fr) auto; }
 .examples-manager .notes-header > .notes-wordmark { grid-column: 1; }
+.examples-manager .manager-header-actions { display: flex; align-items: center; gap: .65rem; }
 .examples-manager .manager-tools,
 .examples-manager .editor-actions,
 .examples-manager .row-actions {
@@ -91,7 +92,7 @@
   padding: 0;
 }
 .examples-manager .icon-button svg { width: 1.05rem; height: 1.05rem; }
-.examples-manager .notes-dialog { width: min(60rem, calc(100% - 2rem)); }
+.examples-manager :is(#editor, #review) { width: min(60rem, calc(100% - 2rem)); }
 .examples-manager .editor-grid,
 .examples-manager .stage-facts {
   display: grid;

@@ -15,7 +15,10 @@
   <a class="notes-skip" href="#main">Skip to content</a>
   <header class="notes-header">
     <a class="notes-wordmark" href="../#cases">Democracy Labs <small>Adoption toolbox</small></a>
-    <button class="notes-button notes-header-action" id="sign-out" type="button" hidden>Sign out</button>
+    <div class="manager-header-actions">
+      <button class="notes-button notes-header-action" id="sign-out" type="button" hidden>Sign out</button>
+      <button class="notes-button notes-header-action" id="about-open" type="button" aria-haspopup="dialog" aria-controls="about-dialog">About</button>
+    </div>
   </header>
   <main class="notes-container" id="main">
     <div class="manager-intro">
@@ -52,6 +55,23 @@
       </section>
     </div>
   </main>
+  <footer class="notes-container toolbox-funding">
+    <a href="https://incore-med.interreg-euro-med.eu/">
+      <img src="../images/incore-med-eu.png" width="1311" height="550"
+           alt="INCORE-MED, Interreg Euro-MED. Co-funded by the European Union.">
+    </a>
+  </footer>
+
+  <dialog class="notes-dialog" id="about-dialog" aria-labelledby="about-title">
+    <form method="dialog" class="notes-dialog-close">
+      <button class="notes-button" type="submit" autofocus>Close</button>
+    </form>
+    <h2 id="about-title">About contributions</h2>
+    <p>Share an example of how you adapted Democracy Labs to your setting. Describe your research question, what participants did, how you analysed the material and what you learnt.</p>
+    <p>Use the form to write and preview your example. You can save a draft on this device or download it to work on later. When you are ready, request a one-time email link to sign in and submit it for review.</p>
+    <p>Approved examples appear in the toolbox with your chosen attribution. Sign in with the same address to check your submission, propose edits or request withdrawal. Your sign-in address stays private.</p>
+    <p>For help with a contribution, contact David Lamas at Tallinn University. <a href="mailto:drl@tlu.ee">drl@tlu.ee</a></p>
+  </dialog>
 
   <dialog class="notes-dialog" id="editor" aria-labelledby="editor-title">
     <form method="dialog" class="notes-dialog-close">
