@@ -58,4 +58,13 @@ async function loadExamples() {
   }
 }
 
-loadExamples();
+const examplesPanel = document.querySelector('#cases');
+let requested = false;
+function onExamplesVisible() {
+  if (examplesPanel.hidden || requested) return;
+  requested = true;
+  loadExamples();
+}
+const visibility = new MutationObserver(onExamplesVisible);
+visibility.observe(examplesPanel, { attributes: true, attributeFilter: ['hidden'] });
+onExamplesVisible();
