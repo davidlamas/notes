@@ -135,7 +135,10 @@ function goToStoryScene(scene) {
 
 function showRoute(id) {
   const target = document.getElementById(id);
-  if (id !== 'main') activePanel = target?.closest('[data-panel]') ?? panels[0];
+  if (id !== 'main') {
+    const fallback = id.startsWith('contributed-') ? document.querySelector('#cases') : panels[0];
+    activePanel = target?.closest('[data-panel]') ?? fallback;
+  }
   for (const panel of panels) panel.hidden = panel !== activePanel;
   document.title = activePanel.querySelector('h1').textContent.trim() + ' | Democracy Labs adoption toolbox';
   for (const link of sectionLinks) {
@@ -345,6 +348,14 @@ function syncLocation() {
   queuePositionUpdate();
 }
 window.addEventListener('hashchange', syncLocation);
+document.addEventListener('toolbox:contributed-examples', () => {
+  const cases = document.querySelector('#cases');
+  const outline = readingOutlines.get(cases);
+  outline.links = [...cases.querySelectorAll('.outline a')];
+  outline.sections = outline.links.map(link => document.getElementById(link.hash.slice(1)));
+  if (location.hash.startsWith('#contributed-')) syncLocation();
+  else queuePositionUpdate();
+});
 const planDecisions = buildPlanDecisions();
 syncLocation();
 loadPlan();

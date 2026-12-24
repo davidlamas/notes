@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Manage examples | Democracy Labs</title>
+  <link rel="icon" href="../../../assets/site-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="manage.js"></script>
+</head>
+<body class="notes-page notes-canvas examples-manager">
+  <a class="notes-skip" href="#main">Skip to content</a>
+  <header class="notes-header">
+    <a class="notes-wordmark" href="../#cases">Democracy Labs <small>Adoption toolbox</small></a>
+    <button class="notes-button notes-header-action" id="sign-out" type="button" hidden>Sign out</button>
+  </header>
+  <main class="notes-container" id="main">
+    <div class="manager-intro">
+      <h1>Manage examples</h1>
+      <p class="notes-subtitle">Write an example, preview it and submit it for review.</p>
+    </div>
+
+    <div class="manager-tools">
+      <button class="notes-button" id="new-example" type="button">Add an example</button>
+      <button class="notes-button" id="import-example" type="button">Import a draft</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+      <button class="notes-button" id="continue-draft" type="button" hidden>Continue saved draft</button>
+    </div>
+    <form class="signin-form" id="signin-form" hidden>
+      <div>
+        <label for="signin-email">Email address</label>
+        <input id="signin-email" type="email" autocomplete="email" maxlength="254" required>
+      </div>
+      <button class="notes-button" type="submit">Email me a sign-in link</button>
+    </form>
+    <button class="notes-button moderator-signin" id="moderator-sign-in" type="button" hidden>Moderator sign-in</button>
+    <button class="notes-button" id="complete-sign-in" type="button" hidden>Continue signing in</button>
+    <p class="status-line" id="manager-status" role="status"></p>
+
+    <section class="queue" id="queue" aria-labelledby="queue-title">
+      <h2 id="queue-title" tabindex="-1">My submissions</h2>
+      <p class="subtle" id="queue-state">Sign in to see your submissions.</p>
+      <ul id="case-list" hidden></ul>
+    </section>
+  </main>
+
+  <dialog class="notes-dialog" id="editor" aria-labelledby="editor-title">
+    <form method="dialog" class="notes-dialog-close">
+      <button class="notes-button" type="submit">Close</button>
+    </form>
+    <h2 id="editor-title">Add an example</h2>
+    <form id="example-form">
+      <fieldset class="editor-grid" id="example-fields">
+        <legend>Describe your Lab</legend>
+      </fieldset>
+      <fieldset class="editor-grid" id="image-fields">
+        <legend>Image</legend>
+        <div class="wide">
+          <label for="example-image" class="field-label">Add an image (optional)</label>
+          <span class="field-hint" id="image-hint">JPEG, PNG or WebP, up to 2 MB. Use an image with faces blurred. Reattach the image when importing a draft.</span>
+          <input id="example-image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="image-hint">
+          <label class="check" id="keep-image-label" hidden><input type="checkbox" id="keep-image" checked> Keep the current image</label>
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="share-permission" required> I have permission to publish the text, attribution and any image included.</label>
+      <div class="editor-actions">
+        <button class="notes-button" id="preview-example" type="button">Preview</button>
+        <button class="notes-button" id="save-draft" type="button">Save draft on this device</button>
+        <button class="notes-button" id="download-draft" type="button">Download draft</button>
+        <button class="notes-button" id="submit-example" type="submit" hidden>Submit for review</button>
+      </div>
+      <p class="status-line" id="editor-status" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog class="notes-dialog" id="review" aria-labelledby="review-title">
+    <form method="dialog" class="notes-dialog-close">
+      <button class="notes-button" type="submit">Close</button>
+    </form>
+    <h2 id="review-title"></h2>
+    <p class="subtle" id="review-status"></p>
+    <div id="review-body"></div>
+    <details class="review-previous" id="review-previous" hidden>
+      <summary>Compare with published version</summary>
+      <div id="review-previous-body"></div>
+    </details>
+    <label class="review-note" id="review-note-label" hidden>
+      Review note
+      <textarea id="review-note" rows="3" maxlength="1500"></textarea>
+    </label>
+    <div class="editor-actions" id="review-actions"></div>
+    <p class="status-line" id="review-feedback" role="status"></p>
+  </dialog>
+</body>
+</html>
