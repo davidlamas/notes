@@ -3,7 +3,7 @@ import { caseIdPattern, imageTypes, maxImageBytes, normaliseExample } from '../m
 const minute = 60_000;
 const maxFieldsBytes = 64 * 1024;
 const tokenPattern = /^[A-Za-z0-9_-]{43}$/;
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailPattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -79,22 +79,34 @@ function returnToPage(env, code, state) {
   return url.href;
 }
 
+function emailEnabled(env) {
+  return Boolean(env.EMAIL_FROM && env.RATE_SECRET && (env.ZONE_SMTP_PASSWORD || env.EMAIL));
+}
+
 async function sendSignIn(request, env) {
+  requireCondition(emailEnabled(env), 503, 'Email sign-in is currently unavailable.');
   const body = await objectBody(request);
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-  requireCondition(email.length <= 254 && emailPattern.test(email), 400, 'Enter a valid email address.');
+  requireCondition(email.length <= 254 && email.indexOf('@') <= 64 && emailPattern.test(email), 400, 'Enter a valid email address.');
   await limit(env, 'email-ip:' + (request.headers.get('CF-Connecting-IP') || ''), 12, 15);
   await limit(env, 'email:' + email, 3, 15);
-  requireCondition(env.EMAIL && env.EMAIL_FROM, 503, 'Email sign-in is currently unavailable.');
+  await limit(env, 'email-total', 60, 24 * 60);
   const code = await makeSignInCode(env, email, 'contributor');
   try {
-    await env.EMAIL.send({
-      from: env.EMAIL_FROM,
+    const message = {
+      from: { email: env.EMAIL_FROM, name: 'Democracy Labs' },
       to: email,
       subject: 'Sign in to Democracy Labs examples',
       text: 'Open this link to sign in to Manage examples. It expires in 15 minutes.\n\n' +
         returnToPage(env, code) + '\n\nIf you did not ask for this link, you can ignore this message.'
-    });
+    };
+    if (env.ZONE_SMTP_PASSWORD) {
+      const { sendThroughZone } = await import('./zone-mail.js');
+      await sendThroughZone(env, message);
+    } else {
+      if (env.EMAIL_REPLY_TO) message.replyTo = env.EMAIL_REPLY_TO;
+      await env.EMAIL.send(message);
+    }
   } catch {
     await query(env, 'DELETE FROM sign_in_tokens WHERE token_hash=?', await digest(code)).run();
     throw new HttpError(503, 'The sign-in email could not be sent. Try again later.');
@@ -377,7 +389,7 @@ async function route(request, env) {
   const method = request.method;
   if (method === 'GET' && path === '/published') return listCases(env, null);
   if (method === 'GET' && path === '/capabilities') return json({
-    contributor: Boolean(env.EMAIL && env.EMAIL_FROM && env.RATE_SECRET),
+    contributor: emailEnabled(env),
     moderator: Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET && env.GITHUB_CALLBACK_URL
       && env.MODERATOR_GITHUB_ID && env.RATE_SECRET),
     images: Boolean(env.MEDIA)

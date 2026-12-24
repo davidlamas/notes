@@ -2,18 +2,18 @@
   "name": "democracy-labs-examples",
   "main": "worker.js",
   "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
   "vars": {
     "FRONTEND_URL": "https://davidlamas.github.io/notes/toolboxes/af7cf1855b/examples/",
-    "GITHUB_CALLBACK_URL": "https://democracy-labs-examples.YOUR-SUBDOMAIN.workers.dev/auth/moderator/callback"
+    "GITHUB_CALLBACK_URL": "https://democracy-labs-examples.YOUR-SUBDOMAIN.workers.dev/auth/moderator/callback",
+    "EMAIL_FROM": "examples@democracylabs.info",
+    "EMAIL_REPLY_TO": "david.lamas@acm.org"
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "democracy-labs-examples", "database_id": "REPLACE_WITH_DATABASE_ID" }
   ],
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "democracy-labs-examples-media" }
-  ],
-  "send_email": [
-    { "name": "EMAIL" }
   ],
   "triggers": { "crons": ["17 3 * * *"] },
   "observability": { "enabled": false }

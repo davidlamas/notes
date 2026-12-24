@@ -1,0 +1,8 @@
+{
+  "name": "democracy-labs-examples-service",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "worker-mailer": "1.3.1"
+  }
+}
