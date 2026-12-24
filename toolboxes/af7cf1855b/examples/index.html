@@ -23,28 +23,34 @@
       <p class="notes-subtitle">Write an example, preview it and submit it for review.</p>
     </div>
 
-    <div class="manager-tools">
-      <button class="notes-button" id="new-example" type="button">Add an example</button>
-      <button class="notes-button" id="import-example" type="button">Import a draft</button>
-      <input id="import-file" type="file" accept=".json,application/json" hidden>
-      <button class="notes-button" id="continue-draft" type="button" hidden>Continue saved draft</button>
-    </div>
-    <form class="signin-form" id="signin-form" hidden>
-      <div>
-        <label for="signin-email">Email address</label>
-        <input id="signin-email" type="email" autocomplete="email" maxlength="254" required>
-      </div>
-      <button class="notes-button" type="submit">Email me a sign-in link</button>
-    </form>
-    <button class="notes-button moderator-signin" id="moderator-sign-in" type="button" hidden>Moderator sign-in</button>
-    <button class="notes-button" id="complete-sign-in" type="button" hidden>Continue signing in</button>
-    <p class="status-line" id="manager-status" role="status"></p>
-
-    <section class="queue" id="queue" aria-labelledby="queue-title">
-      <h2 id="queue-title" tabindex="-1">My submissions</h2>
-      <p class="subtle" id="queue-state">Sign in to see your submissions.</p>
-      <ul id="case-list" hidden></ul>
+    <section id="sign-in-confirmation" aria-labelledby="sign-in-title" hidden>
+      <h2 id="sign-in-title">Confirm sign-in</h2>
+      <button class="notes-button" id="complete-sign-in" type="button">Continue signing in</button>
     </section>
+
+    <div id="manager-workspace">
+      <div class="manager-tools">
+        <button class="notes-button" id="new-example" type="button">Add an example</button>
+        <button class="notes-button" id="import-example" type="button">Import a draft</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+        <button class="notes-button" id="continue-draft" type="button" hidden>Continue saved draft</button>
+      </div>
+      <form class="signin-form" id="signin-form" hidden>
+        <div>
+          <label for="signin-email">Email address</label>
+          <input id="signin-email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <button class="notes-button" type="submit">Email me a sign-in link</button>
+      </form>
+      <button class="notes-button moderator-signin" id="moderator-sign-in" type="button" hidden>Moderator sign-in</button>
+      <p class="status-line" id="manager-status" role="status" tabindex="-1"></p>
+
+      <section class="queue" id="queue" aria-labelledby="queue-title">
+        <h2 id="queue-title" tabindex="-1">My submissions</h2>
+        <p class="subtle" id="queue-state">Sign in to see your submissions.</p>
+        <ul id="case-list" hidden></ul>
+      </section>
+    </div>
   </main>
 
   <dialog class="notes-dialog" id="editor" aria-labelledby="editor-title">

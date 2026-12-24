@@ -198,8 +198,9 @@ async function loadQueue() {
   try {
     const { cases } = await api('/cases');
     if (!session || request !== currentQueueRequest) return;
+    const moderate = session.role === 'moderator';
     list.replaceChildren();
-    byId('queue-title').textContent = session.role === 'moderator' ? 'Submitted examples' : 'My submissions';
+    byId('queue-title').textContent = moderate ? 'Submitted examples' : 'My submissions';
     for (const record of cases) {
       const row = document.createElement('li');
       row.className = 'case-row';
@@ -216,7 +217,6 @@ async function loadQueue() {
       updated.textContent = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(date);
       const actions = document.createElement('div');
       actions.className = 'row-actions';
-      const moderate = session.role === 'moderator';
       const canPreview = Boolean(record.draft || record.published);
       if (canPreview || moderate) {
         actions.append(button((moderate ? 'Review ' : 'Preview ') + title.textContent,
@@ -481,10 +481,12 @@ async function start() {
       return;
     }
     if (state) sessionStorage.removeItem(oauthKey);
+    const workspace = byId('manager-workspace');
+    const confirmation = byId('sign-in-confirmation');
     const continueButton = byId('complete-sign-in');
-    continueButton.hidden = false;
-    byId('signin-form').hidden = true;
-    byId('moderator-sign-in').hidden = true;
+    workspace.hidden = true;
+    confirmation.hidden = false;
+    continueButton.focus();
     continueButton.addEventListener('click', async () => {
       continueButton.disabled = true;
       try {
@@ -492,12 +494,16 @@ async function start() {
         token = data.token;
         session = data.account;
         sessionStorage.setItem(sessionKey, token);
-        continueButton.hidden = true;
+        confirmation.hidden = true;
+        workspace.hidden = false;
         showSession();
+        byId('queue-title').focus();
       } catch (error) {
-        continueButton.hidden = true;
+        confirmation.hidden = true;
+        workspace.hidden = false;
         showSession();
         report('manager-status', error.message, true);
+        byId('manager-status').focus();
       }
     }, { once: true });
     return;
