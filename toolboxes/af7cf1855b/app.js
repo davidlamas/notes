@@ -15,11 +15,6 @@ const readingOutlines = new Map([...document.querySelectorAll('.outline')].map(o
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
   return [outline.closest('[data-panel]'), { links, sections }];
 }));
-const planning = document.querySelector('#planning');
-const planningStages = [...planning.querySelectorAll('.stage')];
-const stagePrevious = document.querySelector('#stage-previous');
-const stageNext = document.querySelector('#stage-next');
-let currentStage = planningStages[0];
 const storyboard = document.querySelector('#storyboard');
 const storyScenes = [...storyboard.querySelectorAll('.story-scene')];
 let storyIndex = 0;
@@ -95,26 +90,6 @@ function markCurrent(links, activeId) {
   }
 }
 
-function showPlanningStage(stage) {
-  currentStage = stage;
-  for (const item of planningStages) item.hidden = item !== stage;
-  markCurrent(readingOutlines.get(planning).links, stage.id);
-
-  const index = planningStages.indexOf(stage);
-  for (const [link, neighbour, direction] of [
-    [stagePrevious, planningStages[index - 1], '← '],
-    [stageNext, planningStages[index + 1], ' →']
-  ]) {
-    link.hidden = !neighbour;
-    if (neighbour) {
-      link.href = '#' + neighbour.id;
-      const title = neighbour.querySelector('.stage-title').textContent;
-      link.textContent = link === stagePrevious ? direction + title : title + direction;
-      link.setAttribute('aria-label', (link === stagePrevious ? 'Previous stage, ' : 'Next stage, ') + title);
-    }
-  }
-}
-
 function showStoryScene(scene) {
   storyIndex = storyScenes.indexOf(scene);
   for (const item of storyScenes) item.hidden = item !== scene;
@@ -148,18 +123,14 @@ function showRoute(id) {
 
   if (activePanel === storyboard) {
     showStoryScene(target?.closest('.story-scene') ?? storyScenes[storyIndex]);
-  } else if (activePanel === planning) {
-    const stage = target?.closest('.stage');
-    if (stage) stage.open = true;
-    showPlanningStage(stage ?? currentStage);
   }
 
-  const disclosure = target?.closest('details:is(.stage, .case, .analysis-section, .material-group, .stage-links)');
-  if (disclosure) {
-    disclosure.open = true;
-    if (disclosure === target) return disclosure.querySelector('summary');
+  const disclosure = target?.closest('details');
+  for (let section = disclosure; section; section = section.parentElement.closest('details')) {
+    section.open = true;
   }
 
+  if (disclosure && disclosure === target) return disclosure.querySelector(':scope > summary');
   if (target === activePanel) return activePanel.querySelector('h1');
   return target;
 }
@@ -296,20 +267,13 @@ document.addEventListener('click', event => {
     goToStoryScene(document.getElementById(id));
     return;
   }
-  const adjacentStage = link === stagePrevious || link === stageNext;
-  if (adjacentStage) {
-    event.preventDefault();
-    history.pushState(null, '', link.hash);
-  }
-
   const target = showRoute(id);
-  if (adjacentStage) planning.scrollIntoView();
   if (target) requestAnimationFrame(() => target.focus({ preventScroll: true }));
 });
 let positionFrame = 0;
 function markReadingPosition() {
   const outline = readingOutlines.get(activePanel);
-  if (outline && activePanel !== planning) {
+  if (outline) {
     const { links, sections } = outline;
     const marker = Math.max(0, header.getBoundingClientRect().bottom) + 32;
     const anchor = document.getElementById(location.hash.slice(1));
@@ -342,7 +306,6 @@ function syncLocation() {
   showRoute(id);
   const target = document.getElementById(id);
   if (target?.matches('[data-panel]')) window.scrollTo(0, 0);
-  else if (target?.matches('.stage')) planning.scrollIntoView();
   else if (target?.matches('.story-scene')) storyboard.scrollIntoView();
   else target?.scrollIntoView();
   queuePositionUpdate();
