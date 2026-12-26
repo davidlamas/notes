@@ -104,7 +104,6 @@
 .notes-page .notes-skip:focus { transform: none; }
 
 .notes-page .notes-header {
-  position: static;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -312,8 +311,31 @@
   margin-block-end: .3rem;
 }
 
-@media (min-width: 44rem) {
-  .notes-page .notes-header { position: sticky; top: 0; z-index: 30; }
+@media screen {
+  html:has(> body.notes-page) {
+    --notes-header-offset: 3.75rem;
+    scroll-padding-block-start: var(--notes-header-offset);
+  }
+
+  .notes-page .notes-header {
+    --panel: #34483d;
+    --ink: #f7f4ee;
+    --muted: #dce8df;
+    --line: #566e61;
+    --control-line: #b0c9b8;
+    --accent: #c9e6d3;
+    --focus: #f4d49b;
+    --sage: #42584b;
+
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 30;
+  }
+
+  .notes-page .notes-header .notes-tab:is([aria-pressed="true"], [aria-current]) {
+    color: var(--ink);
+    border-block-end-color: var(--accent);
+  }
 }
 
 @media (max-width: 43.99rem) {
@@ -325,8 +347,8 @@
   .notes-page .notes-split { grid-template-columns: minmax(0, 1fr) minmax(15rem, 25%); }
   .notes-page .notes-sidebar {
     position: sticky;
-    top: calc(var(--header-height) + 1rem);
-    max-height: calc(100dvh - var(--header-height) - 2rem);
+    top: calc(var(--notes-header-offset) + 1rem);
+    max-height: calc(100dvh - var(--notes-header-offset) - 2rem);
     overflow: auto;
     padding: .15rem 0 .25rem 1rem;
     border-top: 0;
@@ -718,7 +740,7 @@
   margin-block: 1.5rem;
   padding: 1.25rem 0;
   border-block: 1px solid var(--line);
-  scroll-margin-top: calc(var(--header-height) + 1rem);
+  scroll-margin-top: 1rem;
 }
 :where(.mozbeats) .overview-detail h2 { margin: .4rem 0 .8rem; line-height: 1.15; }
 :where(.mozbeats) #ov-timeline { margin-top: 1.5rem; }
@@ -970,7 +992,7 @@
 }
 :where(.mozbeats) .trace {
   position: sticky;
-  top: 0;
+  top: var(--notes-header-offset);
   z-index: 5;
   background: var(--sage);
   color: var(--ink);
@@ -1211,7 +1233,6 @@
 }
 
 /* Notes landing pages */
-.notes-page .collection-header { position: relative; }
 :where(.notes-collection, .notes-analytics) .collection-brand { display: flex; }
 .notes-page :is(.collection-header, .notes-view-header) .notes-view-switch {
   justify-self: center;
@@ -1889,8 +1910,8 @@ html:has(> body.hci-inquiry) { scroll-behavior: smooth; }
 :where(.hci-inquiry) .map-list { display: none; }
 :where(.hci-inquiry) .detail-panel {
   position: sticky;
-  top: 96px;
-  max-height: calc(100vh - 116px);
+  top: calc(var(--notes-header-offset) + 1.5rem);
+  max-height: calc(100dvh - var(--notes-header-offset) - 2.75rem);
   overflow: auto;
   padding: 24px;
 }
@@ -2660,7 +2681,7 @@ html:has(> body.higher-ed-inquiry) { scroll-behavior: smooth; }
 }
 :where(.higher-ed-inquiry) .section-nav {
   position: sticky;
-  top: var(--header-height);
+  top: var(--notes-header-offset);
   z-index: 20;
   margin: 1.25rem 0 0;
   padding: 10px;
@@ -2683,11 +2704,7 @@ html:has(> body.higher-ed-inquiry) { scroll-behavior: smooth; }
   margin-top: clamp(2.5rem, 5vw, 5rem);
   padding-top: clamp(1.25rem, 3vw, 2.5rem);
   border-top: 1px solid var(--line);
-  scroll-margin-top: calc(var(--header-height) + 4rem);
-}
-@media (max-width: 43.99rem) {
-  :where(.higher-ed-inquiry) .section-nav { top: 0; }
-  :where(.higher-ed-inquiry) .page-section { scroll-margin-top: 4rem; }
+  scroll-margin-top: 4rem;
 }
 :where(.higher-ed-inquiry) .section-heading {
   display: grid;
@@ -2944,8 +2961,8 @@ html:has(> body.higher-ed-inquiry) { scroll-behavior: smooth; }
 }
 :where(.higher-ed-inquiry) .detail-panel {
   position: sticky;
-  top: 142px;
-  max-height: calc(100vh - 164px);
+  top: calc(var(--notes-header-offset) + 5.125rem);
+  max-height: calc(100dvh - var(--notes-header-offset) - 6.5rem);
   overflow: auto;
   padding: 26px;
   border: 1px solid var(--line);
@@ -3416,7 +3433,7 @@ html:has(> body.higher-ed-inquiry) { scroll-behavior: smooth; }
   --control: var(--control-line);
   --mint: var(--sage);
 }
-html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top: 110px; }
+html:has(> body.designerly-inquiry) { scroll-behavior: auto; }
 :where(.designerly-inquiry) a,
 :where(.designerly-inquiry) summary {
   -webkit-tap-highlight-color: transparent;
@@ -3433,7 +3450,7 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
   touch-action: manipulation;
 }
 :where(.designerly-inquiry) [tabindex="-1"]:focus { outline: 0; }
-:where(.designerly-inquiry) [tabindex="-1"] { scroll-margin-top: 110px; }
+:where(.designerly-inquiry) [tabindex="-1"] { scroll-margin-top: 1.25rem; }
 :where(.designerly-inquiry) summary {
   cursor: pointer;
   min-height: 44px;
@@ -3699,7 +3716,7 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
 :where(.designerly-inquiry) .browse-index {
   align-self: start;
   position: sticky;
-  top: 110px;
+  top: calc(var(--notes-header-offset) + 1.25rem);
 }
 :where(.designerly-inquiry) .browse-index ul {
   list-style: none;
@@ -4256,8 +4273,6 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
   :where(.designerly-inquiry) .filter-groups { grid-template-columns: 1fr 1fr; }
 }
 @media(max-width:900px) {
-  html:has(> body.designerly-inquiry) { scroll-padding-top: 20px; }
-  :where(.designerly-inquiry) [tabindex="-1"] { scroll-margin-top: 20px; }
   :where(.designerly-inquiry) .mode-actions { min-width: 140px; }
   :where(.designerly-inquiry) .explore-grid,
   :where(.designerly-inquiry) .labs-grid,
@@ -4281,10 +4296,6 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; scroll-padding-top:
   :where(.designerly-inquiry) .figure { padding: 22px; }
   :where(.designerly-inquiry) .step-composition { gap: 28px; }
   :where(.designerly-inquiry) .step-support { gap: 2rem; }
-}
-@media screen and (min-width: 44rem) and (max-width: 900px) {
-  html:has(> body.designerly-inquiry .static-reading) { scroll-padding-top: 125px; }
-  html:has(> body.designerly-inquiry.mode-presentation) { scroll-padding-top: 105px; }
 }
 @media (max-width: 900px) {
   :where(.designerly-inquiry.projection) .step-composition { gap: clamp(24px,3vw,52px); }
@@ -4665,8 +4676,8 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 :where(.evaluation-tutorial) .station[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
 :where(.evaluation-tutorial) .detail-panel {
   position: sticky;
-  top: 96px;
-  max-height: calc(100vh - 116px);
+  top: calc(var(--notes-header-offset) + 1.5rem);
+  max-height: calc(100dvh - var(--notes-header-offset) - 2.75rem);
   overflow: auto;
   padding: 22px;
 }
@@ -4744,8 +4755,8 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 :where(.evaluation-tutorial) .part p { max-width: 70ch; }
 :where(.evaluation-tutorial) .side {
   position: sticky;
-  top: 96px;
-  max-height: calc(100vh - 116px);
+  top: calc(var(--notes-header-offset) + 1.5rem);
+  max-height: calc(100dvh - var(--notes-header-offset) - 2.75rem);
   overflow: auto;
   padding: 22px;
 }
@@ -4879,7 +4890,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 
 /* Thesis Planning and Research Proposal tutorial components */
 :is(.thesis-planning, .research-proposal) .notes-header-action { text-decoration: none; }
-:is(.thesis-planning, .research-proposal) #main { scroll-margin-block-start: calc(var(--header-height) + .75rem); }
+:is(.thesis-planning, .research-proposal) #main { scroll-margin-block-start: .75rem; }
 :is(.thesis-planning, .research-proposal) .hero { max-width: 76ch; margin-block: 0 clamp(1.4rem, 3vw, 2.4rem); }
 :is(.thesis-planning, .research-proposal) .hero p { margin: .7rem 0 0; }
 :is(.thesis-planning, .research-proposal) .hero .lead { max-width: 65ch; font-size: clamp(1rem, 1.4vw, 1.22rem); }
@@ -4912,7 +4923,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   position: absolute; transform: translate(-50%, -50%); justify-content: center;
   width: max-content; max-width: 29%; min-height: 2.5rem; padding: .34rem .45rem; text-align: center; line-height: 1.2;
 }
-:is(.thesis-planning, .research-proposal) .diagram-node { scroll-margin-block-start: calc(var(--header-height) + .75rem); }
+:is(.thesis-planning, .research-proposal) .diagram-node { scroll-margin-block-start: .75rem; }
 :is(.thesis-planning, .research-proposal) .diagram-node[aria-expanded="true"] { background: var(--sage); color: var(--ink); border-color: var(--accent); }
 :is(.thesis-planning, .research-proposal) .foundation-node { display: flex; justify-content: center; margin-top: .45rem; background: var(--sage); }
 :is(.thesis-planning, .research-proposal) .scope-steps {
@@ -4942,7 +4953,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 :is(.thesis-planning, .research-proposal) figcaption { margin-top: .8rem; font-size: .875rem; color: var(--muted); }
 :is(.thesis-planning, .research-proposal) .concept-detail {
   margin-block: 1rem 2rem; padding: 1rem 1.2rem; background: var(--sage);
-  scroll-margin-block-start: calc(var(--header-height) + .75rem);
+  scroll-margin-block-start: .75rem;
 }
 :is(.thesis-planning, .research-proposal) .concept-detail h2 { font-size: 1.35rem; margin: 0; }
 :is(.thesis-planning, .research-proposal) .concept-detail p { max-width: 80ch; margin: .45rem 0; }
@@ -4970,7 +4981,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 
 /* Thesis Planning timeline and activities */
 .notes-page.thesis-planning .schedule > .notes-subtitle { margin-bottom: 1.4rem; }
-.thesis-planning .goal-section { scroll-margin-block-start: calc(var(--header-height) + .75rem); }
+.thesis-planning .goal-section { scroll-margin-block-start: .75rem; }
 .thesis-planning .goal-section + .goal-section { margin-block-start: 2rem; }
 .thesis-planning .goal-section h2 { margin: 0 0 .55rem; }
 .thesis-planning .goal-section p { max-width: 76ch; }
@@ -4992,17 +5003,17 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 .thesis-planning .timeline-week-link {
   display: grid; gap: .15rem; padding: .5rem .75rem; color: var(--ink); text-decoration: none;
-  scroll-margin-block-start: calc(var(--header-height) + .75rem);
+  scroll-margin-block-start: .75rem;
 }
 .thesis-planning .timeline-card:has(.timeline-week-link:hover) { border-color: var(--ink); }
 .thesis-planning .timeline-card:has([aria-current="true"]) { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
 .thesis-planning .timeline-card.independent-week { background: var(--lilac); }
 .thesis-planning .timeline-task { margin: 0; padding: 0 .75rem .65rem; max-width: 66ch; font-size: .95rem; }
-.thesis-planning #timeline-preview { position: sticky; top: calc(var(--header-height) + 1rem); align-self: start; min-width: 0; }
+.thesis-planning #timeline-preview { position: sticky; top: calc(var(--notes-header-offset) + 1rem); align-self: start; min-width: 0; }
 .thesis-planning .timeline-detail {
-  max-height: calc(100dvh - var(--header-height) - 2rem); overflow: auto; overflow-wrap: anywhere;
+  max-height: calc(100dvh - var(--notes-header-offset) - 2rem); overflow: auto; overflow-wrap: anywhere;
   padding: clamp(.85rem, 2vw, 1.35rem); border: 1px solid var(--control-line); background: var(--panel);
-  scroll-margin-block-start: calc(var(--header-height) + .75rem);
+  scroll-margin-block-start: .75rem;
 }
 .thesis-planning .timeline-detail h2 { margin: .3rem 0 .45rem; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.15; }
 .thesis-planning .timeline-detail h3 { margin: .85rem 0 .2rem; font-size: .9rem; }
@@ -5045,7 +5056,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 /* Research Proposal outline and guide */
 .research-proposal .fine { color: var(--muted); font-size: .9rem; }
 .research-proposal .notes-tab { display: flex; align-items: center; }
-.research-proposal :is(section[id], .outline > li, .component-guide h3) { scroll-margin-block-start: calc(var(--header-height) + 1.25rem); }
+.research-proposal :is(section[id], .outline > li, .component-guide h3) { scroll-margin-block-start: 1.25rem; }
 .research-proposal .section-intro { margin: .55rem 0 1.1rem; }
 .research-proposal .proposal-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 3.5vw, 3rem); }
 .research-proposal .outline { margin: 0; padding-inline-start: 1.35rem; }
@@ -5098,7 +5109,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 .research-proposal .gantt td.planned { background: var(--sage); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 @media (min-width: 56rem) {
   .research-proposal .proposal-layout.enhanced { grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr); }
-  .research-proposal .guide-dock { position: sticky; top: calc(var(--header-height) + 1.15rem); }
+  .research-proposal .guide-dock { position: sticky; top: calc(var(--notes-header-offset) + 1.15rem); }
   .research-proposal .guide-dock .component-guide { margin-block: 0; }
 }
 .research-proposal .framework figure { display: flex; flex-direction: column; }
@@ -5375,7 +5386,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   color: var(--ink);
   border-color: var(--accent);
 }
-.adoption-toolbox main [id] { scroll-margin-block-start: calc(var(--header-height) + 1rem); }
+.adoption-toolbox main [id] { scroll-margin-block-start: 1rem; }
 .adoption-toolbox p { margin: 0; }
 .adoption-toolbox p + p { margin-top: .65rem; }
 .adoption-toolbox .measure { max-width: 65ch; }
@@ -5424,7 +5435,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   gap: clamp(1.25rem, 3.8vw, 3rem);
   align-items: start;
 }
-.adoption-toolbox .outline { position: sticky; top: calc(var(--header-height) + 1rem); }
+.adoption-toolbox .outline { position: sticky; top: calc(var(--notes-header-offset) + 1rem); }
 .adoption-toolbox .outline ol { list-style: none; margin: 0; padding: 0; }
 .adoption-toolbox .outline a {
   display: flex;
@@ -5572,15 +5583,11 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   .adoption-toolbox .outline a { border-inline-start: 0; border-block-end: 2px solid transparent; padding-inline: .5rem; }
 }
 @media (max-width: 71.99rem) {
-  .adoption-toolbox .notes-header {
-    position: static;
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
+  .adoption-toolbox .notes-header { grid-template-columns: minmax(0, 1fr) auto; }
   .adoption-toolbox .notes-header > .notes-wordmark { grid-area: 1 / 1; }
   .adoption-toolbox .notes-header-action { grid-area: 1 / 2; }
   .adoption-toolbox .notes-header .toolbox-sections { grid-column: 1 / -1; }
   .adoption-toolbox main [id] { scroll-margin-block-start: .75rem; }
-  .adoption-toolbox .outline { top: .75rem; }
 }
 @media (max-width: 43.99rem) {
   .adoption-toolbox :is(.case-artefacts, .resources ul) { grid-template-columns: 1fr; }
