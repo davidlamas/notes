@@ -341,6 +341,9 @@
 @media (max-width: 43.99rem) {
   .notes-page .notes-header { grid-template-columns: minmax(0, 1fr) auto; }
   .notes-page .notes-header > .notes-wordmark { grid-column: 1 / -1; padding-block: .35rem; }
+  .notes-page .notes-header:has(> .notes-view-switch) > .notes-header-action { grid-area: 1 / 2; }
+  .notes-page .notes-header:has(> .notes-header-action:not([hidden])) > .notes-wordmark { grid-area: 1 / 1; }
+  .notes-page .notes-header > .notes-view-switch { grid-column: 1 / -1; }
 }
 
 @media (min-width: 68rem) {
@@ -5588,6 +5591,21 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   .adoption-toolbox .notes-header-action { grid-area: 1 / 2; }
   .adoption-toolbox .notes-header .toolbox-sections { grid-column: 1 / -1; }
   .adoption-toolbox main [id] { scroll-margin-block-start: .75rem; }
+}
+@media (max-width: 36rem) {
+  .adoption-toolbox .notes-header .toolbox-sections {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .15rem .25rem;
+  }
+
+  .adoption-toolbox .notes-header .notes-tab {
+    justify-content: center;
+    padding: .2rem .15rem;
+    font-size: .78rem;
+    text-align: center;
+    text-wrap: balance;
+  }
 }
 @media (max-width: 43.99rem) {
   .adoption-toolbox :is(.case-artefacts, .resources ul) { grid-template-columns: 1fr; }
