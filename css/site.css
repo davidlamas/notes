@@ -171,11 +171,24 @@
 .notes-page .notes-button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--panel); }
 
 .notes-page .notes-header-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   justify-self: end;
-  padding-inline: .35rem;
-  border-color: transparent;
+  min-block-size: 44px;
+  padding: .3rem .7rem;
   color: var(--accent);
-  text-align: right;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.notes-page .notes-header-action:hover { color: var(--ink); }
+.notes-page .notes-header-action:active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--panel);
 }
 
 .notes-page .notes-container {
@@ -318,14 +331,14 @@
   }
 
   .notes-page .notes-header {
-    --panel: #34483d;
-    --ink: #f7f4ee;
-    --muted: #dce8df;
-    --line: #566e61;
-    --control-line: #b0c9b8;
-    --accent: #c9e6d3;
-    --focus: #f4d49b;
-    --sage: #42584b;
+    --panel: #16141a;
+    --ink: #f7f3fa;
+    --muted: #d4cbdc;
+    --line: #42384e;
+    --control-line: #9681a7;
+    --accent: #ccb3ed;
+    --focus: #dfc5ff;
+    --sage: #2e243b;
 
     position: sticky;
     inset-block-start: 0;
@@ -3470,8 +3483,7 @@ html:has(> body.designerly-inquiry) { scroll-behavior: auto; }
   color: var(--secondary);
 }
 .designerly-inquiry .notes-header { grid-template-columns: 1fr auto 1fr; }
-.designerly-inquiry .notes-header .notes-tab,
-.designerly-inquiry .header-actions .notes-button {
+.designerly-inquiry .notes-header .notes-tab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4892,7 +4904,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 :where(.evaluation-tutorial) .help b { color: var(--ink); }
 
 /* Thesis Planning and Research Proposal tutorial components */
-:is(.thesis-planning, .research-proposal) .notes-header-action { text-decoration: none; }
 :is(.thesis-planning, .research-proposal) #main { scroll-margin-block-start: .75rem; }
 :is(.thesis-planning, .research-proposal) .hero { max-width: 76ch; margin-block: 0 clamp(1.4rem, 3vw, 2.4rem); }
 :is(.thesis-planning, .research-proposal) .hero p { margin: .7rem 0 0; }
