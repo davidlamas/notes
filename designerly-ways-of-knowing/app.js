@@ -43,7 +43,6 @@
     trigger.setAttribute('aria-controls',dialog.id);
     trigger.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
       if (!list.hasChildNodes()) {
         const intro=$('#sources > p').cloneNode(true);
         intro.classList.add('sources-intro');
@@ -63,10 +62,7 @@
         });
         list.append(intro,...records);
       }
-      dialog.showModal();
-      dialog.scrollTop=0;
     });
-    dialog.addEventListener('close', () => trigger.focus({preventScroll:true}));
   }
   if ($('#reading-main')) {
     trackReadingSection($('.static-reading .browse-index'));
@@ -396,9 +392,12 @@
   function sourceRecord(s) {
     return `<article class="source-detail" id="source-${s.id}"><h3>${esc(headingText(s.citation))}</h3><dl class="evidence-facts">${[['Role',s.evidentialRole],['Reading coverage',s.readingCoverage],['Version',s.versionNote],['Locator convention',s.locatorConvention],['Independence',s.independenceNote],['Rights',s.rights]].filter(([,v]) => v).map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p><a href="${esc(s.url)}" target="_blank" rel="noopener">Open source record <span class="visually-hidden">(opens a new tab)</span> ↗</a></p><p class="muted">${esc(D.uiCopy.sourceUnavailable)}</p></article>`;
   }
-  function showSources() {
+  function renderSources() {
     const s=M.sources.get(params.get('source'));
     $('#source-list').innerHTML=s ? `${sourceRecord(s)}<h3>Other sources</h3><ul>${D.sources.filter(x => x.id !== s.id).map(x => `<li>${link(x.citation,{source:x.id},'', 'data-source')}</li>`).join('')}</ul>` : `<p>${esc(D.sourceReadingPolicy)}</p>${D.sources.map(sourceRecord).join('')}`;
+  }
+  function showSources() {
+    renderSources();
     const dialog=$('#sources-dialog');
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop=0;
@@ -505,7 +504,6 @@
     const button=event.target.closest('button'); if (!button) return;
     if (button.hasAttribute('data-step-direction')) changeStep(Number(button.dataset.stepDirection),scrollY);
     if (button.hasAttribute('data-projection')) navigate(url({display:params.get('display') === 'projection' ? 'reading' : 'projection'}));
-    if (button.id === 'sources-open') { sourceInvoker=button; showSources(); }
     if (button.hasAttribute('data-clear-filters')) navigate(url(Object.fromEntries(facetConfig.map(([key]) => [key,null]))),{filters:true,scroll:scrollY});
     if (button.hasAttribute('data-invitation')) { $$('[data-invitation]').forEach(b => b.setAttribute('aria-pressed',String(b === button))); $$('[data-invitation-row]').forEach(row => row.classList.toggle('is-emphasized',row.dataset.invitationRow === button.dataset.invitation)); }
   });
@@ -529,6 +527,10 @@
       const fromNotes=!!event.target.closest('.reader-notes');
       changeStep(direction,fromNotes ? 0 : scrollY);
     }
+  });
+  $('#sources-open').addEventListener('click', event => {
+    sourceInvoker=event.currentTarget;
+    renderSources();
   });
   $('#sources-dialog').addEventListener('cancel',event => { event.preventDefault(); closeSources(); });
   window.addEventListener('popstate',() => render({restore:true}));

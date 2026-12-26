@@ -124,7 +124,4 @@ function render() {
 document.addEventListener('click',e=>{let b=e.target.closest('button, .network-node[data-select]');if(!b)return;if(b.dataset.mode){mode=b.dataset.mode;render();scrollTo({top:0,behavior:'instant'})}else if(b.dataset.lens){lens=b.dataset.lens;render();$('[data-lens][aria-pressed="true"]')?.focus({preventScroll:true})}else if(b.dataset.select){sel=b.dataset.select;if(mode==='present'){mode='explore';lens=sel.startsWith('d-')?'decisions':sel.startsWith('wp')?'wps':sel.startsWith('r-')?'routes':'partners'}render();$('#detail')?.scrollIntoView({block:'nearest'})}else if(b.dataset.filter){filter=b.dataset.filter;render()}else if(b.dataset.go){mode='explore';lens=b.dataset.go;render()}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.network-node')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('submit',e=>{if(e.target.id!=='feedback')return;e.preventDefault();const data=Object.fromEntries(new FormData(e.target));data.canvasVersion=D.version;data.view=location.search;const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daraja-partner-feedback.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
-const about = $('#about-dialog'), aboutButton = $('#about-open');
-aboutButton.addEventListener('click', () => about.showModal());
-about.addEventListener('close', () => aboutButton.focus({preventScroll:true}));
 render();

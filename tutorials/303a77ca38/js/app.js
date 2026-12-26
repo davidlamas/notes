@@ -23,9 +23,6 @@
     const d = e.target.closest("[data-done]");
     if (d) { App.mem.done[d.dataset.done] = d.checked; App.checkCount(S.sel); }
   });
-  const dlg = $("about-dialog"), opener = $("about-open");
-  opener.addEventListener("click", () => dlg.showModal());
-  dlg.addEventListener("close", () => opener.focus({preventScroll: true}));
 
   App.restore();
   const m = App.T.meta;

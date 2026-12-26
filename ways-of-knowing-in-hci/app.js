@@ -104,7 +104,7 @@
     document.addEventListener('keydown',e=>{if(state.mode==='presentation'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){if(e.key==='ArrowRight')changeSlide(1);if(e.key==='ArrowLeft')changeSlide(-1)}});
     $("#search").oninput=updateMapState;$("#zoom-in").onclick=()=>{state.scale=Math.min(1.5,state.scale+.1);applyTransform()};$("#zoom-out").onclick=()=>{state.scale=Math.max(.45,state.scale-.1);applyTransform()};$("#zoom-reset").onclick=()=>{state.scale=.78;state.panX=0;state.panY=0;applyTransform()};
     const vp=$("#map-viewport");let drag=null;vp.onpointerdown=e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,px:state.panX,py:state.panY};vp.setPointerCapture(e.pointerId)};vp.onpointermove=e=>{if(!drag)return;state.panX=drag.px+e.clientX-drag.x;state.panY=drag.py+e.clientY-drag.y;applyTransform()};vp.onpointerup=()=>drag=null;vp.onwheel=e=>{e.preventDefault();state.scale=Math.max(.45,Math.min(1.5,state.scale+(e.deltaY>0?-.06:.06)));applyTransform()};
-    $("#sources-open").onclick=()=>$("#sources-dialog").showModal();$("#position-open").onclick=()=>$("#position-dialog").showModal();
+    $("#position-open").onclick=()=>$("#position-dialog").showModal();
     $$('[data-ecology-mode]').forEach(b=>b.onclick=()=>{state.ecologyMode=b.dataset.ecologyMode;renderEcology();updateUrl()});
     $("#share-state").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('View link copied')}catch{toast('Copy the URL from your browser')}}
   }

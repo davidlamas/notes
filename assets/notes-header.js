@@ -10,12 +10,19 @@
   updateOffset();
   new ResizeObserver(updateOffset).observe(header);
 
-  // Native dialogs return focus to the control that had it when opened.
   header.addEventListener("click", event => {
-    const trigger = event.target.closest('.notes-header-action[aria-haspopup="dialog"]');
-    if (!trigger || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const trigger = event.target.closest('.notes-header-action[aria-haspopup="dialog"][aria-controls]');
+    if (!trigger || event.defaultPrevented || event.button !== 0) return;
+    if (trigger.matches("a") && (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)) return;
+
+    const dialog = document.getElementById(trigger.getAttribute("aria-controls"));
+    if (!dialog?.showModal || dialog.open) return;
+
+    event.preventDefault();
+    // The native dialog restores focus to the trigger when dismissed.
     trigger.focus({ preventScroll: true });
-  }, { capture: true });
+    dialog.showModal();
+  });
 
   // The reading edition's Sources link becomes a button when enhanced.
   header.addEventListener("keydown", event => {

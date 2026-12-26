@@ -489,8 +489,6 @@
       if (event.key === 'ArrowRight' || event.key === 'PageDown') $('#slide-next').click();
       if (event.key === 'ArrowLeft' || event.key === 'PageUp') $('#slide-prev').click();
     });
-    const dialog = $('#methods-dialog');
-    $('#methods-open').addEventListener('click', () => dialog.showModal());
     $('#share-state').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(location.href); showToast('View link copied'); }
       catch { showToast('Copy unavailable; use the address bar'); }

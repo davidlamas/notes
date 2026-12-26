@@ -425,9 +425,6 @@ function downloadRole() {
     (notes[index]?.trim() || "> " + hint) + "\n").join("\n");
   download(activeRole + "-peer-review.md", "# " + role.title + "\n\n" + content);
 }
-const sourcesButton = document.querySelector("#sources-open");
-sourcesButton.addEventListener("click", () => sourcesDialog.showModal());
-sourcesDialog.addEventListener("close", () => sourcesButton.focus({preventScroll: true}));
 readingSearch.addEventListener("input", updateBibliography);
 sourcesDialog.querySelectorAll("[data-filter]").forEach(button => {
   button.addEventListener("click", () => {

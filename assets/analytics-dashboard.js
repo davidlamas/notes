@@ -516,11 +516,7 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
     status(source, source === "site" ? "Connect GoatCounter to load site usage." : "Connect GitHub to load repository traffic.");
   }
 
-  const connections = $("connections");
-  const connectionsButton = $("connections-open");
-  connectionsButton.addEventListener("click", () => connections.showModal());
-  connections.addEventListener("close", () => connectionsButton.focus({ preventScroll: true }));
-  connectionsButton.hidden = false;
+  $("connections-open").hidden = false;
 
   for (const [source, load] of [["site", loadSite], ["repo", loadRepo]]) {
     $(source + "-form").addEventListener("submit", event => {

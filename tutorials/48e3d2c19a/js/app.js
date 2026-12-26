@@ -62,9 +62,6 @@
     try { localStorage.setItem(storageKey, JSON.stringify([...storedChecks])); } catch {}
     refreshChecks();
   });
-  const about = $("#about-dialog");
-  $("#about-open").addEventListener("click", () => about.showModal());
-  about.addEventListener("close", () => $("#about-open").focus());
   document.addEventListener("click", (event) => {
     const session = event.target.closest("[data-timeline-session]");
     if (session) location.hash = "timeline/" + session.dataset.timelineSession;

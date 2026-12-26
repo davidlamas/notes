@@ -177,14 +177,21 @@
   justify-self: end;
   min-block-size: 44px;
   padding: .3rem .7rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0;
+  background: var(--panel);
   color: var(--accent);
-  line-height: 1.15;
+  font: 650 .875rem/1.15 var(--font-sans);
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.notes-page .notes-header-action:hover { color: var(--ink); }
+.notes-page .notes-header-action:hover {
+  border-color: var(--accent);
+  background: var(--sage);
+  color: var(--ink);
+}
 .notes-page .notes-header-action:active {
   border-color: var(--accent);
   background: var(--accent);

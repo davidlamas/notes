@@ -24,8 +24,6 @@ const storyNext = document.querySelector('#story-next');
 const storyPosition = document.querySelector('#story-position');
 let activePanel = panels[0];
 const header = document.querySelector('.notes-header');
-const sources = document.querySelector('#sources-dialog');
-const sourcesOpen = document.querySelector('#sources-open');
 const stageFields = [...document.querySelectorAll('.stage textarea')];
 const actionFields = [...document.querySelectorAll('.plan-next input')];
 const planContent = document.querySelector('#plan-content');
@@ -291,8 +289,6 @@ function queuePositionUpdate() {
 document.addEventListener('toggle', queuePositionUpdate, true);
 window.addEventListener('scroll', queuePositionUpdate, { passive: true });
 window.addEventListener('resize', queuePositionUpdate);
-sourcesOpen.addEventListener('click', () => sources.showModal());
-sources.addEventListener('close', () => sourcesOpen.focus());
 const routeAliases = new Map([
   ['', 'storyboard'],
   ['start', 'planning'],

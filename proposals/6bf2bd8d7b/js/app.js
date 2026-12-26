@@ -54,11 +54,6 @@
   sr.addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (!b) return; sr.hidden = true; sb.value = ""; A.select(b.dataset.pick, false); });
   sb.addEventListener("keydown", e => { if (e.key === "Escape") { sr.hidden = true; } });
 
-  /* sources dialog */
-  const dlg = $("sources-dialog"), opener = $("sources-open");
-  opener.addEventListener("click", () => dlg.showModal());
-  dlg.addEventListener("close", () => opener.focus({preventScroll: true}));
-
   /* start */
   A.restore();
   const m = A.M.meta;

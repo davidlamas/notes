@@ -540,10 +540,7 @@ document.querySelector("#structure-instructions").hidden = false;
 
 document.querySelector("#diagrams").innerHTML = diagramFigure("scope") + diagramFigure("cycle");
 sourcesButton.hidden = false;
-sourcesButton.addEventListener("click", () => {
-  updateBibliography();
-  sourcesDialog.showModal();
-});
+sourcesButton.addEventListener("click", updateBibliography);
 readingSearch.addEventListener("input", updateBibliography);
 sourcesDialog.addEventListener("click", event => {
   const button = event.target.closest("[data-filter]");
@@ -551,7 +548,6 @@ sourcesDialog.addEventListener("click", event => {
   filter = button.dataset.filter;
   updateBibliography();
 });
-sourcesDialog.addEventListener("close", () => sourcesButton.focus({preventScroll: true}));
 
 document.querySelector("#skip-to-content").addEventListener("click", event => {
   event.preventDefault();
