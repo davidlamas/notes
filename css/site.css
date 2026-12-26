@@ -5314,11 +5314,11 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 }
 :is(.adoption-toolbox, .examples-manager) .toolbox-funding {
   padding-block: 0 1rem;
-  text-align: end;
+  text-align: center;
 }
 :is(.adoption-toolbox, .examples-manager) .toolbox-funding a {
   display: inline-block;
-  inline-size: min(100%, 12rem);
+  inline-size: min(100%, 24rem);
 }
 :is(.adoption-toolbox, .examples-manager) .toolbox-funding img {
   display: block;
