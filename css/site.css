@@ -5369,7 +5369,7 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
   padding: clamp(.85rem, 2vw, 1.35rem);
   background: var(--toolbox-tint);
 }
-.adoption-toolbox .notes-button:hover { background: var(--toolbox-pastel); }
+.adoption-toolbox :where(main, dialog) .notes-button:hover { background: var(--toolbox-pastel); }
 .adoption-toolbox [data-panel] .notes-table th[scope="col"] { background: var(--toolbox-tint); }
 :is(.adoption-toolbox, .examples-manager) > main {
   flex: 1 0 auto;
