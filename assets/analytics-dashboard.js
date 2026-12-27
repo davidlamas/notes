@@ -157,7 +157,9 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
       throw new AnalyticsResponseError("an interrupted response");
     }
     signal.throwIfAborted();
-    if (!body.trim()) throw new AnalyticsResponseError("an empty response");
+    if (!body.trim()) {
+      throw new AnalyticsResponseError("an empty response (HTTP " + response.status + ")");
+    }
     let result;
     try {
       result = JSON.parse(body);
@@ -196,9 +198,9 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
       } catch (error) {
         if (signal.aborted || !(error instanceof AnalyticsResponseError)) throw error;
         if (attempt > 0) {
-          const label = endpoint === "hits" ? "page views" : endpoint;
-          throw new Error("GoatCounter returned " + error.problem + " for " + label +
-            " after a retry. Try again shortly.");
+          const label = { hits: "page views", "../paths": "the path list", total: "totals" }[endpoint] || endpoint;
+          error.message = "GoatCounter returned " + error.problem + " for " + label + " after a retry.";
+          throw error;
         }
         // Keep the filters and pagination cursor while requesting fewer rows.
         if (endpoint === "hits" && params.limit > 25) url.searchParams.set("limit", "25");
@@ -264,7 +266,7 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
     let more = false;
     do {
       const result = await goat("hits", {
-        ...params, limit: 100, group: "day", exclude_paths: rows.map(row => row.path_id)
+        ...params, limit: 100, exclude_paths: rows.map(row => row.path_id)
       }, key, signal);
       const batch = result.hits || [];
       const ids = new Set(rows.map(row => row.path_id));
@@ -273,6 +275,74 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
       more = result.more && newRows.length > 0;
     } while (more);
     return rows;
+  }
+
+  function siteScope(rows, selection) {
+    const allPages = rows.filter(row => !row.event && canonicalPath(row.path).startsWith(notesPath));
+    const pages = allPages.filter(row => !selection || canonicalPath(row.path) === selection);
+    const events = rows.filter(row => row.event && pageForEvent(row.path) &&
+      (!selection || pageForEvent(row.path) === selection));
+    return { allPages, pages, events };
+  }
+
+  async function listSitePaths(key, signal) {
+    const rows = [];
+    let after = 0;
+    for (;;) {
+      const result = await goat("../paths", { limit: 100, after }, key, signal);
+      if (result.paths !== null && !Array.isArray(result.paths)) {
+        throw new Error("GoatCounter returned an unexpected path list.");
+      }
+      const batch = result.paths || [];
+      const next = batch.at(-1)?.id;
+      if (result.more && !(next > after)) throw new Error("GoatCounter did not finish listing paths.");
+      rows.push(...batch.map(row => ({ ...row, path_id: row.id })));
+      if (!result.more) return rows;
+      after = next;
+    }
+  }
+
+  async function totalSeries(params, rows, key, signal) {
+    if (!rows.length) return new Map();
+    const result = await goat("total", { ...params, include_paths: rows.map(row => row.path_id) }, key, signal);
+    if (result.stats !== null && !Array.isArray(result.stats)) {
+      throw new Error("GoatCounter returned unexpected daily totals.");
+    }
+    return mergeDaily([result]);
+  }
+
+  async function siteOverview(params, selection, key, signal) {
+    let rows;
+    try {
+      rows = await siteHits(params, key, signal);
+    } catch (error) {
+      if (signal.aborted || !(error instanceof AnalyticsResponseError)) throw error;
+      const scope = siteScope(await listSitePaths(key, signal), selection);
+      const views = await totalSeries(params, scope.pages, key, signal);
+      const events = await totalSeries(params, scope.events, key, signal);
+      const sum = series => [...series.values()].reduce((count, value) => count + value, 0);
+      return {
+        allPages: scope.allPages,
+        pageIds: scope.pages.map(row => row.path_id),
+        pages: [],
+        events: [],
+        totals: { views: sum(views), events: sum(events) },
+        series: { views, events },
+        totalsOnly: true
+      };
+    }
+
+    const { allPages, pages, events } = siteScope(rows, selection);
+    return {
+      allPages,
+      pageIds: pages.map(row => row.path_id),
+      pages: combineRows(pages, row => canonicalPath(row.path), row => pageLabel(canonicalPath(row.path), row.title)),
+      events: combineRows(events, row => row.path.split("/").at(-1),
+        row => row.title?.split(" · ")[0] || row.path.split("/").at(-1)),
+      totals: { views: total(pages), events: total(events) },
+      series: { views: mergeDaily(pages), events: mergeDaily(events) },
+      totalsOnly: false
+    };
   }
 
   async function readDimension(name, params, key, signal) {
@@ -302,18 +372,14 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
 
     try {
       const days = daysEndingToday(Number($("site-period").value));
-      const params = { start: days[0] + "T00:00:00Z", end: days.at(-1) + "T23:59:59Z" };
+      const params = { start: days[0] + "T00:00:00Z", end: days.at(-1) + "T23:00:00Z" };
       const selection = $("site-page").value;
-      const all = await siteHits(params, key, signal);
-      const allPages = all.filter(row => !row.event && canonicalPath(row.path).startsWith(notesPath));
-      const pages = allPages.filter(row => !selection || canonicalPath(row.path) === selection);
-      const events = all.filter(row => row.event && pageForEvent(row.path) &&
-        (!selection || pageForEvent(row.path) === selection));
+      const { allPages, pageIds, ...overview } = await siteOverview(params, selection, key, signal);
 
       const dimensions = {};
       const unavailable = [];
-      if (pages.length) {
-        const scope = { ...params, include_paths: pages.map(row => row.path_id) };
+      if (pageIds.length && overview.totals.views > 0) {
+        const scope = { ...params, include_paths: pageIds };
         for (const name of ["locations", "toprefs", "sizes", "browsers", "systems", "campaigns"]) {
           try {
             dimensions[name] = await readDimension(name, scope, key, signal);
@@ -332,22 +398,14 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
       credentials.site = key;
       $("site-key").value = "";
       refreshOptions(allPages);
-      siteData = {
-        days,
-        pages: combineRows(pages, row => canonicalPath(row.path), row => pageLabel(canonicalPath(row.path), row.title)),
-        events: combineRows(events, row => row.path.split("/").at(-1),
-          row => row.title?.split(" · ")[0] || row.path.split("/").at(-1)),
-        dimensions,
-        unavailable,
-        totals: { views: total(pages), events: total(events) },
-        series: { views: mergeDaily(pages), events: mergeDaily(events) }
-      };
+      siteData = { ...overview, days, dimensions, unavailable };
       renderSite();
       $("site-data").hidden = false;
       const range = displayDate(days[0], fullDate) + " – " + displayDate(days.at(-1), fullDate);
       const refreshed = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }).format(new Date());
       status("site", range + " (UTC) · Updated " + refreshed + " UTC" +
-        (unavailable.length ? " · Some breakdowns could not load." : ""));
+        (overview.totalsOnly ? " · Showing totals. GoatCounter page and interaction rankings are unavailable." : "") +
+        (unavailable.length ? " · Some other breakdowns could not load." : ""));
     } catch (error) {
       if (!signal.aborted) {
         status("site", error.message + (siteData ? " The previous results are still shown." : ""), true);
@@ -472,18 +530,20 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
     metrics("site-metrics", [
       ["Page views", siteData.totals.views],
       ["Countries identified", siteData.unavailable.includes("locations") ? null : known.length],
-      ["Pages viewed", siteData.pages.length],
+      ["Pages viewed", siteData.totalsOnly ? null : siteData.pages.length],
       ["Interactions", siteData.totals.events]
     ]);
     drawSiteTimeline();
     renderDimension("countries-data", "locations", "No country data recorded.");
     renderDiscovery();
     renderTechnology();
-    ranking("pages-data", siteData.pages, "No pages viewed in this period.", path => {
-      $("site-page").value = path;
-      loadSite();
-    });
-    ranking("events-data", siteData.events, "No tracked interactions in this period.");
+    ranking("pages-data", siteData.pages,
+      siteData.totalsOnly ? "Page rankings are temporarily unavailable." : "No pages viewed in this period.", path => {
+        $("site-page").value = path;
+        loadSite();
+      });
+    ranking("events-data", siteData.events,
+      siteData.totalsOnly ? "Interaction rankings are temporarily unavailable." : "No tracked interactions in this period.");
   }
 
   function drawRepoTimeline() {
