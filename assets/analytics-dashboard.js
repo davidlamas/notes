@@ -119,6 +119,13 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
     updateKeyControls();
   }
 
+  class AnalyticsResponseError extends Error {
+    constructor(problem) {
+      super("The analytics service returned " + problem + ".");
+      this.problem = problem;
+    }
+  }
+
   async function getJson(url, secret, headers, signal) {
     let response;
     try {
@@ -142,23 +149,61 @@ import { createAnalyticsKeyStore } from "./analytics-keystore.js?v=1";
       error.status = response.status;
       throw error;
     }
-    return response.json();
+    let body;
+    try {
+      body = await response.text();
+    } catch {
+      signal.throwIfAborted();
+      throw new AnalyticsResponseError("an interrupted response");
+    }
+    signal.throwIfAborted();
+    if (!body.trim()) throw new AnalyticsResponseError("an empty response");
+    let result;
+    try {
+      result = JSON.parse(body);
+    } catch {
+      throw new AnalyticsResponseError("incomplete or invalid JSON");
+    }
+    if (!result || typeof result !== "object") {
+      throw new AnalyticsResponseError("an unexpected response format");
+    }
+    return result;
   }
 
-  async function goat(endpoint, params, key, signal) {
+  async function goatRequest(url, key, signal) {
     // GoatCounter allows four API requests per second.
     const now = Date.now();
     const start = Math.max(now, nextGoatRequest);
     nextGoatRequest = start + 280;
     if (start > now) await new Promise(resolve => setTimeout(resolve, start - now));
     signal.throwIfAborted();
+    return getJson(url, key, { "Content-Type": "application/json", Accept: "application/json" }, signal);
+  }
 
+  async function goat(endpoint, params, key, signal) {
     const url = new URL(endpoint, goatApi);
     for (const [name, value] of Object.entries(params)) {
       if (Array.isArray(value) && !value.length) continue;
       url.searchParams.set(name, Array.isArray(value) ? value.join(",") : value);
     }
-    return getJson(url, key, { "Content-Type": "application/json" }, signal);
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const result = await goatRequest(url, key, signal);
+        if (endpoint === "hits" && result.hits !== null && !Array.isArray(result.hits)) {
+          throw new AnalyticsResponseError("an unexpected page-view response");
+        }
+        return result;
+      } catch (error) {
+        if (signal.aborted || !(error instanceof AnalyticsResponseError)) throw error;
+        if (attempt > 0) {
+          const label = endpoint === "hits" ? "page views" : endpoint;
+          throw new Error("GoatCounter returned " + error.problem + " for " + label +
+            " after a retry. Try again shortly.");
+        }
+        // Keep the filters and pagination cursor while requesting fewer rows.
+        if (endpoint === "hits" && params.limit > 25) url.searchParams.set("limit", "25");
+      }
+    }
   }
 
   function canonicalPath(path) {
