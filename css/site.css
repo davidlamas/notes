@@ -337,8 +337,15 @@
     scroll-padding-block-start: var(--notes-header-offset);
   }
 
+  .notes-page {
+    --notes-frame-color: #16141a;
+
+    min-block-size: 100dvh;
+    border-block-end: 4px solid var(--notes-frame-color);
+  }
+
   .notes-page .notes-header {
-    --panel: #16141a;
+    --panel: var(--notes-frame-color);
     --ink: #f7f3fa;
     --muted: #d4cbdc;
     --line: #42384e;
@@ -5336,7 +5343,6 @@ html:has(> body.evaluation-tutorial) { scroll-behavior: smooth; scrollbar-gutter
 :is(.adoption-toolbox, .examples-manager) {
   display: flex;
   flex-direction: column;
-  min-block-size: 100vh;
 }
 .adoption-toolbox .notes-header {
   grid-template-columns: max-content minmax(0, 1fr) max-content;
