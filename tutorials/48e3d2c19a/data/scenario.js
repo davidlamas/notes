@@ -4,22 +4,26 @@ TUT.scenario = {
   intro: "Observe how people do the activity and compare the alternatives they use. Design one interaction that helps them. Test it at low fidelity, revise it in Figma and test it again. Use the evidence to explain what changed and why.",
   facts: [
     {
-      label: "Group work",
+      label: "Group work · 40% of the final grade",
       title: "Interactive Systems Design Project",
-      text: "Submit both prototypes, the project report and presentation materials."
+      items: [
+        "Interim submission (10%). Submit the inquiry, concept, low-fidelity prototype and first test in session 5.",
+        "Report and high-fidelity prototype (20%). Submit both, including the prototype evaluation, during sessions 9 and 10.",
+        "Public presentation and discussion (10%). Present and discuss your project in sessions 9 and 10."
+      ]
     },
     {
-      label: "Individual work",
+      label: "Individual work · 10% of the final grade",
       title: "Individual Video Reflection on the Project",
-      text: "Show what you contributed, what you learned and what you would change."
+      text: "Submit a video of up to three minutes by the end of the semester. Show what you contributed, what you learned and what you would change."
     },
     {
       label: "In the lab",
-      text: "Eight work sessions and two presentation sessions. Each lasts 135 minutes."
+      text: "Ten lab sessions of 135 teaching minutes each. Sessions 9 and 10 are for public presentations and discussion."
     },
     {
       label: "Between labs",
-      text: "Carry out fieldwork, prepare materials and revise your work. The timeline shows what to prepare next."
+      text: "Carry out your contextual inquiry and benchmarking between sessions 1 and 2. Submit assessed work in Moodle."
     }
   ],
   challenge: {

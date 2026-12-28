@@ -38,7 +38,7 @@
         ${facts.map((fact) => `<div class="fact">
           <b>${escape(fact.label)}</b>
           ${fact.title ? `<strong>${escape(fact.title)}</strong><br>` : ""}
-          ${escape(fact.text)}
+          ${fact.items ? list(fact.items) : escape(fact.text)}
         </div>`).join("")}
       </div>
       <p><a class="notes-button secondary-button" href="#timeline/s1">See the timeline</a></p>
@@ -105,8 +105,8 @@
     const groups = timelineGroups.map((group) => {
       const presentation = group.id === "presentation-sessions";
       const count = group.sessions.length;
-      const rows = group.sessions.map((item, index) => renderRouteRow(item,
-        presentation ? `Presentation session ${index + 1}` : `Work session ${item.num}`)).join("");
+      const rows = group.sessions.map((item) => renderRouteRow(item,
+        presentation ? `Presentation session ${item.num}` : `Work session ${item.num}`)).join("");
       return `<section class="sprint" aria-labelledby="${group.id}-heading">
         <div class="sprint-head">
           <div>

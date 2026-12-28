@@ -21,7 +21,7 @@ TUT.sessions = [
       [
         40,
         "Pilot and plan the fieldwork",
-        "Try the questions with a peer. Assign the roles of interviewer and note-taker. Agree on access, how to explain the activity to participants, what notes you need and how you will avoid retaining identifying details."
+        "Try the questions with a peer. Assign the roles of interviewer and note-taker. Agree on access, how to explain the activity to participants, what notes you need and how you will avoid retaining identifying details. Obtain informed consent before involving participants and keep identifying information out of your notes."
       ]
     ],
     "leave": [
@@ -30,10 +30,10 @@ TUT.sessions = [
     ],
     "check": [
       "The challenge describes an activity and a difficulty that you can investigate.",
-      "The plan includes observation in context and prompts about what people actually do.",
+      "The inquiry plan includes observation in context, neutral prompts and a plan for obtaining informed consent and protecting data.",
       "The comparison uses the same task and criteria across alternatives."
     ],
-    "next": "Carry out the contextual inquiry and benchmark the alternatives. Save anonymised observations and label each with where it came from. Bring the raw notes and completed comparison to Session 2.",
+    "next": "Carry out the contextual inquiry and benchmark the alternatives between sessions 1 and 2. Obtain informed consent, anonymise observations and bring the notes and completed comparison to session 2.",
     "example": "Campus equipment loans. Find out how students secure a short loan between classes, and how they learn whether equipment is available before they make the walk to the desk.",
     "template": "Activity and setting / Person doing it / What we need to learn / What to observe / Follow-up prompts / Existing alternative / Same task / Comparison criteria",
     "read": [
@@ -75,7 +75,8 @@ TUT.sessions = [
         ],
         [
           "Swap roles and run a short rehearsal. Revise any leading questions or criteria that people interpret differently.",
-          "Leave with agreed responsibilities and a plan for obtaining permission, recording observations and reporting them without identifying participants."
+          "Leave with agreed responsibilities and a plan for obtaining permission, recording observations and reporting them without identifying participants.",
+          "Rehearse how you will explain the activity, request informed consent and protect any data you record."
         ]
       ],
       "help": [
@@ -256,7 +257,8 @@ TUT.sessions = [
       "expanded": [
         [
           "Group patterns of behaviour, goals and constraints that have implications for the interaction. Give each persona a short label.",
-          "Cite evidence IDs beside the traits that matter. Flag untested characteristics and omit decorative biographical details."
+          "Cite evidence IDs beside the traits that matter. Flag untested characteristics and omit decorative biographical details.",
+          "Use collected evidence for personas, observations and test findings, and mark assumptions. Disclose significant GenAI use and check its outputs."
         ],
         [
           "Write a problem scenario based on current practice. Include the trigger, the goal, an obstacle and the outcome.",
@@ -305,7 +307,7 @@ TUT.sessions = [
       [
         35,
         "Prepare the guerrilla test",
-        "Write short, neutral tasks that describe a believable goal. Plan who can attempt them, what you will observe and how you will record the outcome."
+        "Write short, neutral tasks that describe a believable goal. Plan who can attempt them, what you will observe and how you will record the outcome. Prepare a short explanation and an informed consent process."
       ],
       [
         30,
@@ -361,7 +363,8 @@ TUT.sessions = [
         ],
         [
           "Write a context and a goal rather than a series of actions. Record the starting state, what success would look like and any prompts the moderator can use.",
-          "Agree how to introduce the test and protect privacy. Arrange a spare participant or a peer pilot if access is difficult."
+          "Agree how to introduce the test and protect privacy. Arrange a spare participant or a peer pilot if access is difficult.",
+          "Ask for informed consent before the test and agree what you will record."
         ],
         [
           "In the team walkthrough, check the available action, its connection to the goal and its feedback. Then run a peer pilot without explaining the design. Separate prototype setup problems from problems in the interaction being studied.",
@@ -387,7 +390,7 @@ TUT.sessions = [
   },
   {
     "title": "Run the first guerrilla test and revise the flow",
-    "aim": "Use a quick first round to decide what to change before building at high fidelity.",
+    "aim": "Use the first test round to decide what to change and submit the interim project work.",
     "agenda": [
       [
         20,
@@ -397,7 +400,7 @@ TUT.sessions = [
       [
         50,
         "Run short moderated tests",
-        "Explain the exercise and ask participants to think aloud as they attempt a task. Watch and take notes on what they do, where they hesitate and how they recover."
+        "Obtain informed consent before the test. Explain the exercise and ask participants to think aloud as they attempt a task. Watch and take notes on what they do, where they hesitate and how they recover."
       ],
       [
         35,
@@ -406,18 +409,20 @@ TUT.sessions = [
       ],
       [
         30,
-        "Revise the flows",
-        "Make or sketch the highest-priority changes. Link each change to an observation and preserve a before version for the report."
+        "Revise the flows and submit the interim work",
+        "Make or sketch the highest-priority changes. Link each change to an observation and preserve a before version for the report. Submit the inquiry, solution concept, low-fidelity prototype and first test in Moodle during session 5."
       ]
     ],
     "leave": [
       "Anonymised first-round observations and prioritised findings",
-      "Revised flows and a record of what changed and why"
+      "Revised flows and a record of what changed and why",
+      "Interim project submission in Moodle (10% of the final grade)"
     ],
     "check": [
       "Observations refer to actual behaviour in a task.",
       "Changes address observed problems or are labelled as hypotheses.",
-      "The report can show the original design, the evidence and the revision."
+      "The report can show the original design, the evidence and the revision.",
+      "The interim submission includes the inquiry, concept, low-fidelity prototype and first test."
     ],
     "next": "Bring the revised flows and decide which states and interactions need to work in the Figma version. Carry unresolved issues forward.",
     "example": "A test participant reads “Available” as a reservation confirmation. Add clear feedback after the reservation action and check in round two whether students can identify a confirmed loan.",
@@ -444,7 +449,7 @@ TUT.sessions = [
         "Reporting a small set of convenience observations as a population-level result."
       ],
       "teaching": "Listen to one task being read. Check for leading instructions, then look for the observation linked to the planned redesign.",
-      "handoff": "First-round findings, revised flows and one question for round two",
+      "handoff": "Interim submission, revised flows and one question for round two",
       "expanded": [
         [
           "Assign moderator, observer and simulator. Use the same task wording and set the same prototype start state unless there is a specific reason to vary it.",
@@ -460,7 +465,8 @@ TUT.sessions = [
         ],
         [
           "Sketch one or more revisions. Keep the previous state and link the change to a specific observation.",
-          "Write the question that should be asked in round two to see whether the revision helped."
+          "Write the question that should be asked in round two to see whether the revision helped.",
+          "Submit the interim work in Moodle during session 5. Include the inquiry, solution concept, low-fidelity prototype and first test."
         ]
       ],
       "help": [
@@ -501,7 +507,7 @@ TUT.sessions = [
       [
         20,
         "Run a technical walkthrough",
-        "Open the shared prototype as a tester would. Check key links, feedback, contrast, readable content and states. Record which changes address earlier findings."
+        "Open the shared prototype as a tester would. Check key links, feedback, contrast, use of colour, focus, labels, target size and states. Record which changes address earlier findings."
       ]
     ],
     "leave": [
@@ -511,7 +517,8 @@ TUT.sessions = [
     "check": [
       "The prototype can be opened and restarted at each test starting point.",
       "Components and states behave consistently across related screens.",
-      "The design includes feedback and recovery for the main task."
+      "The design includes feedback and recovery for the main task.",
+      "The prototyped flow has been checked for basic accessibility."
     ],
     "next": "Prepare representative tasks for the high-fidelity round. Reuse earlier task goals where a comparison is meaningful.",
     "example": "Use a single reservation button component and a status component with available, pending and confirmed states. The confirmation appears when the reservation succeeds, and an unavailable state offers a way to find an alternative.",
@@ -583,7 +590,7 @@ TUT.sessions = [
       [
         50,
         "Run the second guerrilla round",
-        "Use short tasks and neutral prompts. Record task outcomes, hesitation, errors and recovery. Note how differences between rounds affect what can be compared."
+        "Obtain informed consent before the test. Use short tasks and neutral prompts. Record task outcomes, hesitation, errors and recovery. Note how differences between rounds affect what can be compared."
       ],
       [
         35,
@@ -666,7 +673,7 @@ TUT.sessions = [
     }
   },
   {
-    "title": "Write the report and rehearse",
+    "title": "Review the prototype and prepare the report and presentation",
     "aim": "Prepare a clear account of how evidence shaped the design and how both prototypes were evaluated.",
     "agenda": [
       [
@@ -676,8 +683,8 @@ TUT.sessions = [
       ],
       [
         30,
-        "Review with peers",
-        "Exchange drafts. Ask another team to trace a decision from evidence to revision and identify a claim that needs more support."
+        "Review with peers and refine",
+        "Exchange drafts. Ask another team to trace a decision from evidence to revision and identify a claim that needs more support. Use the feedback to refine the prototype and consolidate the report."
       ],
       [
         40,
@@ -687,7 +694,7 @@ TUT.sessions = [
       [
         30,
         "Close the handoff",
-        "Check the report, prototype links and slides against the current Moodle instructions. Brief each student on the individual video reflection and identify evidence of their contribution."
+        "Check the report, prototype links and slides in Moodle. Brief each student on the individual video reflection, which can run for up to three minutes and is due by the end of the semester."
       ]
     ],
     "leave": [
@@ -699,7 +706,7 @@ TUT.sessions = [
       "The presentation explains decisions and limitations with concrete examples.",
       "Each student can identify a contribution, a difficulty and what they would do differently."
     ],
-    "next": "Finish corrections, test the links from an account that can view them and prepare your assigned presentation slot. Follow the current Moodle instructions for submission.",
+    "next": "Finish corrections and check that viewers can open the links. Submit the report and high-fidelity prototype, including its evaluation, during sessions 9 and 10. Prepare for your presentation slot.",
     "example": "Use one sequence in the talk: the observation about wasted trips, the first prototype’s ambiguous availability message, the observation from testing and the revised confirmation state.",
     "template": "Challenge / Research evidence / Concept alternatives / Personas and scenarios / Stories and flows / Low-fidelity prototype and test / High-fidelity prototype and test / Changes and limitations / Prototype links",
     "read": [
@@ -741,7 +748,8 @@ TUT.sessions = [
         [
           "Check the current Moodle instructions and make sure readers can open the report’s prototype links.",
           "For your individual video, describe your role and what you contributed. Use a board, sketch, prototype state or test observation to explain one decision you worked on.",
-          "Discuss a strength or difficulty, what you learned about users or interaction design and what you would do differently in another iteration."
+          "Discuss a strength or difficulty, what you learned about users or interaction design and what you would do differently in another iteration.",
+          "The individual video is due by the end of the semester and can run for up to three minutes."
         ]
       ],
       "help": [
@@ -768,14 +776,15 @@ TUT.sessions = [
     ],
     "leave": [
       "A publicly presented project for the teams scheduled in this session",
-      "Questions and feedback to capture for the team’s and individual reflections"
+      "Questions and feedback to capture for the team’s and individual reflections",
+      "Report and high-fidelity prototype, including its evaluation, ready for submission during sessions 9 and 10"
     ],
     "check": [
       "The demonstration opens at the intended starting point.",
       "Each design claim you discuss is linked to an observation or clearly marked as an assumption.",
       "One limitation and one next design question are easy to identify."
     ],
-    "next": "Record the feedback. Check the current Moodle instructions for your group submission and individual reflection.",
+    "next": "Record the feedback and submit the report and high-fidelity prototype, including its evaluation, during sessions 9 and 10. Submit the individual video by the end of the semester.",
     "example": "If asked why you chose a reservation rather than an availability view, explain what you observed, the trade-off you accepted and what you would investigate next.",
     "template": "Challenge / Evidence / Concept / Prototype walkthrough / Round one change / Round two change / Limitation / Question for discussion",
     "read": [
@@ -798,7 +807,7 @@ TUT.sessions = [
         "Overstating claims from the two small formative rounds."
       ],
       "teaching": "Follow the agreed running order. Ask presenting groups to show the connection between evidence and one decision. Invite a question about a plausible alternative.",
-      "handoff": "Presentation and discussion feedback for the teams scheduled in session I",
+      "handoff": "First round of public presentations and discussion. Group submission window opens.",
       "expanded": [
         [
           "Show the challenge and one piece of contextual evidence, then walk through the chosen interaction. Present what changed after the first and second assessments.",
@@ -824,14 +833,15 @@ TUT.sessions = [
     ],
     "leave": [
       "All scheduled project presentations and discussions completed",
-      "Feedback captured for the report or individual reflection where applicable"
+      "Feedback captured for the report or individual reflection where applicable",
+      "Report and high-fidelity prototype submitted, including its evaluation"
     ],
     "check": [
       "The audience can follow how a finding changed the prototype.",
       "The team explains how the scope and fidelity served the design question.",
       "Each student can name a contribution and connect it to a learning point."
     ],
-    "next": "Submit the group work and individual video reflection as instructed in the current Moodle course.",
+    "next": "Complete the group submission during session 10 if you have not already done so. Submit your individual video in Moodle by the end of the semester. The video can run for up to three minutes.",
     "example": "For the video reflection, show the original flow you helped build, explain what a participant did that challenged your assumption and describe how you would approach the next iteration.",
     "template": "My contribution / Artifact or observation / Design decision / Feedback / What I learned / What I would do differently",
     "read": [
@@ -853,8 +863,8 @@ TUT.sessions = [
         "Concluding that the final prototype is proven because it was presented successfully.",
         "Repeating the report in the individual reflection without explaining your own decisions or learning."
       ],
-      "teaching": "Complete the remaining public presentations. Close with a short comparison of different design choices from the student projects and remind the class of the Moodle submission instructions.",
-      "handoff": "Completed presentation round and feedback for the final reflection",
+      "teaching": "Complete the remaining public presentations. Close with a short comparison of design choices. Check that the group submission is complete and remind students that the individual video is due by the end of the semester.",
+      "handoff": "Completed presentations and discussion, and group submission",
       "expanded": [
         [
           "The remaining teams present and discuss their projects. Ask each team to show how the prototype scope supported its question and what remained outside the study.",

@@ -29,8 +29,8 @@ TUT.timeline = [
   },
   {
     id: "presentation-sessions",
-    title: "Presentation sessions 1 and 2",
-    subtitle: "Present the project, demonstrate the prototype and discuss the design decisions and evidence.",
+    title: "Presentation sessions 9 and 10",
+    subtitle: "Present and discuss the project. Submit the report and high-fidelity prototype, including its evaluation, during these sessions.",
     tone: "ochre",
     sessionIds: ["s9", "s10"]
   }
